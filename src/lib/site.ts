@@ -7,7 +7,7 @@ import { PLAN_COUNT, PROVIDER_COUNT } from "./plan-count.ts";
  * Offer.priceValidUntil stays on this month.
  * 可見「資料更新」用香港曆日，唔用呢個印。Sitemap lastmod 用 contentLastmod。
  */
-export const CATALOGUE_CONTENT_STAMP = "2026-11-14";
+export const CATALOGUE_CONTENT_STAMP = "2026-11-29";
 
 /** Homepage FAQ / hero copy last changed on this day (quote-FAQ wording). */
 export const HOME_CONTENT_DATE = "2026-11-24";
