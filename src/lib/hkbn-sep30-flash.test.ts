@@ -1,6 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { filterPlans } from "./plan-filter.ts";
+import { toEnglish } from "./plan-en.ts";
 import { averageFee, getPlan, isOfferExpired, remainingOfferMs } from "./plans.ts";
 
 const IDS = [
@@ -13,14 +14,18 @@ const IDS = [
 ] as const;
 
 describe("HKBN Sep 30 flash fibre", () => {
-  it("lists six public/HOS/private cards with a 30 Sep 2026 cutoff", () => {
+  it("lists six public/HOS/private cards with a 15 Dec 2026 cutoff", () => {
     for (const id of IDS) {
       const plan = getPlan(id);
       assert.ok(plan, id);
       assert.equal(plan.providerId, "hkbn");
       assert.equal(plan.flashOffer, true);
       assert.equal(plan.quotePick, true);
-      assert.equal(plan.offerEndsAt, "2026-11-30T23:59:59+08:00");
+      assert.equal(plan.offerEndsAt, "2026-12-15T23:59:59+08:00");
+      assert.match(plan.limits ?? "", /2026 年 9 月 22 日至 12 月 15 日成功預約安裝/);
+      assert.doesNotMatch(plan.limits ?? "", /成功登記/);
+      assert.match(toEnglish(plan.limits ?? ""), /successfully book installation from 22 Sep to 15 Dec 2026/);
+      assert.doesNotMatch(toEnglish(plan.limits ?? ""), /[\u3400-\u9FFF]/);
       assert.equal(plan.housing === "all" || plan.housing.includes("village"), false, id);
       assert.match(plan.install, /豁免安裝費/);
     }
@@ -37,6 +42,10 @@ describe("HKBN Sep 30 flash fibre", () => {
       false,
     );
     assert.deepEqual(getPlan("hkbn-ftth-2500-36m-178-sep30")!.housing, ["private"]);
+    assert.equal(
+      getPlan("hkbn-ftth-1000-24m-98-sep30")!.bestFor,
+      "適合公屋、居屋或私人樓宇，12 月 15 日前預約安裝之 1000M 住戶",
+    );
   });
 
   it("matches the published average monthly fees", () => {
@@ -50,8 +59,8 @@ describe("HKBN Sep 30 flash fibre", () => {
 
   it("hides the cards from listings after the cutoff, but getPlan still resolves", () => {
     const plan = getPlan("hkbn-ftth-1000-24m-98-sep30")!;
-    const before = Date.parse("2026-11-30T23:59:59+08:00") - 1000;
-    const after = Date.parse("2026-11-30T23:59:59+08:00") + 1000;
+    const before = Date.parse("2026-12-15T23:59:59+08:00") - 1000;
+    const after = Date.parse("2026-12-15T23:59:59+08:00") + 1000;
     assert.equal(isOfferExpired(plan, before), false);
     assert.equal(isOfferExpired(plan, after), true);
     assert.ok(remainingOfferMs(plan, before) > 0);
@@ -62,7 +71,7 @@ describe("HKBN Sep 30 flash fibre", () => {
     const rows = filterPlans({ cat: "broadband" });
     const ids = rows.map((plan) => plan.id);
     for (const id of IDS) {
-      if (Date.now() > Date.parse("2026-11-30T23:59:59+08:00")) {
+      if (Date.now() > Date.parse("2026-12-15T23:59:59+08:00")) {
         assert.equal(ids.includes(id), false, id);
       } else {
         assert.equal(ids.includes(id), true, id);

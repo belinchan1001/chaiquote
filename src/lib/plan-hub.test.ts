@@ -78,7 +78,8 @@ describe("plan category hub", () => {
     assert.match(fibre, /唔好用私樓價估。$/);
     assert.doesNotMatch(fibre, /月費、覆蓋、安裝以電訊商確認為準/);
     assert.doesNotMatch(fibre, /無收取電訊商佣金或廣告費/);
-    assert.match(fibre, /2026-09-22 至 2026-11-30/);
+    assert.match(fibre, /2026-09-22 至 2026-12-15/);
+    assert.match(MESSAGES.en.broadbandHubSummary, /2026-09-22 to 2026-12-15/);
 
     const home88 = getPlan(HOME5G_SUMMARY_IDS[0]);
     const home98 = getPlan(HOME5G_SUMMARY_IDS[1]);

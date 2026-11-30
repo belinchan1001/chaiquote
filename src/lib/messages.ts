@@ -188,7 +188,7 @@ export const MESSAGES = {
     double11Offer: "雙11限時優惠",
     flashCountdown: "倒數 {d} 日 {h} 時 {m} 分 {s} 秒",
     flashCountdownEnded: "快閃已完結",
-    flashBookBy: "須於 11 月 30 日前成功預約安裝",
+    flashBookBy: "須於 12 月 15 日前成功預約安裝",
     save: "儲低",
     unsave: "取消儲低",
     share: "分享",
@@ -215,7 +215,7 @@ export const MESSAGES = {
     filterPlans: "格價",
     foundPlans: "搵到 {n} 個計劃",
     broadbandHubSummary:
-      "{date}，{name} 光纖分類共 {n} 個參考計劃。站內可見入門例：指定屋苑 1000M 約 {fee58}／月（{months58} 個月）；公居屋轉台 1000M 約 {fee75}／月（{months75} 個月，HGC）；香港寬頻 1000M 限時快閃連 Wi-Fi 7 標示 {fee98}／月（{months98} 個月，須 2026-09-22 至 2026-11-30 成功預約安裝）。村屋計劃分開列。村屋由指定地址優惠 {fee218}／月起（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK$680），唔等於所有村屋都係呢個價；同系列正價為 HK$378。唔好用私樓價估。",
+      "{date}，{name} 光纖分類共 {n} 個參考計劃。站內可見入門例：指定屋苑 1000M 約 {fee58}／月（{months58} 個月）；公居屋轉台 1000M 約 {fee75}／月（{months75} 個月，HGC）；香港寬頻 1000M 限時快閃連 Wi-Fi 7 標示 {fee98}／月（{months98} 個月，須 2026-09-22 至 2026-12-15 成功預約安裝）。村屋計劃分開列。村屋由指定地址優惠 {fee218}／月起（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK$680），唔等於所有村屋都係呢個價；同系列正價為 HK$378。唔好用私樓價估。",
     home5gHubSummary:
       "{date}，{name} 5G 家居分類共 {n} 個參考計劃。站內可見入門例：{plan88} 標示 {fee88}／月（{months88} 個月）；{plan98} 標示 {fee98}／月（{months98} 個月）；{plan108} 標示 {fee108}／月（{months108} 個月，豁免 {free108} 個月）。免拉線入屋，實際速度視現場訊號。月費同覆蓋以電訊商確認為準。",
     mobileHubSummary:
@@ -758,7 +758,7 @@ export const MESSAGES = {
     double11Offer: "11.11 limited offer",
     flashCountdown: "{d}d {h}h {m}m {s}s left",
     flashCountdownEnded: "Flash offer ended",
-    flashBookBy: "Must book installation by 30 Nov",
+    flashBookBy: "Must book installation by 15 Dec",
     save: "Save",
     unsave: "Unsave",
     share: "Share",
@@ -786,7 +786,7 @@ export const MESSAGES = {
     filterPlans: "Filter plans",
     foundPlans: "{n} plans found",
     broadbandHubSummary:
-      "{date}: {name} lists {n} fibre reference plans. Designated-estate 1000M is about {fee58}/month ({months58} months). Public-housing and HOS port-in 1000M is about {fee75}/month ({months75} months, HGC). HKBN 1000M limited flash with Wi-Fi 7 is marked {fee98}/month ({months98} months; installation must be booked successfully from 2026-09-22 to 2026-11-30). Village plans are listed separately. Village houses from a specified-address promo of {fee218}/month (CMHK village 1000M, 24 months, installation waived from HK$680) are not that price at every village house; the list price in the same series is HK$378. Do not reuse a private-estate price.",
+      "{date}: {name} lists {n} fibre reference plans. Designated-estate 1000M is about {fee58}/month ({months58} months). Public-housing and HOS port-in 1000M is about {fee75}/month ({months75} months, HGC). HKBN 1000M limited flash with Wi-Fi 7 is marked {fee98}/month ({months98} months; installation must be booked successfully from 2026-09-22 to 2026-12-15). Village plans are listed separately. Village houses from a specified-address promo of {fee218}/month (CMHK village 1000M, 24 months, installation waived from HK$680) are not that price at every village house; the list price in the same series is HK$378. Do not reuse a private-estate price.",
     home5gHubSummary:
       "{date}: {name} lists {n} 5G home reference plans. {plan88} is marked {fee88}/month ({months88} months). {plan98} is marked {fee98}/month ({months98} months). {plan108} is marked {fee108}/month ({months108} months, {free108} free month). No cabling; actual speed depends on the signal. Fees and coverage are confirmed by the carrier.",
     mobileHubSummary:
