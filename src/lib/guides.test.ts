@@ -1753,4 +1753,52 @@ describe("internal editorial notes stay off cleaned Chinese guide copy", () => {
       /本頁唔會寫死每一間嘅文件。/,
     );
   });
+
+  it("does not leave markdown link syntax in captions or other unrendered fields", () => {
+    const route = readFileSync(join(here, "../routes/guides_.$slug.tsx"), "utf8");
+    const matrixFn = route.slice(
+      route.indexOf("function GuideMatrixTable"),
+      route.indexOf("function GuideCompareCards"),
+    );
+    assert.match(matrixFn, /<GuideRichText text=\{matrix\.caption\} \/>/);
+    assert.doesNotMatch(matrixFn, />\s*\{matrix\.caption\}\s*</);
+    const year = getGuide("home-broadband-2026");
+    assert.ok(year);
+    const caption =
+      year.body.find((section) => section.matrix?.caption.includes("光纖格價"))?.matrix?.caption ?? "";
+    assert.match(caption, /請到\[光纖格價\]\(\/plans\?cat=broadband\)頁按屋苑核對最新計劃卡。/);
+    for (const slug of CLEANED) {
+      const guide = getGuide(slug);
+      assert.ok(guide);
+      if (mdLeak(guide.h1)) assert.fail(`${slug} h1`);
+      if (guide.cta && mdLeak(guide.cta.lead)) assert.fail(`${slug} cta`);
+      for (const item of guide.faq ?? []) {
+        if (mdLeak(item.q)) assert.fail(`${slug} faq question`);
+      }
+      for (const section of guide.body) {
+        if (mdLeak(section.heading)) assert.fail(`${slug} heading ${section.heading}`);
+        if (section.matrix) {
+          for (const header of section.matrix.headers) {
+            if (mdLeak(header)) assert.fail(`${slug} matrix header ${header}`);
+          }
+        }
+        if (section.table) {
+          if (mdLeak(section.table.caption)) assert.fail(`${slug} card caption`);
+          for (const header of section.table.headers) {
+            if (mdLeak(header)) assert.fail(`${slug} card header`);
+          }
+          for (const row of section.table.rows) {
+            if (mdLeak(row.label) || mdLeak(row.value)) assert.fail(`${slug} card row ${row.label}`);
+          }
+        }
+      }
+      if (guide.answer?.table && mdLeak(guide.answer.table.caption)) {
+        assert.fail(`${slug} answer caption`);
+      }
+    }
+  });
 });
+
+function mdLeak(text: string) {
+  return text.includes("](") || text.includes("**");
+}
