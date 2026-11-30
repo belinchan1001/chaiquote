@@ -60,7 +60,7 @@ describe("catalogue stamp", () => {
     assert.equal(sitemapLastmod("/estates/cheerful-court"), "2026-11-20");
     assert.equal(sitemapLastmod("/privacy"), "2026-11-14");
     assert.equal(sitemapLastmod("/new-intake"), "2026-11-22");
-    assert.equal(sitemapLastmod("/tech-news"), "2026-11-26");
+    assert.equal(sitemapLastmod("/tech-news"), "2026-11-30");
     const switched = getGuide("switch-broadband");
     assert.ok(switched);
     assert.equal(switched.published, "2026-09-09");
