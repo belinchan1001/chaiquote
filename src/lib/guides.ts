@@ -72,6 +72,8 @@ export type GuideMatrix = {
   headers: string[];
   rows: string[][];
   notes?: string[];
+  /** Keep Chinese words intact and scroll, even when the column count would not. */
+  keepWords?: boolean;
 };
 
 export type Guide = {
