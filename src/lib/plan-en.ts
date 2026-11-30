@@ -19,12 +19,12 @@ const EXACT: Record<string, string> = {
     "Selected estates only. This plan auto-renews. Service start can be deferred up to 365 days. Coverage and install dates are confirmed by the carrier.",
   "僅適用於指定屋苑。本計劃為自動續約。免 3 個月月費。實際覆蓋同安裝期以電訊商確認為準。":
     "Selected estates only. This plan auto-renews. Three months free. Coverage and install dates are confirmed by the carrier.",
-  "限時快閃：只適用於 2026 年 9 月 22 日至 12 月 15 日成功預約安裝之客戶。適用於公屋、居屋及私人樓宇。不適用於村屋。所列路由器、會籍及電話已包括在月費，無需另付。實際覆蓋、安裝期及月費以電訊商確認為準。":
-    "Flash offer: only for customers who successfully book installation from 22 Sep to 15 Dec 2026. For public housing, HOS and private buildings. Not for village houses. The listed router, memberships and phone line are included in the monthly fee, with no extra charge. Coverage, install date and monthly fee are confirmed by the carrier.",
-  "限時快閃：只適用於 2026 年 9 月 22 日至 12 月 15 日成功預約安裝之客戶。適用於公屋及居屋。不適用於私人樓宇及村屋。所列路由器、會籍及電話已包括在月費，無需另付。實際覆蓋、安裝期及月費以電訊商確認為準。":
-    "Flash offer: only for customers who successfully book installation from 22 Sep to 15 Dec 2026. For public housing and HOS. Not for private buildings or village houses. The listed router, memberships and phone line are included in the monthly fee, with no extra charge. Coverage, install date and monthly fee are confirmed by the carrier.",
-  "限時快閃：只適用於 2026 年 9 月 22 日至 12 月 15 日成功預約安裝之客戶。適用於私人樓宇。不適用於公屋、居屋及村屋。所列路由器、會籍及電話已包括在月費，無需另付。實際覆蓋、安裝期及月費以電訊商確認為準。":
-    "Flash offer: only for customers who successfully book installation from 22 Sep to 15 Dec 2026. For private buildings. Not for public housing, HOS or village houses. The listed router, memberships and phone line are included in the monthly fee, with no extra charge. Coverage, install date and monthly fee are confirmed by the carrier.",
+  "限時快閃：只適用於 2026 年 9 月 22 日至 12 月 15 日成功登記之客戶。適用於公屋、居屋及私人樓宇。不適用於村屋。所列路由器、會籍及電話已包括在月費，無需另付。實際覆蓋、安裝期及月費以電訊商確認為準。":
+    "Flash offer: only for customers who register successfully from 22 Sep to 15 Dec 2026. For public housing, HOS and private buildings. Not for village houses. The listed router, memberships and phone line are included in the monthly fee, with no extra charge. Coverage, install date and monthly fee are confirmed by the carrier.",
+  "限時快閃：只適用於 2026 年 9 月 22 日至 12 月 15 日成功登記之客戶。適用於公屋及居屋。不適用於私人樓宇及村屋。所列路由器、會籍及電話已包括在月費，無需另付。實際覆蓋、安裝期及月費以電訊商確認為準。":
+    "Flash offer: only for customers who register successfully from 22 Sep to 15 Dec 2026. For public housing and HOS. Not for private buildings or village houses. The listed router, memberships and phone line are included in the monthly fee, with no extra charge. Coverage, install date and monthly fee are confirmed by the carrier.",
+  "限時快閃：只適用於 2026 年 9 月 22 日至 12 月 15 日成功登記之客戶。適用於私人樓宇。不適用於公屋、居屋及村屋。所列路由器、會籍及電話已包括在月費，無需另付。實際覆蓋、安裝期及月費以電訊商確認為準。":
+    "Flash offer: only for customers who register successfully from 22 Sep to 15 Dec 2026. For private buildings. Not for public housing, HOS or village houses. The listed router, memberships and phone line are included in the monthly fee, with no extra charge. Coverage, install date and monthly fee are confirmed by the carrier.",
   "指定地址優惠。僅適用於村屋。不適用於公屋、居屋及私人樓宇。HGC 已有光纖覆蓋嘅村屋不適用。實際覆蓋須核對門牌。":
     "Specified-address promo. Village houses only. Not available for public housing, HOS or private housing. Not available for village houses already covered by HGC fibre. Coverage must be checked against the exact address.",
   "正價。僅適用於村屋。不適用於公屋、居屋及私人樓宇。HGC 已有光纖覆蓋嘅村屋不適用。實際覆蓋須核對門牌。":
@@ -130,6 +130,8 @@ const EXACT: Record<string, string> = {
     "Flash offer. Must register successfully by 17 Nov 2026. For public housing, HOS and private buildings. Not for village houses.",
   "適合公屋、居屋或私人樓宇，11 月 17 日前成功登記之 1000M 住戶":
     "For public, HOS or private homes registering for 1000M by 17 Nov",
+  "適合公屋、居屋或私人樓宇，12 月 15 日前成功登記之 1000M 住戶":
+    "For public, HOS or private homes registering for 1000M by 15 Dec",
   "安裝費以電訊商確認為準": "Installation fee confirmed by the carrier",
   "1000M 光纖＋家居電話＋Wi-Fi 7 路由器（36 個月）": "1000M fibre with home phone and Wi-Fi 7 router (36 months)",
   "送 Wi-Fi 7 路由器（合約期後不需歸還）": "Wi-Fi 7 router included; no return after the contract",

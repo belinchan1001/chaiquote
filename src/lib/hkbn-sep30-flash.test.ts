@@ -2,7 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { filterPlans } from "./plan-filter.ts";
 import { toEnglish } from "./plan-en.ts";
-import { averageFee, getPlan, isOfferExpired, remainingOfferMs } from "./plans.ts";
+import { averageFee, getPlan, isOfferExpired, registerByLabel, remainingOfferMs } from "./plans.ts";
 
 const IDS = [
   "hkbn-ftth-1000-24m-98-sep30",
@@ -22,10 +22,14 @@ describe("HKBN Sep 30 flash fibre", () => {
       assert.equal(plan.flashOffer, true);
       assert.equal(plan.quotePick, true);
       assert.equal(plan.offerEndsAt, "2026-12-15T23:59:59+08:00");
-      assert.match(plan.limits ?? "", /2026 年 9 月 22 日至 12 月 15 日成功預約安裝/);
-      assert.doesNotMatch(plan.limits ?? "", /成功登記/);
-      assert.match(toEnglish(plan.limits ?? ""), /successfully book installation from 22 Sep to 15 Dec 2026/);
+      assert.equal(plan.deadline, "register");
+      assert.equal(registerByLabel(plan.offerEndsAt, "zh"), "須於 12 月 15 日前成功登記");
+      assert.equal(registerByLabel(plan.offerEndsAt, "en"), "Must register successfully by 15 Dec");
+      assert.match(plan.limits ?? "", /2026 年 9 月 22 日至 12 月 15 日成功登記/);
+      assert.doesNotMatch(plan.limits ?? "", /成功預約安裝|預約安裝/);
+      assert.match(toEnglish(plan.limits ?? ""), /register successfully from 22 Sep to 15 Dec 2026/);
       assert.doesNotMatch(toEnglish(plan.limits ?? ""), /[\u3400-\u9FFF]/);
+      assert.doesNotMatch(plan.bestFor, /預約安裝/);
       assert.equal(plan.housing === "all" || plan.housing.includes("village"), false, id);
       assert.match(plan.install, /豁免安裝費/);
     }
@@ -44,7 +48,11 @@ describe("HKBN Sep 30 flash fibre", () => {
     assert.deepEqual(getPlan("hkbn-ftth-2500-36m-178-sep30")!.housing, ["private"]);
     assert.equal(
       getPlan("hkbn-ftth-1000-24m-98-sep30")!.bestFor,
-      "適合公屋、居屋或私人樓宇，12 月 15 日前預約安裝之 1000M 住戶",
+      "適合公屋、居屋或私人樓宇，12 月 15 日前成功登記之 1000M 住戶",
+    );
+    assert.equal(
+      toEnglish(getPlan("hkbn-ftth-1000-24m-98-sep30")!.bestFor),
+      "For public, HOS or private homes registering for 1000M by 15 Dec",
     );
   });
 

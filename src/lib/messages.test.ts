@@ -622,9 +622,12 @@ describe("broadband hub answer-first summary", () => {
     assert.equal(fibre98.contractMonths, 36);
     assert.match(fibre98.limits ?? "", /2026 年 9 月 22 日/);
     assert.match(fibre98.limits ?? "", /12 月 15 日/);
-    assert.equal(MESSAGES.zh.flashBookBy, "須於 12 月 15 日前成功預約安裝");
-    assert.equal(MESSAGES.en.flashBookBy, "Must book installation by 15 Dec");
-    assert.match(MESSAGES.en.broadbandHubSummary, /2026-09-22 to 2026-12-15/);
+    assert.equal(MESSAGES.zh.flashBookBy, "須於 12 月 15 日前成功登記");
+    assert.equal(MESSAGES.en.flashBookBy, "Must register successfully by 15 Dec");
+    assert.match(MESSAGES.zh.broadbandHubSummary, /須 2026-09-22 至 2026-12-15 成功登記/);
+    assert.doesNotMatch(MESSAGES.zh.broadbandHubSummary, /成功預約安裝|2026-11-30/);
+    assert.match(MESSAGES.en.broadbandHubSummary, /must register successfully from 2026-09-22 to 2026-12-15/);
+    assert.doesNotMatch(MESSAGES.en.broadbandHubSummary, /booked successfully|2026-11-30/);
     assert.equal(fibre218.monthlyFee, 218);
     const fibreCount = filterPlans({ cat: "broadband" }).length;
     assert.equal(fibreCount, 73);
@@ -641,7 +644,7 @@ describe("broadband hub answer-first summary", () => {
       .replaceAll("{fee218}", formatFee(fibre218.monthlyFee));
     assert.equal(
       filled,
-      `${SITE.updated}，齊Quote 光纖分類共 ${fibreCount} 個參考計劃。站內可見入門例：指定屋苑 1000M 約 HK$58／月（48 個月）；公居屋轉台 1000M 約 HK$75／月（36 個月，HGC）；香港寬頻 1000M 限時快閃連 Wi-Fi 7 標示 HK$98／月（36 個月，須 2026-09-22 至 2026-12-15 成功預約安裝）。村屋計劃分開列。村屋由指定地址優惠 HK$218／月起（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK$680），唔等於所有村屋都係呢個價；同系列正價為 HK$378。唔好用私樓價估。`,
+      `${SITE.updated}，齊Quote 光纖分類共 ${fibreCount} 個參考計劃。站內可見入門例：指定屋苑 1000M 約 HK$58／月（48 個月）；公居屋轉台 1000M 約 HK$75／月（36 個月，HGC）；香港寬頻 1000M 限時快閃連 Wi-Fi 7 標示 HK$98／月（36 個月，須 2026-09-22 至 2026-12-15 成功登記）。村屋計劃分開列。村屋由指定地址優惠 HK$218／月起（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK$680），唔等於所有村屋都係呢個價；同系列正價為 HK$378。唔好用私樓價估。`,
     );
   });
 });

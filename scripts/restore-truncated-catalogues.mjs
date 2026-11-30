@@ -4,8 +4,75 @@
  * compile. Pull the last known-good blobs from git history before
  * check-messages and vite build.
  */
-import { writeFileSync } from "node:fs";
+import { realpathSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { missingPlanHubKeys } from "./check-messages.mjs";
+
+/**
+ * The messages.ts pin is a truncation floor. Commit b86773af still says
+ * 2026-11-30 and 成功預約安裝. #219 moved the date in git to 12 月 15 but
+ * left 成功預約安裝, and production builds overwrite that file with the pin.
+ * Rewrite both generations to 15 Dec + 成功登記. Do not retarget the pin at
+ * 77402b58: that commit still says 成功預約安裝.
+ */
+const HKBN_FLASH_REGISTER_COPY = [
+  ["須 2026-09-22 至 2026-11-30 成功預約安裝", "須 2026-09-22 至 2026-12-15 成功登記"],
+  ["須 2026-09-22 至 2026-12-15 成功預約安裝", "須 2026-09-22 至 2026-12-15 成功登記"],
+  ["須於 11 月 30 日前成功預約安裝", "須於 12 月 15 日前成功登記"],
+  ["須於 12 月 15 日前成功預約安裝", "須於 12 月 15 日前成功登記"],
+  [
+    "installation must be booked successfully from 2026-09-22 to 2026-11-30",
+    "must register successfully from 2026-09-22 to 2026-12-15",
+  ],
+  [
+    "installation must be booked successfully from 2026-09-22 to 2026-12-15",
+    "must register successfully from 2026-09-22 to 2026-12-15",
+  ],
+  ["Must book installation by 30 Nov", "Must register successfully by 15 Dec"],
+  ["Must book installation by 15 Dec", "Must register successfully by 15 Dec"],
+];
+
+const HKBN_FLASH_REGISTER_REQUIRED = [
+  "須 2026-09-22 至 2026-12-15 成功登記",
+  "須於 12 月 15 日前成功登記",
+  "must register successfully from 2026-09-22 to 2026-12-15",
+  "Must register successfully by 15 Dec",
+];
+
+const HKBN_FLASH_REGISTER_STALE = [
+  "2026-11-30 成功預約安裝",
+  "至 2026-12-15 成功預約安裝",
+  "日前成功預約安裝",
+  "booked successfully from 2026-09-22",
+  "Must book installation by 30 Nov",
+  "Must book installation by 15 Dec",
+];
+
+export function applySep30RegisterCopy(text) {
+  let next = text;
+  for (const [from, to] of HKBN_FLASH_REGISTER_COPY) next = next.split(from).join(to);
+  const missing = HKBN_FLASH_REGISTER_REQUIRED.filter((phrase) => !next.includes(phrase));
+  if (missing.length > 0) {
+    throw new Error(
+      `messages.ts restore did not land the 15 Dec 成功登記 flash copy (${missing.join("; ")})`,
+    );
+  }
+  const left = HKBN_FLASH_REGISTER_STALE.filter((phrase) => next.includes(phrase));
+  if (left.length > 0) {
+    throw new Error(`messages.ts restore still has the old HKBN flash booking copy (${left.join("; ")})`);
+  }
+  return next;
+}
+
+function isDirectRun() {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    return realpathSync(entry) === fileURLToPath(import.meta.url);
+  } catch {
+    return false;
+  }
+}
 
 const WYLER = "偉恆昌新邨|偉恆昌,Wyler Gardens,Wyler Garden|九龍城|private|土瓜灣";
 
@@ -15,8 +82,11 @@ const FILES = [
     // Must be a commit whose messages.ts already contains every key the app
     // renders, including the locked 齊Quote AI entry. Bump this hash whenever
     // src/lib/messages.ts changes, or the build will ship an older catalogue.
+    // The HKBN flash deadline is the exception: after() rewrites it to
+    // 15 Dec 2026 成功登記 because this pin still says 30 Nov 成功預約安裝.
     url: "https://raw.githubusercontent.com/belinchan1001/chaiquote/b86773afe803c90cd34ea95d6c0720ed92c74bd3/src/lib/messages.ts",
     minBytes: 40000,
+    after: applySep30RegisterCopy,
   },
   {
     dest: "src/lib/estate-extra-raw.ts",
@@ -69,9 +139,11 @@ async function restoreOne(file) {
   console.log(`[restore-catalogues] ${file.dest} ${bytes} bytes`);
 }
 
-const results = await Promise.allSettled(FILES.map(restoreOne));
-const failed = results.filter((r) => r.status === "rejected");
-if (failed.length) {
-  for (const item of failed) console.error(item.reason);
-  process.exit(1);
+if (isDirectRun()) {
+  const results = await Promise.allSettled(FILES.map(restoreOne));
+  const failed = results.filter((r) => r.status === "rejected");
+  if (failed.length) {
+    for (const item of failed) console.error(item.reason);
+    process.exit(1);
+  }
 }
