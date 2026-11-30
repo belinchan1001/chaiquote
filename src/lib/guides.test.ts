@@ -30,6 +30,7 @@ import {
   splitTrailingFigure,
 } from "./guides.ts";
 import { SITEMAP_PAGES, guideJsonLd, sitemapLastmod } from "./seo.ts";
+import { descriptionFromDocument, grokOgHeadTags } from "../../scripts/grok-pwa-shared.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -1191,7 +1192,10 @@ describe("switch and renewal guides", () => {
     assert.match(renewal.faq?.[3]?.a ?? "", /\[月費以外\]\(\/guides\/contract-fees\)/);
     const traps = renewal.body.find((section) => section.heading === "續約常見陷阱");
     const trapItems = traps?.flow?.[0]?.kind === "ul" ? traps.flow[0].items : [];
-    assert.match(traps?.paragraphs.at(-1) ?? "", /本頁唔教避約。/);
+    assert.match(
+      traps?.paragraphs.at(-1) ?? "",
+      /點計、可唔可以提早終止，要以你簽嘅合約同電訊商確認為準；呢頁只幫你對住合約原文，問清未完約期、終止費同優惠補回。/,
+    );
     assert.equal(trapItems.at(-1), traps?.paragraphs.at(-1));
     for (const item of trapItems) {
       assert.equal(item.startsWith(rowDisplayText(item)), true, item);
@@ -1525,8 +1529,8 @@ describe("2027 guide preview batch", () => {
     }
     assert.match(blob("hk-telecom-broadband-price-comparison"), /HK\$88 至 HK\$109/);
     assert.match(
-      blob("hk-telecom-broadband-price-comparison"),
-      /文案修訂日期：2026-11-29（香港時間）。適用於 2026 年底至 2027 年續約、轉台及新居規劃。數字沿用現網已鎖價帶同原稿已寫內容整理；呢個係文案修訂日，唔係全表核實日期。發佈前須再同當時站內計劃目錄核對。/,
+      hub.opening?.[0]?.text ?? "",
+      /^本頁適用於 2026 年底至 2027 年續約、轉台及新居規劃。下列參考月費沿用站內計劃卡嘅牌面月費；實際覆蓋、合約同收費，請到格價頁按屋苑核對最新計劃卡，並以電訊商確認為準。$/,
     );
     assert.doesNotMatch(blob("hk-telecom-broadband-price-comparison"), /並已再對站內計劃目錄/);
     assert.match(blob("hk-telecom-broadband-price-comparison"), /每月 HK\$18 或 HK\$28/);
@@ -1534,3 +1538,267 @@ describe("2027 guide preview batch", () => {
     assert.doesNotMatch(blob("hk-telecom-broadband-price-comparison"), /最後核實日期/);
   });
 });
+
+describe("internal editorial notes stay off cleaned Chinese guide copy", () => {
+  const CLEANED = [
+    "hk-telecom-broadband-price-comparison",
+    "new-estate-intake-broadband-timeline",
+    "home5g",
+    "home-broadband-2026",
+    "home5g-data-cap",
+    "broadband-renewal",
+    "contract-fees",
+    "mobile-broadband-bundle",
+    "move-broadband",
+    "early-termination",
+    "kwun-tong",
+    "ma-on-shan",
+    "sha-tin",
+    "tin-shui-wai",
+    "tseung-kwan-o",
+    "tuen-mun",
+    "yuen-long",
+  ] as const;
+
+  const BANNED = [
+    "標註",
+    "待核實",
+    "未獨立核實",
+    "發佈前再數",
+    "發佈前再同目錄核對",
+    "上線前要用官方網站再核",
+    "上線前要用官方指定網站再核",
+    "原稿曾寫",
+    "原稿已寫",
+    "原稿數字",
+    "原稿月費",
+    "教學文案修訂",
+    "文案修訂",
+    "長稿待補",
+    "系列未另交",
+    "本頁唔寫劃一區間",
+    "本頁唔寫死未核",
+    "本頁唔另造新假設銀碼",
+    "唔開未有嘅新 slug",
+    "今輪唔改該頁",
+    "亦唔做 301",
+    "本頁唔另抄一套價",
+    "本頁唔教避約",
+    "本頁亦唔教避約",
+    "本頁唔提供避約方法",
+    "本頁唔教你點樣避約",
+    "亦唔教點樣避約",
+    "上架前須再",
+    "呢頁唔寫一律",
+    "呢頁唔寫劃一",
+    "呢頁唔設劃一",
+    "呢啲都唔寫進下表",
+    "合成一行",
+    "已鎖說明",
+    "本篇唔取代",
+    "待補 2027",
+    "混寫成一律",
+    "未核區間",
+    "本頁唔引用未",
+    "全表已核",
+    "195 個公開參考計劃",
+  ];
+
+  function chinesePublicText(slug: string) {
+    const guide = getGuide(slug);
+    assert.ok(guide, slug);
+    const chunks: string[] = [
+      guide.seoTitle,
+      guide.h1,
+      guide.description,
+      guide.title,
+      guide.excerpt,
+      ...(guide.opening ?? []).flatMap((line) => [line.text, line.caveat ?? ""]),
+      guide.disclaimer ?? "",
+      guide.cta?.lead ?? "",
+      ...(guide.answer?.lead ?? []),
+      guide.answer?.cite ?? "",
+      ...(guide.answer?.afterCite ?? []),
+      ...(guide.answer?.table
+        ? [
+            guide.answer.table.caption,
+            ...guide.answer.table.headers,
+            ...guide.answer.table.rows.flat(),
+            ...(guide.answer.table.notes ?? []),
+          ]
+        : []),
+      ...(guide.faq ?? []).flatMap((item) => [item.q, item.a]),
+    ];
+    for (const section of guide.body) {
+      chunks.push(section.heading, ...section.paragraphs);
+      for (const block of section.flow ?? []) {
+        if (block.kind === "ul" || block.kind === "ol" || block.kind === "rows") chunks.push(...block.items);
+        else chunks.push(block.text);
+      }
+      if (section.matrix) {
+        chunks.push(
+          section.matrix.caption,
+          ...section.matrix.headers,
+          ...section.matrix.rows.flat(),
+          ...(section.matrix.notes ?? []),
+        );
+      }
+      if (section.table) {
+        chunks.push(
+          section.table.caption,
+          ...section.table.headers,
+          ...section.table.rows.flatMap((row) => [row.label, row.value]),
+        );
+      }
+    }
+    return chunks.join("\n");
+  }
+
+  function faqAnswer(ld: ReturnType<typeof guideJsonLd>, q: string) {
+    const faq = ld["@graph"].find((node) => node["@type"] === "FAQPage") as
+      | { mainEntity: { name: string; acceptedAnswer: { text: string } }[] }
+      | undefined;
+    return faq?.mainEntity.find((item) => item.name === q)?.acceptedAnswer.text;
+  }
+
+  it("rejects editor-note phrases on the Chinese pages this cleanup changes", () => {
+    for (const slug of CLEANED) {
+      const guide = getGuide(slug);
+      assert.ok(guide, slug);
+      const text = chinesePublicText(slug);
+      for (const phrase of BANNED) {
+        assert.equal(text.includes(phrase), false, `${slug} still has「${phrase}」`);
+      }
+      for (const item of guide.faq ?? []) {
+        assert.equal(faqAnswer(guideJsonLd(guide), item.q), guidePlainText(item.a), `${slug} ${item.q}`);
+      }
+    }
+  });
+
+  it("keeps homepage counts, the home5g disclaimer move, and early-termination meta in sync", () => {
+    const hub = getGuide("hk-telecom-broadband-price-comparison");
+    const intake = getGuide("new-estate-intake-broadband-timeline");
+    const home5g = getGuide("home5g");
+    const year = getGuide("home-broadband-2026");
+    const early = getGuide("early-termination");
+    assert.ok(hub && intake && home5g && year && early);
+    const hubText = chinesePublicText(hub.slug);
+    assert.match(hubText, /現網首頁顯示，站內可以一次過睇 \*\*8 間電訊商、204 個參考計劃同 3,732 個屋苑\*\*/);
+    assert.match(hubText, /目錄有兩種讀法：首頁計數同公開可篩選數未必相同/);
+    assert.match(hubText, /現網首頁顯示 3,732 個屋苑/);
+    assert.doesNotMatch(hubText, /2026-11-30/);
+    assert.doesNotMatch(hubText, /195 個公開參考計劃/);
+    assert.equal(hub.h1, "2027 香港電訊及寬頻月費比較懶人包｜公屋、居屋、私樓、村屋、5G 家居及手機轉台全對照");
+    assert.equal(hub.modified, "2026-11-29");
+    assert.match(
+      hubText,
+      /完整公式同假設例子見\[寬頻合約總成本點計\]\(\/guides\/broadband-total-cost\)；本頁引用計劃時維持用牌面月費。/,
+    );
+    const hubFaq = hub.faq?.[0];
+    assert.ok(hubFaq);
+    assert.match(hubFaq.a, /唔好把中國移動香港正價 HK\$378 當成所有村屋完約後嘅劃一價/);
+    const hubLd = guideJsonLd(hub);
+    const hubFaqLd = hubLd["@graph"].find((node) => node["@type"] === "FAQPage") as {
+      mainEntity: { name: string; acceptedAnswer: { text: string } }[];
+    };
+    assert.equal(
+      hubFaqLd.mainEntity.find((item) => item.name === hubFaq.q)?.acceptedAnswer.text,
+      guidePlainText(hubFaq.a),
+    );
+
+    assert.match(chinesePublicText(intake.slug), /見\[村屋\]\(\/guides\/village\)/);
+    assert.match(chinesePublicText(intake.slug), /\/guides\/old-building-broadband/);
+    assert.equal(intake.h1, "2027 新入伙屋苑寬頻：收樓時間表同拉線避伏");
+    assert.equal(intake.modified, "2026-11-29");
+
+    const method =
+      "齊Quote 唔係電訊商官網、附屬機構或官方客服；用公開市場資料、按同一標準整理，用家自己比較、自己揀計劃。經本站查詢或轉介申請唔會另收費；報酬披露見頁尾。所列月費、數據上限同合約條款僅供參考，一律以電訊商公佈及你同電訊商簽署嘅合約為準。";
+    assert.equal(home5g.opening?.[4]?.text, method);
+    assert.equal(chinesePublicText(home5g.slug).split(method).length - 1, 1);
+    assert.equal(
+      home5g.body.find((section) => section.heading === "2027 格價時要分清嘅幾件事")?.paragraphs.includes(method),
+      false,
+    );
+    assert.match(chinesePublicText(home5g.slug), /見\[村屋光纖點算\]\(\/guides\/village\)/);
+    assert.match(chinesePublicText(home5g.slug), /系列總樞紐見 \[2027 香港電訊及寬頻月費比較\]/);
+    assert.equal(
+      home5g.body.at(-1)?.paragraphs.at(-1),
+      "以上只供參考。實際覆蓋、安裝期、月費、合約同路由器條款，一律以電訊商確認為準，唔好假設一定有線或者一定裝到。",
+    );
+    assert.equal(home5g.h1, "香港 5G 家居點揀：免拉線，速度視現場");
+    assert.equal(home5g.modified, "2026-11-29");
+
+    assert.match(chinesePublicText(year.slug), /免費比較/);
+    assert.match(chinesePublicText("yuen-long"), /由 HK\$58 起/);
+    assert.match(chinesePublicText("sha-tin"), /由 HK\$58 起/);
+
+    const earlyLine = "呢頁唔放任何金額例子。決定之前，對住合約原文問清未完約期、終止費同路由器點處理。";
+    assert.match(early.description, /呢頁唔放任何金額例子。決定之前，對住合約原文問清未完約期、終止費同路由器點處理。/);
+    assert.match(chinesePublicText(early.slug), new RegExp(earlyLine.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+    const earlyLd = guideJsonLd(early);
+    const article = earlyLd["@graph"].find((node) => node["@type"] === "Article") as { description: string };
+    assert.equal(article.description, early.description);
+    const route = readFileSync(join(here, "../routes/guides_.$slug.tsx"), "utf8");
+    assert.match(route, /\{ name: "description", content: guide\.description \}/);
+    assert.match(route, /\{ property: "og:description", content: guide\.description \}/);
+    const html = `<head><meta name="description" content="${early.description}"></head>`;
+    assert.equal(descriptionFromDocument(html), early.description);
+    const tags = grokOgHeadTags({ documentDescription: early.description }).join("");
+    assert.match(tags, new RegExp(`property="og:description" content="${early.description.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
+    assert.match(tags, new RegExp(`name="twitter:description" content="${early.description.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
+
+    const switched = getGuide("switch-broadband");
+    assert.match(
+      switched?.faq?.map((item) => item.a).join("\n") ?? "",
+      /本頁唔會寫死每一間嘅文件。/,
+    );
+  });
+
+  it("does not leave markdown link syntax in captions or other unrendered fields", () => {
+    const route = readFileSync(join(here, "../routes/guides_.$slug.tsx"), "utf8");
+    const matrixFn = route.slice(
+      route.indexOf("function GuideMatrixTable"),
+      route.indexOf("function GuideCompareCards"),
+    );
+    assert.match(matrixFn, /<GuideRichText text=\{matrix\.caption\} \/>/);
+    assert.doesNotMatch(matrixFn, />\s*\{matrix\.caption\}\s*</);
+    const year = getGuide("home-broadband-2026");
+    assert.ok(year);
+    const caption =
+      year.body.find((section) => section.matrix?.caption.includes("光纖格價"))?.matrix?.caption ?? "";
+    assert.match(caption, /請到\[光纖格價\]\(\/plans\?cat=broadband\)頁按屋苑核對最新計劃卡。/);
+    for (const slug of CLEANED) {
+      const guide = getGuide(slug);
+      assert.ok(guide);
+      if (mdLeak(guide.h1)) assert.fail(`${slug} h1`);
+      if (guide.cta && mdLeak(guide.cta.lead)) assert.fail(`${slug} cta`);
+      for (const item of guide.faq ?? []) {
+        if (mdLeak(item.q)) assert.fail(`${slug} faq question`);
+      }
+      for (const section of guide.body) {
+        if (mdLeak(section.heading)) assert.fail(`${slug} heading ${section.heading}`);
+        if (section.matrix) {
+          for (const header of section.matrix.headers) {
+            if (mdLeak(header)) assert.fail(`${slug} matrix header ${header}`);
+          }
+        }
+        if (section.table) {
+          if (mdLeak(section.table.caption)) assert.fail(`${slug} card caption`);
+          for (const header of section.table.headers) {
+            if (mdLeak(header)) assert.fail(`${slug} card header`);
+          }
+          for (const row of section.table.rows) {
+            if (mdLeak(row.label) || mdLeak(row.value)) assert.fail(`${slug} card row ${row.label}`);
+          }
+        }
+      }
+      if (guide.answer?.table && mdLeak(guide.answer.table.caption)) {
+        assert.fail(`${slug} answer caption`);
+      }
+    }
+  });
+});
+
+function mdLeak(text: string) {
+  return text.includes("](") || text.includes("**");
+}

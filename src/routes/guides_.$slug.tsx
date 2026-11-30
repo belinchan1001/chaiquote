@@ -446,7 +446,7 @@ function GuideMatrixTable({ matrix }: { matrix: GuideMatrix }) {
           }
         >
           <caption className="border-b border-border px-3 py-3 text-left text-xs leading-relaxed text-subtle">
-            {matrix.caption}
+            <GuideRichText text={matrix.caption} />
           </caption>
           <thead>
             <tr className="border-b border-border">
