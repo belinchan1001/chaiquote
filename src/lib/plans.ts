@@ -114,11 +114,11 @@ const LIMITS_HKBN_FLASH_63 =
   "僅適用於指定屋苑。本計劃為自動續約。免 3 個月月費。實際覆蓋同安裝期以電訊商確認為準。";
 const HKBN_SEP30_FLASH_ENDS = "2026-12-15T23:59:59+08:00";
 const LIMITS_HKBN_SEP30 =
-  "限時快閃：只適用於 2026 年 9 月 22 日至 12 月 15 日成功預約安裝之客戶。適用於公屋、居屋及私人樓宇。不適用於村屋。所列路由器、會籍及電話已包括在月費，無需另付。實際覆蓋、安裝期及月費以電訊商確認為準。";
+  "限時快閃：只適用於 2026 年 9 月 22 日至 12 月 15 日成功登記之客戶。適用於公屋、居屋及私人樓宇。不適用於村屋。所列路由器、會籍及電話已包括在月費，無需另付。實際覆蓋、安裝期及月費以電訊商確認為準。";
 const LIMITS_HKBN_SEP30_PUBLIC_HOS =
-  "限時快閃：只適用於 2026 年 9 月 22 日至 12 月 15 日成功預約安裝之客戶。適用於公屋及居屋。不適用於私人樓宇及村屋。所列路由器、會籍及電話已包括在月費，無需另付。實際覆蓋、安裝期及月費以電訊商確認為準。";
+  "限時快閃：只適用於 2026 年 9 月 22 日至 12 月 15 日成功登記之客戶。適用於公屋及居屋。不適用於私人樓宇及村屋。所列路由器、會籍及電話已包括在月費，無需另付。實際覆蓋、安裝期及月費以電訊商確認為準。";
 const LIMITS_HKBN_SEP30_PRIVATE =
-  "限時快閃：只適用於 2026 年 9 月 22 日至 12 月 15 日成功預約安裝之客戶。適用於私人樓宇。不適用於公屋、居屋及村屋。所列路由器、會籍及電話已包括在月費，無需另付。實際覆蓋、安裝期及月費以電訊商確認為準。";
+  "限時快閃：只適用於 2026 年 9 月 22 日至 12 月 15 日成功登記之客戶。適用於私人樓宇。不適用於公屋、居屋及村屋。所列路由器、會籍及電話已包括在月費，無需另付。實際覆蓋、安裝期及月費以電訊商確認為準。";
 const PERK_HKBN_SEP30_FREE2 = "寬頻月費豁免 2 個月（第 13–14 個月）";
 const PERK_HKBN_SEP30_FREE3 = "寬頻月費豁免 3 個月（第 13–15 個月）";
 const LIMITS_HOME5G_SPEED =
@@ -1827,8 +1827,9 @@ export const PLANS: Plan[] = [
     flashOffer: true,
     latestOffer: true,
     quotePick: true,
+    deadline: "register",
     offerEndsAt: HKBN_SEP30_FLASH_ENDS,
-    bestFor: "適合公屋、居屋或私人樓宇，12 月 15 日前預約安裝之 1000M 住戶",
+    bestFor: "適合公屋、居屋或私人樓宇，12 月 15 日前成功登記之 1000M 住戶",
   },
   {
     id: "hkbn-ftth-1000-36m-98-sep30",
@@ -1851,6 +1852,7 @@ export const PLANS: Plan[] = [
     flashOffer: true,
     latestOffer: true,
     quotePick: true,
+    deadline: "register",
     offerEndsAt: HKBN_SEP30_FLASH_ENDS,
     bestFor: "適合公屋、居屋或私人樓宇，需要 1000M 及 Wi-Fi 7 之住戶",
   },
@@ -1877,6 +1879,7 @@ export const PLANS: Plan[] = [
     flashOffer: true,
     latestOffer: true,
     quotePick: true,
+    deadline: "register",
     offerEndsAt: HKBN_SEP30_FLASH_ENDS,
     bestFor: "適合公屋、居屋或私人樓宇，需要 1000M、路由器及影視會籍之住戶",
   },
@@ -1902,6 +1905,7 @@ export const PLANS: Plan[] = [
     flashOffer: true,
     latestOffer: true,
     quotePick: true,
+    deadline: "register",
     offerEndsAt: HKBN_SEP30_FLASH_ENDS,
     bestFor: "適合公屋、居屋或私人樓宇，需要 2500M 及家居電話之住戶",
   },
@@ -1929,6 +1933,7 @@ export const PLANS: Plan[] = [
     flashOffer: true,
     latestOffer: true,
     quotePick: true,
+    deadline: "register",
     offerEndsAt: HKBN_SEP30_FLASH_ENDS,
     bestFor: "適合公屋或居屋，需要 2500M 及家居電話之住戶",
   },
@@ -1954,6 +1959,7 @@ export const PLANS: Plan[] = [
     flashOffer: true,
     latestOffer: true,
     quotePick: true,
+    deadline: "register",
     offerEndsAt: HKBN_SEP30_FLASH_ENDS,
     bestFor: "適合私人樓宇，需要 2500M 及影視會籍之住戶",
   },
