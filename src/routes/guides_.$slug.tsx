@@ -433,7 +433,7 @@ function GuideMatrixTable({ matrix }: { matrix: GuideMatrix }) {
   // Wide Chinese matrices were breaking inside words. keep-all plus a
   // content-sized table lets those columns scroll instead. Four-column
   // tables, and the six-column 2026 snapshot, stay on the previous layout.
-  const keepWords = matrix.headers.length === 5 || matrix.headers.length === 7;
+  const keepWords = matrix.keepWords === true || matrix.headers.length === 5 || matrix.headers.length === 7;
   const cell = keepWords ? "break-keep" : "";
   return (
     <div className="mt-4">
@@ -1134,15 +1134,26 @@ function GuidePage() {
               <ul className="mt-1 columns-1 sm:columns-2">
                 {related.map((item) => {
                   const relatedCopy = guideCopy(item, locale);
+                  const absolute = guide.slug === "switch-broadband" && locale === "zh";
+                  const label = absolute ? item.h1 : relatedCopy.title;
                   return (
                     <li key={item.slug} className="break-inside-avoid">
-                      <Link
-                        to="/guides/$slug"
-                        params={{ slug: item.slug }}
-                        className="guide-inline-link inline-flex min-h-11 items-center text-sm"
-                      >
-                        {relatedCopy.title}
-                      </Link>
+                      {absolute ? (
+                        <a
+                          href={`https://www.chaiquote.hk/guides/${item.slug}`}
+                          className="guide-inline-link inline-flex min-h-11 items-center text-sm"
+                        >
+                          {label}
+                        </a>
+                      ) : (
+                        <Link
+                          to="/guides/$slug"
+                          params={{ slug: item.slug }}
+                          className="guide-inline-link inline-flex min-h-11 items-center text-sm"
+                        >
+                          {label}
+                        </Link>
+                      )}
                     </li>
                   );
                 })}

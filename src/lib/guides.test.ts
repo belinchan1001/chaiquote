@@ -906,32 +906,33 @@ describe("switch and renewal guides", () => {
     const renewal = getGuide("broadband-renewal");
     assert.ok(switched && renewal);
 
-    assert.equal(switched.h1, "轉台寬頻：舊約、安裝期、點樣銜接");
+    assert.equal(switched.h1, "2027 轉台寬頻：完約日、先裝後停、先安裝後生效");
     assert.equal(switched.title, switched.h1);
-    assert.equal(switched.seoTitle, "轉台寬頻：舊約、安裝期、點樣銜接｜齊Quote");
-    assert.equal(switched.seoTitle.includes("銜"), true);
-    assert.equal([...switched.seoTitle].find((char) => char === "銜" || char === "衔")?.codePointAt(0), 0x929c);
-    assert.equal(switched.h1.codePointAt(switched.h1.indexOf("銜")), 0x929c);
-    assert.equal(
-      switched.description,
-      "先查完約日，再約新線。寬頻唔能夠攜號，要先裝後停，減少空窗。手機轉台見攜號攻略。實際安排以電訊商確認為準。",
-    );
-    assert.equal(switched.excerpt, "先查完約日，再約新線。寬頻唔能夠攜號，要先裝後停。手機轉台見攜號文。");
+    assert.equal(switched.seoTitle, "2027 轉台寬頻：完約日、先裝後停、先安裝後生效｜齊Quote");
+    assert.equal(switched.slug, "switch-broadband");
+    const lockedMeta =
+      "2027 轉台寬頻：先查完約日，唔好先取消舊台。家居寬頻唔能夠攜號，要先裝後停。「先安裝後生效」同「先裝後停」唔同。固網電話攜號要分開處理。實際安排以電訊商確認為準。";
+    assert.equal(switched.description, lockedMeta);
+    assert.equal(switched.excerpt, lockedMeta);
+    assert.equal(switched.excerpt.includes("見攜號文"), false);
+    assert.equal(switched.description.startsWith("2027 寬頻轉台"), false);
     const opening = switched.opening ?? [];
     assert.deepEqual(
       opening.map((line) => line.text),
       [
         "轉家居寬頻要先查舊約完約日，再約新線安裝期，而唔係先取消舊台。",
         "家居寬頻唔能夠攜號，要先裝後停：新線裝好、測到上網，先停舊台，減少斷網空窗。",
-        "留手機號碼係另一套攜號流程，見[攜號攻略](/guides/port-in)。",
+        "留手機號碼係另一套攜號流程，見[攜號轉台點樣做，先唔會斷線](https://www.chaiquote.hk/guides/port-in)。",
+        "若要保留家居固網電話號碼，同取消寬頻、同手機攜號都要分開處理，唔好未辦轉攜就先行取消固網電話。詳見下文。",
       ],
     );
     assert.equal(opening[0]?.caveat, undefined);
     assert.equal(opening[1]?.caveat, undefined);
     assert.equal(opening[2]?.caveat, "實際安裝期同完約安排以電訊商確認為準。");
+    assert.equal(opening[3]?.caveat, undefined);
     assert.equal(
       guidePlainText(opening[2]?.text ?? "") + (opening[2]?.caveat ?? ""),
-      "留手機號碼係另一套攜號流程，見攜號攻略。實際安裝期同完約安排以電訊商確認為準。",
+      "留手機號碼係另一套攜號流程，見攜號轉台點樣做，先唔會斷線。實際安裝期同完約安排以電訊商確認為準。",
     );
     const openingPlain = opening.map((line) => guidePlainText(line.text) + (line.caveat ?? "")).join("");
     assert.equal(openingPlain.includes("牌面月費"), false);
@@ -962,11 +963,17 @@ describe("switch and renewal guides", () => {
       assert.equal(guide.plansOnlyCta, true);
       assert.equal(guide.cta, undefined);
       assert.equal(guide.plans?.length, 1);
-      assert.equal(guide.plans?.[0]?.href, "/plans?cat=broadband");
-      assert.equal(guide.plans?.[0]?.label, "按樓類睇光纖計劃");
+      if (guide.slug === "switch-broadband") {
+        assert.equal(guide.plans?.[0]?.href, "https://www.chaiquote.hk/plans?cat=broadband");
+        assert.equal(guide.plans?.[0]?.label, "光纖格價");
+        assert.equal(guide.disclaimer, `${DISCLAIMER}報酬披露見頁尾。`);
+      } else {
+        assert.equal(guide.plans?.[0]?.href, "/plans?cat=broadband");
+        assert.equal(guide.plans?.[0]?.label, "按樓類睇光纖計劃");
+        assert.equal(guide.disclaimer, DISCLAIMER);
+      }
       assert.deepEqual(guide.estates, []);
       assert.equal(guide.answer, undefined);
-      assert.equal(guide.disclaimer, DISCLAIMER);
       assert.equal(guide.minutes, guideReadingMinutes(guide));
       assert.equal(guide.body[0]?.paragraphs.includes(guide.disclaimer ?? ""), false);
       assert.equal(guide.excerpt.includes(guide.disclaimer ?? ""), false);
@@ -979,8 +986,20 @@ describe("switch and renewal guides", () => {
         plans: guide.plans,
       });
       assert.equal(page.includes("最平"), false);
-      assert.equal(page.includes("WhatsApp"), false);
-      assert.equal(page.includes("wa.me"), false);
+      assert.equal(page.includes("最抵"), false);
+      assert.equal(page.includes("低至"), false);
+      if (guide.slug === "switch-broadband") {
+        assert.equal(page.includes("WhatsApp 6309 9966"), true);
+        assert.equal(page.includes("wa.me"), false);
+        assert.equal(page.includes("見攜號文"), false);
+        assert.equal(page.includes("[標註："), false);
+        assert.equal(page.includes("2026-11-30"), false);
+        assert.equal(page.includes("號碼會被收回"), false);
+        assert.equal(page.includes("一次性行政費）。"), false);
+      } else {
+        assert.equal(page.includes("WhatsApp"), false);
+        assert.equal(page.includes("wa.me"), false);
+      }
       assert.equal(page.includes("HK$218"), false);
       assert.equal(page.includes("HK$378"), false);
       for (const section of guide.body) {
@@ -999,17 +1018,20 @@ describe("switch and renewal guides", () => {
       }
     }
 
-    assert.equal(switched.minutes, 9);
+    assert.equal(switched.minutes, guideReadingMinutes(switched));
     assert.equal(renewal.minutes, 5);
     assert.deepEqual(
       switched.body.map((section) => section.heading),
       [
+        "轉寬頻最易搞混嘅 4 個概念",
         "先查舊約完約日",
         "轉台前對一次嘅清單",
         "轉台實際成本同回本期",
         "新線安裝期",
         "重疊幾日，好過空窗",
         "先安裝後生效，同先裝後停唔同",
+        "舊台終止同 Cut Form",
+        "家居固網電話攜號",
         "安裝費、預繳、路由器",
         "下一步：對自己地址格價",
       ],
@@ -1027,23 +1049,32 @@ describe("switch and renewal guides", () => {
     );
 
     const checklist = switched.body.find((section) => section.heading === "轉台前對一次嘅清單");
-    assert.match(checklist?.paragraphs.join("\n") ?? "", /\[月費以外\]\(\/guides\/contract-fees\)/);
     assert.match(
       checklist?.paragraphs.join("\n") ?? "",
-      /\[寬頻合約總成本點計\]\(\/guides\/broadband-total-cost\)/,
+      /\[月費以外：安裝費、預繳、合約\]\(https:\/\/www\.chaiquote\.hk\/guides\/contract-fees\)/,
     );
-    assert.match(checklist?.paragraphs.join("\n") ?? "", /有冇提早終止費/);
+    assert.match(
+      checklist?.paragraphs.join("\n") ?? "",
+      /\[寬頻合約總成本點計：標示月費同實際平均月費\]\(https:\/\/www\.chaiquote\.hk\/guides\/broadband-total-cost\)/,
+    );
+    assert.equal(checklist?.matrix?.headers.length, 4);
+    assert.equal(checklist?.matrix?.rows.length, 7);
+    assert.equal(checklist?.matrix?.keepWords, true);
+    assert.equal(checklist?.heading, checklist?.matrix ? "轉台前對一次嘅清單" : "");
+    const concepts = switched.body.find((section) => section.heading === "轉寬頻最易搞混嘅 4 個概念");
+    assert.equal(concepts?.matrix?.headers.length, 5);
+    assert.equal(concepts?.matrix?.rows.length, 4);
     assert.match(
       switched.body.find((section) => section.heading === "新線安裝期")?.paragraphs[0] ?? "",
-      /\[村屋實地視察\]\(\/guides\/village-onsite\)/,
+      /\[村屋寬頻：實地視察同現場測 5G\]\(https:\/\/www\.chaiquote\.hk\/guides\/village-onsite\)/,
     );
     assert.match(
-      switched.body.find((section) => section.heading === "安裝費、預繳、路由器")?.paragraphs[1] ?? "",
-      /\[攜號轉台\]\(\/guides\/port-in\)/,
+      switched.body.find((section) => section.heading === "安裝費、預繳、路由器")?.paragraphs[2] ?? "",
+      /\[攜號轉台點樣做，先唔會斷線\]\(https:\/\/www\.chaiquote\.hk\/guides\/port-in\)/,
     );
     assert.match(
       switched.body.at(-1)?.paragraphs[0] ?? "",
-      /\[光纖格價\]\(\/plans\?cat=broadband\)/,
+      /\[光纖格價\]\(https:\/\/www\.chaiquote\.hk\/plans\?cat=broadband\)/,
     );
     assert.match(switched.body.at(-1)?.paragraphs[0] ?? "", /揀啱樓類，或者喺首頁/);
     assert.deepEqual(
@@ -1055,9 +1086,47 @@ describe("switch and renewal guides", () => {
         "新線同舊約點樣銜接先唔會空窗？",
         "香港轉寬頻點樣計總成本同回本期？",
         "先安裝後生效，係咪等於先裝後停？",
+        "家居固網電話可唔可以攜號？",
+        "舊台 Cut Form 係唔係一律要提前 30 日交？",
       ],
     );
+    assert.equal(
+      switched.faq?.[0]?.a,
+      "新線未測好就停舊台，屋企會無網。寬頻唔能夠攜號，要**先裝後停**：新線裝好、測到上網，先取消舊台。實際安裝期以電訊商確認為準。",
+    );
+    assert.equal(
+      switched.faq?.[1]?.a,
+      "通常要身分證明同安裝地址；有時會問舊台月結單或者管理處資料。實際清單以電訊商申請要求為準，本頁唔會寫死每一間嘅文件。",
+    );
+    assert.equal(
+      switched.faq?.[2]?.a,
+      "唔可以。寬頻唔能夠攜號過台，要上門裝新線。留手機號碼先至係攜號，見[攜號轉台](/guides/port-in)。",
+    );
+    assert.equal(
+      switched.faq?.[3]?.a,
+      "預早問新線預計生效日同舊約完約日、截數日，短時間重疊通常穩陣過剛剛接上。銜接唔到先安排後備上網。",
+    );
+    assert.equal(
+      switched.faq?.[4]?.a,
+      "轉台實際成本 = 舊約解約費 + 新計劃一次性開支（未豁免安裝費、預繳、行政費）。回本期（月）= 轉台實際成本 ÷ 每月月費差額。每月月費差額用舊計劃同新計劃嘅牌面月費。解約費點計以合約為準。實際安排以電訊商確認為準。",
+    );
+    assert.equal(
+      switched.faq?.[5]?.a,
+      "唔係。先安裝後生效係指可唔可以先上門安裝，合約同收費由約定生效日先開始；先裝後停係新線裝好、測到上網，先停舊台，減少斷網空窗。可預幾耐以該電訊商確認為準。",
+    );
     assert.match(switched.faq?.[2]?.a ?? "", /\[攜號轉台\]\(\/guides\/port-in\)/);
+    assert.deepEqual(switched.related, [
+      "early-termination",
+      "port-in",
+      "contract-fees",
+      "move-broadband",
+      "new-estate-intake-broadband-timeline",
+      "broadband-renewal",
+      "broadband-total-cost",
+      "hk-telecom-broadband-price-comparison",
+      "fiber",
+      "home-broadband-2026",
+    ]);
     const cost = switched.body.find((section) => section.heading === "轉台實際成本同回本期");
     assert.equal(
       cost?.paragraphs[0],
@@ -1075,8 +1144,12 @@ describe("switch and renewal guides", () => {
     assert.equal([..."設備未攤折舊"].includes("攤") && "設備未攤折舊".codePointAt("設備未攤折舊".indexOf("攤")), 0x6524);
     assert.match(cost?.paragraphs.join("\n") ?? "", /設備未攤折舊/);
     assert.equal((cost?.paragraphs.join("") ?? "").includes("攥"), false);
+    assert.equal(
+      cost?.paragraphs[4],
+      "公式入面嘅行政費，係指新計劃實際會收、而且未獲豁免嘅一次性行政費。部分手機計劃先常見每月行政費 HK$18 或 HK$28，唔好把呢筆套入光纖或 5G 家居轉台例子。",
+    );
     assert.match(
-      switched.body.find((section) => section.heading === "安裝費、預繳、路由器")?.paragraphs[2] ?? "",
+      switched.body.find((section) => section.heading === "安裝費、預繳、路由器")?.paragraphs[1] ?? "",
       /轉台涉及嘅解約費、一次性開支同回本期，見上面「轉台實際成本同回本期」。/,
     );
     assert.match(
