@@ -4,6 +4,7 @@ import { Bookmark, Check, GitCompareArrows } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlanBadges } from "@/components/plan-badges";
 import { OfferCountdown } from "@/components/offer-countdown";
+import { PartialBoundary } from "@/lib/lazy-island";
 import { CertifiedStaffNote } from "@/components/certified-staff-note";
 import { LogoMark } from "@/components/logo";
 import { ProviderMark } from "@/components/provider-mark";
@@ -155,7 +156,9 @@ export function PlanCard({ plan, imagePriority = false }: { plan: Plan; imagePri
         {categoryLabel(plan.category)}
       </p>
       <PlanBadges plan={plan} />
-      <OfferCountdown plan={plan} />
+      <PartialBoundary>
+        <OfferCountdown plan={plan} />
+      </PartialBoundary>
 
       <h3 className="mt-3 text-lg font-semibold leading-snug">
         {plan.staffOffer ? (
@@ -238,7 +241,11 @@ export function PlanCard({ plan, imagePriority = false }: { plan: Plan; imagePri
         </details>
       ) : null}
 
-      {hasCertifiedStaff(plan) ? <CertifiedStaffNote plan={plan} className="mt-4" /> : null}
+      {hasCertifiedStaff(plan) ? (
+        <PartialBoundary>
+          <CertifiedStaffNote plan={plan} className="mt-4" />
+        </PartialBoundary>
+      ) : null}
       {plan.category === "business" ? (
         <p className="mt-3 text-xs leading-relaxed text-muted">{t("businessDisclaimer")}</p>
       ) : null}

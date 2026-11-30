@@ -7,6 +7,7 @@ import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { useDesk, useHydrateDesk } from "@/lib/desk";
 import { useI18n, usePageTitle } from "@/lib/i18n";
 import { canonicalUrl, shareHead } from "@/lib/canonical";
+import { AppErrorInner } from "@/lib/error-component";
 import { formatCustomerExpiry } from "@/lib/port-in";
 import {
   canCompareOnSite,
@@ -74,6 +75,7 @@ function readSpendSearch(search: Record<string, unknown>): SpendSearch {
 export const Route = createFileRoute("/spend")({
   validateSearch: (search: Record<string, unknown>) => readSpendSearch(search),
   component: SpendPage,
+  errorComponent: AppErrorInner,
   head: () => {
     const url = canonicalUrl("/spend");
     const share = shareHead(SPEND_SEO, url);

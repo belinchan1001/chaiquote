@@ -8,6 +8,7 @@ import { useI18n, usePageTitle } from "@/lib/i18n";
 import type { MessageKey } from "@/lib/messages";
 import { newIntakeCards, type NewIntakeCard } from "@/lib/new-intake-page";
 import { formatFee, type Housing } from "@/lib/plans";
+import { AppErrorInner } from "@/lib/error-component";
 import { cn } from "@/lib/utils";
 
 const HEADING = "新入伙屋苑寬頻：有冇指定優惠？";
@@ -47,6 +48,7 @@ const COARSE_INTAKE_AREAS = new Set(["九龍", "新界", "港島", "其他地區
 
 export const Route = createFileRoute("/new-intake")({
   component: NewIntakePage,
+  errorComponent: AppErrorInner,
   head: () => {
     const url = canonicalUrl("/new-intake");
     return {

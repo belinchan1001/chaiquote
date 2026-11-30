@@ -273,6 +273,15 @@ describe("lazy island failures", () => {
     assertInsideLazyIsland(estate, "EstateSuggestAsync");
     assert.match(root, /<ChunkLoadRecovery \/>/);
     assert.match(island, /IslandErrorBoundary/);
+    assert.match(island, /export function PartialBoundary/);
+    const planCard = readFileSync(join(here, "../components/plan-card.tsx"), "utf8");
+    assert.match(planCard, /<PartialBoundary>\s*<OfferCountdown plan=\{plan\} \/>\s*<\/PartialBoundary>/);
+    const plans = readFileSync(join(here, "../routes/plans.tsx"), "utf8");
+    const go = readFileSync(join(here, "../routes/go_.$dest.tsx"), "utf8");
+    const guides = readFileSync(join(here, "../routes/guides.tsx"), "utf8");
+    assert.doesNotMatch(plans, /errorComponent/);
+    assert.doesNotMatch(go, /errorComponent/);
+    assert.match(guides, /errorComponent: AppErrorInner/);
     assert.match(island, /createElement\(Suspense/);
     assert.match(estate, /errorFallback=\{fallback\}/);
   });
