@@ -1148,6 +1148,13 @@ describe("switch and renewal guides", () => {
       cost?.paragraphs[4],
       "公式入面嘅行政費，係指新計劃實際會收、而且未獲豁免嘅一次性行政費。部分手機計劃先常見每月行政費 HK$18 或 HK$28，唔好把呢筆套入光纖或 5G 家居轉台例子。",
     );
+    assert.match(cost?.paragraphs.join("\n") ?? "", /時間軸見 \[2027 新入伙屋苑寬頻/);
+    assert.match(
+      switched.body.at(-1)?.paragraphs[0] ?? "",
+      /亦可見 \[2027 香港電訊及寬頻月費比較懶人包\]/,
+    );
+    assert.match(switched.opening?.[2]?.text ?? "", /見\[攜號轉台點樣做，先唔會斷線\]/);
+    assert.equal((switched.opening?.[2]?.text ?? "").includes("見 [攜號"), false);
     assert.match(
       switched.body.find((section) => section.heading === "安裝費、預繳、路由器")?.paragraphs[1] ?? "",
       /轉台涉及嘅解約費、一次性開支同回本期，見上面「轉台實際成本同回本期」。/,

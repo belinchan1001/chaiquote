@@ -3318,7 +3318,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           "補回已享優惠或豁免費用：可能要補回已用優惠、豁免安裝費或其他已享利益；有定無、點計，以合約為準",
           "如果新舊線有重疊，重疊期間可能要同時付兩條線月費；呢筆要另外計，未包括在上面嘅轉台實際成本之內。",
           "自動續約之後，月費可能轉去較高嘅正價月費，亦有合約完約會停；唔好假設「唔理就會停」或者「唔理就會平價續」。續約前要重新計實際平均月費，見[寬頻續約點做：新客價同續約價點計](https://www.chaiquote.hk/guides/broadband-renewal)。",
-          "搬屋轉台同樣要先裝後停：新址裝好、測到上網，先停舊址，減少斷網空窗；搬遷費同可否免費搬遷，以電訊商確認為準。見[搬屋寬頻點做：舊約、搬遷費同新裝](https://www.chaiquote.hk/guides/move-broadband)。若係新入伙收樓而唔係喺舊址轉台，時間軸見[2027 新入伙屋苑寬頻：收樓時間表同拉線避伏](https://www.chaiquote.hk/guides/new-estate-intake-broadband-timeline)。",
+          "搬屋轉台同樣要先裝後停：新址裝好、測到上網，先停舊址，減少斷網空窗；搬遷費同可否免費搬遷，以電訊商確認為準。見[搬屋寬頻點做：舊約、搬遷費同新裝](https://www.chaiquote.hk/guides/move-broadband)。若係新入伙收樓而唔係喺舊址轉台，時間軸見 [2027 新入伙屋苑寬頻：收樓時間表同拉線避伏](https://www.chaiquote.hk/guides/new-estate-intake-broadband-timeline)。",
           "用齊Quote 格價，可以先對新計劃嘅牌面月費同一次性開支，再按自己份舊約計解約費同回本期；最終條款以電訊商確認為準。",
         ],
         flow: [
@@ -3340,7 +3340,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           },
           { kind: "p", text: "如果新舊線有重疊，重疊期間可能要同時付兩條線月費；呢筆要另外計，未包括在上面嘅轉台實際成本之內。" },
           { kind: "p", text: "自動續約之後，月費可能轉去較高嘅正價月費，亦有合約完約會停；唔好假設「唔理就會停」或者「唔理就會平價續」。續約前要重新計實際平均月費，見[寬頻續約點做：新客價同續約價點計](https://www.chaiquote.hk/guides/broadband-renewal)。" },
-          { kind: "p", text: "搬屋轉台同樣要先裝後停：新址裝好、測到上網，先停舊址，減少斷網空窗；搬遷費同可否免費搬遷，以電訊商確認為準。見[搬屋寬頻點做：舊約、搬遷費同新裝](https://www.chaiquote.hk/guides/move-broadband)。若係新入伙收樓而唔係喺舊址轉台，時間軸見[2027 新入伙屋苑寬頻：收樓時間表同拉線避伏](https://www.chaiquote.hk/guides/new-estate-intake-broadband-timeline)。" },
+          { kind: "p", text: "搬屋轉台同樣要先裝後停：新址裝好、測到上網，先停舊址，減少斷網空窗；搬遷費同可否免費搬遷，以電訊商確認為準。見[搬屋寬頻點做：舊約、搬遷費同新裝](https://www.chaiquote.hk/guides/move-broadband)。若係新入伙收樓而唔係喺舊址轉台，時間軸見 [2027 新入伙屋苑寬頻：收樓時間表同拉線避伏](https://www.chaiquote.hk/guides/new-estate-intake-broadband-timeline)。" },
           { kind: "p", text: "用齊Quote 格價，可以先對新計劃嘅牌面月費同一次性開支，再按自己份舊約計解約費同回本期；最終條款以電訊商確認為準。" },
         ],
       },
@@ -3396,7 +3396,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       {
         heading: "下一步：對自己地址格價",
         paragraphs: [
-          "開[光纖格價](https://www.chaiquote.hk/plans?cat=broadband)，揀啱樓類，或者喺首頁輸入屋苑。計劃卡對完牌面月費、合約期、安裝期同適用樓類，再向電訊商確認覆蓋、上門日同舊約銜接。跨樓類牌面月費背景，亦可見[2027 香港電訊及寬頻月費比較懶人包](https://www.chaiquote.hk/guides/hk-telecom-broadband-price-comparison)及[香港光纖點揀：先分樓類，再睇月費](https://www.chaiquote.hk/guides/fiber)。",
+          "開[光纖格價](https://www.chaiquote.hk/plans?cat=broadband)，揀啱樓類，或者喺首頁輸入屋苑。計劃卡對完牌面月費、合約期、安裝期同適用樓類，再向電訊商確認覆蓋、上門日同舊約銜接。跨樓類牌面月費背景，亦可見 [2027 香港電訊及寬頻月費比較懶人包](https://www.chaiquote.hk/guides/hk-telecom-broadband-price-comparison)及[香港光纖點揀：先分樓類，再睇月費](https://www.chaiquote.hk/guides/fiber)。",
           "經本站查詢或轉介申請唔會另收費。若要對自己地址同舊約銜接，可用 WhatsApp 6309 9966。",
         ],
       },
