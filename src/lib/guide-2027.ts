@@ -86,7 +86,7 @@ export const GUIDE_2027: Guide[] = [
         flow: [
           {
             kind: "p",
-            text: "香港電訊市場並無全港劃一價目表。同一速度嘅寬頻，要先分**樓宇類別（公屋、居屋、私樓、村屋）**同**合約長度（24 至 48 個月）**。樓類或合約期唔同時，牌面月費合計可以相差幾千元，但牌面合計唔等於合約期內真實總開支。本頁係 2027 系列總樞紐；[2026 家居寬頻 1000M 六大電訊表](/guides/home-broadband-2026) 仍然係六大電訊 1000M 牌面月費快照，兩頁唔合併。",
+            text: "香港電訊市場並無全港劃一價目表。同一速度嘅寬頻，要先分**樓宇類別（公屋、居屋、私樓、村屋）**同**合約長度（24 至 48 個月）**。樓類或合約期唔同時，牌面月費合計可以相差幾千元，但牌面合計唔等於合約期內真實總開支。本頁係 2027 系列總樞紐。[2026 家居寬頻 1000M 六大電訊表](/guides/home-broadband-2026) 仍然係六大電訊 1000M 牌面月費快照，兩頁分開睇。",
           },
           {
             kind: "ul",
@@ -400,7 +400,7 @@ export const GUIDE_2027: Guide[] = [
           { kind: "p", text: METHOD_EN },
           {
             kind: "p",
-            text: "Hong Kong telecoms has no territory-wide price list. The same speed can differ by housing type (public, HOS, private, village) and by contract length (often 24 to 48 months). Labelled-fee totals can differ by thousands of dollars when the housing type or the term differs, but a labelled-fee total is not the true in-contract spend. This page is the series hub. The [2026 six-carrier 1000M table](/guides/home-broadband-2026) stays the 1000M snapshot. The two pages are not merged.",
+            text: "Hong Kong telecoms has no territory-wide price list. The same speed can differ by housing type (public, HOS, private, village) and by contract length (often 24 to 48 months). Labelled-fee totals can differ by thousands of dollars when the housing type or the term differs, but a labelled-fee total is not the true in-contract spend. This page is the series hub. The [2026 six-carrier 1000M table](/guides/home-broadband-2026) stays the 1000M snapshot. Read the two pages separately.",
           },
           {
             kind: "ul",
@@ -734,7 +734,7 @@ export const GUIDE_2027: Guide[] = [
               "粉嶺",
               "房協 2026-01-23 新聞稿：關鍵日期為 2027 年 9 月 30 日。",
               "未見",
-              "聚然係獨立項目，收樓同安裝安排以房協書面通知為準，唔好同朗然或樂啟軒當成同一個盤。",
+              "聚然係獨立項目，收樓同安裝安排以房協書面通知為準。朗然同樂啟軒係另一個屋苑，月費同安裝日唔可以照搬。",
             ],
             [
               "PORTO（私人住宅）",
@@ -964,7 +964,7 @@ export const GUIDE_2027: Guide[] = [
               "Fanling",
               "Housing Society news release of 23 Jan 2026: key date 30 September 2027.",
               "Not listed",
-              "Follow the Housing Society’s written notice. Do not fold it into one line with Long Yin and Lok Kai Hin.",
+              "Tsui Yin is a separate project. Handover and installation follow the Housing Society’s written notice. Long Yin and Lok Kai Hin are different estates, so their fees and install dates do not carry over.",
             ],
             [
               "PORTO (private)",

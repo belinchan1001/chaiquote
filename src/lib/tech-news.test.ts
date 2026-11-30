@@ -8,8 +8,10 @@ import {
   TECH_NEWS_CATEGORIES,
   TECH_NEWS_SEO,
   EDITOR_TAKE_DISCLAIMER,
+  articlesInCategory,
   getTechNewsArticle,
   getTechNewsCategory,
+  isListedTechNews,
   newsListingCover,
 } from "./tech-news.ts";
 import { SITEMAP_PAGES, renderRobotsTxt } from "./seo.ts";
@@ -200,6 +202,16 @@ describe("tech news channel", () => {
     const compact = sourceBetween(feed, "function NewsCompactRows", "export function NewsStoryList");
 
     assert.equal(TECH_NEWS_ARTICLES[0]?.slug, "smartone-outage-10gb-nov27");
+    assert.match(index, /isListedTechNews/);
+    assert.equal(isListedTechNews({ slug: "gta-6-november-2026" }), false);
+    assert.equal(isListedTechNews({ slug: "blast-premier-rivals-hk-2026-netvigator-csl" }), true);
+    assert.equal(getTechNewsArticle("gta-6-november-2026")?.slug, "gta-6-november-2026");
+    assert.equal(
+      articlesInCategory("gaming").some((item) => item.slug === "gta-6-november-2026"),
+      false,
+    );
+    assert.equal(getTechNewsArticle("apple-education-sep24-hk")?.h1.includes("今日止"), false);
+    assert.match(getTechNewsArticle("apple-education-sep24-hk")?.h1 ?? "", /2026年9月24日/);
     assert.equal(
       newsListingCover(getTechNewsArticle("sim-prepaid-limit-3-criminalise-nov18")!),
       "/images/news-sim-limit-3-nov18.jpg",

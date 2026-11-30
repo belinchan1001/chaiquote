@@ -55,6 +55,31 @@
       "statusCode": 302
     },
     {
+      "source": "/guides/is-1000m-enough",
+      "destination": "/guides/1000m-or-2500m",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/village-fees",
+      "destination": "/guides/village",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/village-cmhk",
+      "destination": "/guides/village",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/village-onsite",
+      "destination": "/guides/village",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/village-5g-test",
+      "destination": "/guides/village",
+      "statusCode": 301
+    },
+    {
       "source": "/((?!.well-known/assetlinks.json$|manifest.webmanifest$).*)",
       "has": [{ "type": "host", "value": "chaiquote.hk" }],
       "destination": "https://www.chaiquote.hk/$1",

@@ -128,6 +128,19 @@ describe("village guide cite", () => {
       "如果你而家轉台，要先查舊約完約日，再約新線；做法係先裝後停，見[轉台寬頻](/guides/switch-broadband)。",
     );
     assert.equal(guide.body[1]?.paragraphs[0], fees);
+    const matrix = guide.body[1]?.matrix;
+    assert.ok(matrix);
+    assert.deepEqual(matrix.headers, ["固網商", "計劃", "牌面月費", "合約"]);
+    assert.deepEqual(
+      matrix.rows.map((row) => [row[0], row[2], row[3]]),
+      [
+        ["中國移動香港（指定地址）", "HK$218／月", "24 個月"],
+        ["中國移動香港（正價）", "HK$378／月", "24 個月"],
+        ["香港寬頻", "HK$229／月", "24 個月"],
+        ["網上行", "HK$278／月", "36 個月"],
+        ["HGC", "HK$319／月", "24 個月"],
+      ],
+    );
     assert.equal(fees.includes("網上行村屋 1000M（36 個月）HK$278"), true);
     assert.equal(fees.includes("網上行村屋 1000M（24 個月）"), false);
     assert.equal(
@@ -1097,7 +1110,7 @@ describe("switch and renewal guides", () => {
     );
     assert.equal(
       switched.faq?.[1]?.a,
-      "通常要身分證明同安裝地址；有時會問舊台月結單或者管理處資料。實際清單以電訊商申請要求為準，本頁唔會寫死每一間嘅文件。",
+      "通常要身分證明同安裝地址；有時會問舊台月結單或者管理處資料。每間電訊商要嘅文件可以唔同，申請前向該電訊商確認。",
     );
     assert.equal(
       switched.faq?.[2]?.a,
@@ -1750,7 +1763,7 @@ describe("internal editorial notes stay off cleaned Chinese guide copy", () => {
     const switched = getGuide("switch-broadband");
     assert.match(
       switched?.faq?.map((item) => item.a).join("\n") ?? "",
-      /本頁唔會寫死每一間嘅文件。/,
+      /每間電訊商要嘅文件可以唔同，申請前向該電訊商確認。/,
     );
   });
 
@@ -1802,3 +1815,32 @@ describe("internal editorial notes stay off cleaned Chinese guide copy", () => {
 function mdLeak(text: string) {
   return text.includes("](") || text.includes("**");
 }
+
+describe("2027 pin and approved guide redirects", () => {
+  it("drops the editor instructions and keeps the three hub pages", () => {
+    const hub = getGuide("hk-telecom-broadband-price-comparison");
+    const intake = getGuide("new-estate-intake-broadband-timeline");
+    const switched = getGuide("switch-broadband");
+    assert.ok(hub && intake && switched);
+    const hubText = JSON.stringify(hub);
+    const intakeText = JSON.stringify(intake);
+    assert.equal(hubText.includes("兩頁唔合併"), false);
+    assert.match(hubText, /兩頁分開睇/);
+    assert.equal(intakeText.includes("唔好同朗然或樂啟軒當成同一個盤"), false);
+    assert.match(intakeText, /朗然同樂啟軒係另一個屋苑/);
+    assert.equal(switched.faq?.[1]?.a.includes("本頁唔會寫死"), false);
+    const index = readFileSync(join(here, "../routes/guides.tsx"), "utf8");
+    assert.match(index, /2027 核心格價及轉台必讀總表/);
+    assert.match(index, /hk-telecom-broadband-price-comparison/);
+    assert.match(index, /new-estate-intake-broadband-timeline/);
+    assert.match(index, /switch-broadband/);
+    const vercel = readFileSync(join(here, "../../vercel.json"), "utf8");
+    assert.match(vercel, /"source": "\/guides\/is-1000m-enough"/);
+    assert.match(vercel, /"destination": "\/guides\/1000m-or-2500m"/);
+    assert.equal(vercel.includes('"/guides/home-broadband-2026"'), false);
+    for (const source of ["village-fees", "village-cmhk", "village-onsite", "village-5g-test"]) {
+      assert.match(vercel, new RegExp(`"source": "/guides/${source}"`));
+    }
+    assert.match(vercel, /"destination": "\/guides\/village"/);
+  });
+});

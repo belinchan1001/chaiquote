@@ -105,12 +105,12 @@ export const TECH_NEWS_ARTICLES: readonly TechNewsArticle[] = [
     h1: "GTA 6 11月19日上場：主機先出，PC 同 Online 另計",
     description:
       "Rockstar Games《Grand Theft Auto VI》（GTA 6）訂於 2026 年 11 月 19 日在 PlayStation 5 同 Xbox Series X|S 發售。PC 版同多人 Online 尚未公布。內容僅供參考，實際發售、平台同售價以官方及平台商店確認為準。",
-    excerpt: "距離發售約兩個月。主機先出、午夜解鎖、GTA Online 會繼續營運。PC 同新 Online 仍未有官方期。",
+    excerpt: "發售日係 2026 年 11 月 19 日。主機先出、午夜解鎖、GTA Online 會繼續營運。PC 同新 Online 仍未有官方期。",
     seoTitleEn: "GTA 6 launches 19 Nov 2026 on PS5 and Xbox | 齊Quote",
     h1En: "GTA 6 on 19 November: consoles first, PC and Online still separate",
     descriptionEn:
       "Rockstar Games’ Grand Theft Auto VI is set for 19 November 2026 on PlayStation 5 and Xbox Series X|S. A PC edition and a new Online mode are not dated. Store price and platforms are confirmed by Rockstar and the storefronts.",
-    excerptEn: "About two months out. Consoles first, local midnight unlock, GTA Online continues. PC and a new Online mode are not dated.",
+    excerptEn: "Release date 19 November 2026. Consoles first, local midnight unlock, GTA Online continues. PC and a new Online mode are not dated.",
     bullets: [
       "官方發售日：2026 年 11 月 19 日（星期四），PlayStation 5 同 Xbox Series X|S。",
       "曾經由 2025、再由 2026 年 5 月 26 日延至 11 月 19 日；Rockstar 公開解釋係要打磨完成度。",
@@ -332,8 +332,21 @@ export function getTechNewsArticle(slug: string) {
   return TECH_NEWS_ARTICLES.find((item) => item.slug === slug);
 }
 
+/** Game posts that are not about a carrier. URLs still resolve; they are not listed. */
+const UNLISTED_NEWS_SLUGS = new Set([
+  "gta-6-november-2026",
+  "minecraft-dungeons-2-sep29",
+  "switch-sports-resort-oct22",
+  "assemble-nintendo-switch-wanchai",
+  "switch-2-hk-3700",
+]);
+
+export function isListedTechNews(article: { slug: string }) {
+  return !UNLISTED_NEWS_SLUGS.has(article.slug);
+}
+
 export function articlesInCategory(id: TechNewsCategoryId) {
-  return TECH_NEWS_ARTICLES.filter((item) => item.category === id);
+  return TECH_NEWS_ARTICLES.filter((item) => item.category === id && isListedTechNews(item));
 }
 
 /**
