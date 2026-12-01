@@ -33,6 +33,41 @@ function offerOf(plan: Plan): NewIntakeOffer {
   };
 }
 
+/** Public-rental preview when it ties the HOS/LPH 2000M plan on fee and term. */
+const PUBLIC_INTAKE_PREVIEW_ID = "hkbn-ftth-2x1000-36m-75-intake";
+
+function isLightPublicHousing(name: string, aliases: readonly string[]): boolean {
+  if (name.includes("簡約公屋")) return true;
+  return aliases.some((alias) => alias.includes("簡約公屋") || alias.includes("LPH"));
+}
+
+/**
+ * Fee, then term, then id. Traditional public rental ties HKBN 2×1000M with
+ * the HOS/LPH plan; id order would lead with the HOS title. Keep that offer
+ * in the list and lead with the public intake plan instead. HOS and 簡約公屋
+ * keep the fee order.
+ */
+export function orderNewIntakeOffers(
+  offers: NewIntakeOffer[],
+  traditionalPublic: boolean,
+): NewIntakeOffer[] {
+  const sorted = [...offers].sort(
+    (a, b) =>
+      a.monthlyFee - b.monthlyFee ||
+      a.contractMonths - b.contractMonths ||
+      a.id.localeCompare(b.id),
+  );
+  if (!traditionalPublic) return sorted;
+  const index = sorted.findIndex((offer) => offer.id === PUBLIC_INTAKE_PREVIEW_ID);
+  if (index <= 0) return sorted;
+  const pick = sorted[index];
+  const lead = sorted[0];
+  if (!pick || !lead) return sorted;
+  if (pick.monthlyFee !== lead.monthlyFee || pick.contractMonths !== lead.contractMonths)
+    return sorted;
+  return [pick, ...sorted.slice(0, index), ...sorted.slice(index + 1)];
+}
+
 function childBlocks(name: string) {
   const parentKey = compact(name);
   if (parentKey.length < 2) return [];
@@ -67,10 +102,13 @@ export function newIntakeCards(): NewIntakeCard[] {
     const record = ESTATES.find((estate) => estate.name === item.name);
     const transitional = isTransitionalHousingEstate(record ?? { name: item.name });
     const housing = housingFor(item.name);
+    const traditionalPublic =
+      housing === "public" && !isLightPublicHousing(item.name, record?.aliases ?? []);
     const offers = housing
-      ? filterPlans({ cat: "broadband", estate: item.name, housing, intake: true })
-          .map(offerOf)
-          .sort((a, b) => a.monthlyFee - b.monthlyFee || a.contractMonths - b.contractMonths || a.id.localeCompare(b.id))
+      ? orderNewIntakeOffers(
+          filterPlans({ cat: "broadband", estate: item.name, housing, intake: true }).map(offerOf),
+          traditionalPublic,
+        )
       : [];
     return {
       name: item.name,

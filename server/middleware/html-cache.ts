@@ -57,7 +57,8 @@ export default async function htmlCacheMiddleware(
   headers.set("Cache-Control", HTML_NO_CACHE);
   headers.set("CDN-Cache-Control", HTML_NO_CACHE);
   headers.set("Vercel-CDN-Cache-Control", HTML_NO_CACHE);
-  if (result.status === 404) {
+  // 404 returns above. A 5xx HTML document is the global error screen.
+  if (result.status >= 500) {
     headers.set("X-Robots-Tag", "noindex, follow");
   }
   return new Response(result.body, {

@@ -65,6 +65,18 @@ describe("HTML CDN cache", () => {
     assert.equal(cookied.headers.get("cache-control"), null);
   });
 
+  it("noindexes server error HTML and leaves a normal document without that header", async () => {
+    const ok = await htmlCacheMiddleware(page("/estates/yue-ying-lau"), async () => html(200));
+    assert.ok(ok instanceof Response);
+    assert.equal(ok.headers.get("x-robots-tag"), null);
+    assert.equal(ok.status, 200);
+
+    const crashed = await htmlCacheMiddleware(page("/estates/yue-ying-lau"), async () => html(500));
+    assert.ok(crashed instanceof Response);
+    assert.equal(crashed.headers.get("x-robots-tag"), "noindex, follow");
+    assert.equal(crashed.status, 500);
+  });
+
   it("leaves hashed /assets/* immutable", () => {
     const vercel = JSON.parse(
       readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../../vercel.json"), "utf8"),

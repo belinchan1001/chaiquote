@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ESTATES } from "./estates.ts";
-import { newIntakeCards } from "./new-intake-page.ts";
+import { newIntakeCards, orderNewIntakeOffers } from "./new-intake-page.ts";
 import { NEW_INTAKE } from "./estate-new-intake-names.ts";
 import { MESSAGES } from "./messages.ts";
 import { SITEMAP_PAGES } from "./seo.ts";
@@ -29,6 +29,35 @@ const FAQ = [
 
 const here = dirname(fileURLToPath(import.meta.url));
 
+describe("new intake preview title", () => {
+  it("leads a traditional public card with the public intake plan only when fee and term tie", () => {
+    const hos = {
+      id: "hgc-ftth-2000-hos-36m",
+      name: "新居屋／簡約公屋 2000M（36 個月＋Wi-Fi 7）",
+      monthlyFee: 75,
+      contractMonths: 36,
+    };
+    const pub = {
+      id: "hkbn-ftth-2x1000-36m-75-intake",
+      name: "2×1000M 新入伙特選（36 個月）",
+      monthlyFee: 75,
+      contractMonths: 36,
+    };
+    const tied = orderNewIntakeOffers([hos, pub], true);
+    assert.equal(tied[0]?.id, pub.id);
+    assert.equal(tied[1]?.id, hos.id);
+    assert.equal(tied[0]?.monthlyFee, 75);
+    assert.equal(tied[0]?.contractMonths, 36);
+    const hosCard = orderNewIntakeOffers([hos, pub], false);
+    assert.equal(hosCard[0]?.id, hos.id);
+    assert.equal(hosCard[1]?.id, pub.id);
+    const dearer = { ...pub, monthlyFee: 99 };
+    const keepCheaper = orderNewIntakeOffers([hos, dearer], true);
+    assert.equal(keepCheaper[0]?.id, hos.id);
+    assert.equal(keepCheaper[0]?.monthlyFee, 75);
+  });
+});
+
 describe("new intake landing", () => {
   it("prices each estate from its own named offers and does not borrow another housing type", () => {
     const cards = newIntakeCards();
@@ -39,15 +68,53 @@ describe("new intake landing", () => {
     assert.ok(munTin);
     assert.equal(munTin.housing, "public");
     assert.equal(munTin.offers[0]?.monthlyFee, 75);
-    assert.equal(munTin.offers.some((offer) => offer.id === "hkbn-ftth-2x1000-36m-75-intake"), true);
-    assert.equal(munTin.offers.some((offer) => offer.id === "netvigator-ftth-1000-36m-78-intake"), false);
+    assert.equal(
+      munTin.offers.some((offer) => offer.id === "hkbn-ftth-2x1000-36m-75-intake"),
+      true,
+    );
+    assert.equal(
+      munTin.offers.some((offer) => offer.id === "netvigator-ftth-1000-36m-78-intake"),
+      false,
+    );
     assert.equal(chunTung?.housing, "public");
-    assert.equal(chunTung?.offers.some((offer) => offer.monthlyFee === 75), true);
+    assert.equal(
+      chunTung?.offers.some((offer) => offer.monthlyFee === 75),
+      true,
+    );
     for (const card of [munTin, chunTung, cards.find((item) => item.name === "鳳凰嶺邨")]) {
       assert.ok(card);
-      assert.equal(card.offers.some((offer) => offer.name.includes("新居屋／簡約公屋")), false);
+      assert.equal(
+        card.offers.some((offer) => offer.name.includes("新居屋／簡約公屋")),
+        false,
+      );
+      assert.equal(card.offers[0]?.id, "hkbn-ftth-2x1000-36m-75-intake");
     }
-    assert.equal(cards.some((card) => card.name === "海璇" || card.name === "晉環"), false);
+    const hosTitle = "新居屋／簡約公屋 2000M（36 個月＋Wi-Fi 7）";
+    const publicTitle = "2×1000M 新入伙特選（36 個月）";
+    for (const name of ["漁映樓", "鴻鵠臺", "樂嶺都匯", "樂嶺樓"]) {
+      const card = cards.find((item) => item.name === name);
+      assert.ok(card, name);
+      assert.equal(card.housing, "public", name);
+      assert.equal(card.simplePublic, false, name);
+      assert.equal(card.offers[0]?.name, publicTitle, name);
+      assert.equal(card.offers[0]?.monthlyFee, 75, name);
+      assert.equal(card.offers[0]?.contractMonths, 36, name);
+      assert.equal(
+        card.offers.some((offer) => offer.name === hosTitle),
+        true,
+        name,
+      );
+    }
+    for (const name of ["盛緻苑", "世運道簡約公屋", "恆光街項目", "青福里項目", "欣寶路項目"]) {
+      const card = cards.find((item) => item.name === name);
+      assert.ok(card, name);
+      assert.equal(card.offers[0]?.name, hosTitle, name);
+      assert.equal(card.offers[0]?.monthlyFee, 75, name);
+    }
+    assert.equal(
+      cards.some((card) => card.name === "海璇" || card.name === "晉環"),
+      false,
+    );
     const pisces = cards.find((card) => card.name === "路德會雙魚薈");
     assert.ok(pisces);
     assert.equal(pisces.transitional, true);
@@ -56,7 +123,10 @@ describe("new intake landing", () => {
     assert.ok(privateCard);
     assert.equal(privateCard.housing, ESTATES.find((estate) => estate.name === "朗日峰")?.housing);
     assert.equal(privateCard.offers.length, 0);
-    assert.equal(privateCard.offers.some((offer) => offer.name.includes("樓類通用")), false);
+    assert.equal(
+      privateCard.offers.some((offer) => offer.name.includes("樓類通用")),
+      false,
+    );
     assert.ok(cards.some((card) => card.simplePublic && card.housing === "public"));
     assert.ok(SITEMAP_PAGES.some((page) => page.path === "/new-intake"));
     const page = readFileSync(join(here, "../routes/new-intake.tsx"), "utf8");
@@ -125,13 +195,19 @@ describe("new intake landing", () => {
     assert.match(page, /text-intake/);
     assert.match(page, /bg-intake/);
     assert.doesNotMatch(page, /混用/);
-    const crumbs = page.slice(page.indexOf('"@type": "BreadcrumbList"'), page.indexOf('"@type": "FAQPage"'));
+    const crumbs = page.slice(
+      page.indexOf('"@type": "BreadcrumbList"'),
+      page.indexOf('"@type": "FAQPage"'),
+    );
     assert.match(crumbs, /name: "首頁"/);
     assert.match(crumbs, /name: "屋苑索引"/);
     assert.match(crumbs, /name: "新入伙"/);
     assert.doesNotMatch(crumbs, /TITLE|｜齊Quote/);
     assert.doesNotMatch(page, /的/);
-    const restore = readFileSync(join(here, "../../scripts/restore-truncated-catalogues.mjs"), "utf8");
+    const restore = readFileSync(
+      join(here, "../../scripts/restore-truncated-catalogues.mjs"),
+      "utf8",
+    );
     assert.match(restore, /b86773afe803c90cd34ea95d6c0720ed92c74bd3\/src\/lib\/messages\.ts/);
     assert.doesNotMatch(page, /display:\s*none|line-clamp|truncate/);
     const listAt = page.indexOf("<ul");

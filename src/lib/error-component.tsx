@@ -3,7 +3,7 @@ import type { ErrorComponentProps } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { TriangleAlert } from "lucide-react";
 import { I18nProvider, useI18n } from "@/lib/i18n";
-import { reloadOnceForChunkError, rootErrorFields } from "@/lib/public-error";
+import { ERROR_PAGE_ROBOTS, reloadOnceForChunkError, rootErrorFields } from "@/lib/public-error";
 
 export function AppErrorInner({ error }: ErrorComponentProps) {
   const { t } = useI18n();
@@ -16,6 +16,7 @@ export function AppErrorInner({ error }: ErrorComponentProps) {
 
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-lg flex-col items-center justify-center px-4 py-20 text-center">
+      <meta name="robots" content={ERROR_PAGE_ROBOTS} />
       <TriangleAlert className="size-10 text-hot" aria-hidden />
       <h1 className="mt-4 text-title font-semibold">{fields.title}</h1>
       <p className="mt-3 text-sm text-muted">{fields.lead}</p>
