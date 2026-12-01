@@ -1072,6 +1072,54 @@ export function getEstatePageByName(name: string): EstatePage | undefined {
   return PAGE_BY_NAME.get(name);
 }
 
+export type PublicHousingBlockRedirect = {
+  name: string;
+  slug: string;
+  parentName: string;
+  parentSlug: string;
+  source: string;
+  destination: string;
+};
+
+/**
+ * Public-housing 樓／閣 pages that already have their own `/estates/{slug}`,
+ * a `parentEstate()`, and `isIndexableEstatePage` false. The destination is
+ * that parent's page. The block name is not used to choose a 邨. The route
+ * stays registered, so a missed edge redirect is not a 404. `vercel.json`
+ * lists the same paths with status 301.
+ */
+export function publicHousingBlockRedirects(): PublicHousingBlockRedirect[] {
+  const rows: PublicHousingBlockRedirect[] = [];
+  for (const page of ESTATE_PAGES) {
+    if (page.estate.housing !== "public") continue;
+    if (!/[樓閣]$/.test(page.estate.name)) continue;
+    const parent = parentEstate(page.estate);
+    if (!parent) continue;
+    if (isIndexableEstatePage(page)) continue;
+    const parentPage = PAGE_BY_NAME.get(parent.name);
+    if (!parentPage || parentPage.slug === page.slug) continue;
+    rows.push({
+      name: page.estate.name,
+      slug: page.slug,
+      parentName: parent.name,
+      parentSlug: parentPage.slug,
+      source: estatePagePath(page),
+      destination: estatePagePath(parentPage),
+    });
+  }
+  return rows;
+}
+
+/** Canonical path. A noindex row with a parent uses that parent's page. */
+export function estateCanonicalPath(page: EstatePage): string {
+  if (!isIndexableEstatePage(page)) {
+    const parent = parentEstate(page.estate);
+    const parentPage = parent ? PAGE_BY_NAME.get(parent.name) : undefined;
+    if (parentPage) return estatePagePath(parentPage);
+  }
+  return estatePagePath(page);
+}
+
 export function estateSelectTarget(estate: Estate): { kind: "page"; slug: string } | { kind: "plans"; estate: string; housing: Housing } {
   const page = PAGE_BY_NAME.get(estate.name);
   if (page) return { kind: "page", slug: page.slug };

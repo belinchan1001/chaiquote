@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ESTATES, matchKnownEstate, searchEstates } from "./estates.ts";
+import { ESTATES, matchKnownEstate, parentEstate, searchEstates } from "./estates.ts";
 import { formatFee, getPlan, isIcableDesignatedEstatePlan } from "./plans.ts";
 import { estateFaqJsonLd, estateJsonLd } from "./seo.ts";
 import { filterPlans } from "./plan-filter.ts";
@@ -22,10 +22,12 @@ import {
   isAddressListPlan,
   estateSelectTarget,
   estateSeoTitle,
+  estateCanonicalPath,
   getEstatePage,
   getEstatePageByName,
   INDEXABLE_ESTATE_PAGES,
   isIndexableEstatePage,
+  publicHousingBlockRedirects,
   SKIPPED_ESTATE_REQUESTS,
 } from "./estate-pages.ts";
 import {
@@ -766,5 +768,133 @@ describe("estate SEO pages", () => {
       assert.equal(item.href, `/estates/${item.slug}`);
       assert.notEqual(item.href, "/estates");
     }
+  });
+});
+
+describe("public housing block 301s", () => {
+  const redirects = publicHousingBlockRedirects();
+  const byName = new Map(redirects.map((row) => [row.name, row]));
+
+  it("301s each noindex public 樓／閣 to the parentEstate() page and keeps the route", () => {
+    assert.equal(redirects.length, 1563);
+    const sources = new Set<string>();
+    const sourcePaths = new Set(redirects.map((row) => row.source));
+    for (const row of redirects) {
+      assert.equal(sources.has(row.source), false, row.source);
+      sources.add(row.source);
+      assert.match(row.source, /^\/estates\/[a-z0-9]+(?:-[a-z0-9]+)*$/);
+      assert.match(row.destination, /^\/estates\/[a-z0-9]+(?:-[a-z0-9]+)*$/);
+      assert.notEqual(row.source, row.destination);
+      assert.equal(sourcePaths.has(row.destination), false, row.destination);
+      const page = getEstatePage(row.slug);
+      assert.equal(page?.estate.name, row.name);
+      assert.equal(page?.estate.housing, "public");
+      assert.equal(isIndexableEstatePage(page!), false);
+      assert.equal(parentEstate(page!.estate)?.name, row.parentName);
+      const parentPage = getEstatePageByName(row.parentName);
+      assert.equal(parentPage?.slug, row.parentSlug);
+      assert.equal(row.destination, `/estates/${parentPage!.slug}`);
+      assert.equal(estateCanonicalPath(page!), row.destination);
+      assert.equal(SITEMAP_PAGES.some((item) => item.path === row.source), false);
+    }
+    const tungTau = getEstatePage("tung-tau");
+    assert.ok(tungTau);
+    assert.equal(estateCanonicalPath(tungTau), "/estates/tung-tau");
+    assert.equal(getEstatePage("mei-tung-house")?.estate.name, "美東樓");
+  });
+
+  it("uses the #224 sample parents from parentEstate(), including 海富苑", () => {
+    const samples: [string, string, string, string][] = [
+      ["美東樓", "/estates/mei-tung-house", "/estates/tung-tau", "東頭邨"],
+      ["美寶樓", "/estates/mei-po-house", "/estates/mei-tung", "美東邨"],
+      ["美仁樓", "/estates/mei-yan-house", "/estates/mei-tung", "美東邨"],
+      ["美德樓", "/estates/mei-tak-house", "/estates/mei-tung", "美東邨"],
+      ["康東樓", "/estates/hong-tung-house", "/estates/tung-tau", "東頭邨"],
+      ["裕東樓", "/estates/yu-tung-house", "/estates/tung-tau", "東頭邨"],
+      ["耀東樓", "/estates/yiu-tung-house", "/estates/tung-tau", "東頭邨"],
+      ["富東樓", "/estates/fu-tung-house", "/estates/tung-tau", "東頭邨"],
+      ["泰東樓", "/estates/tai-tung-house", "/estates/tung-tau", "東頭邨"],
+      ["宏康樓", "/estates/wang-hong-house", "/estates/lok-fu", "樂富邨"],
+      ["健茵樓", "/estates/kin-yan-house", "/estates/hiu-yan-estate", "曉茵邨"],
+      ["雅田樓", "/estates/nga-tin-house", "/estates/pak-tin", "白田邨"],
+      ["進漁樓", "/estates/chun-yu-house", "/estates/sam-shing-estate", "三聖邨"],
+      ["泰民樓", "/estates/tai-man-house", "/estates/tai-yuen", "大元邨"],
+      ["海嵐閣", "/estates/hoi-lan-house", "/estates/hoi-fu-court", "海富苑"],
+    ];
+    for (const [name, source, destination, parentName] of samples) {
+      const row = byName.get(name);
+      assert.ok(row, name);
+      assert.equal(row.source, source, name);
+      assert.equal(row.destination, destination, name);
+      assert.equal(row.parentName, parentName, name);
+      assert.equal(parentEstate(name)?.name, parentName, name);
+    }
+    const notChuen = redirects.filter((row) => !row.parentName.endsWith("邨"));
+    assert.deepEqual(
+      notChuen.map((row) => [row.name, row.parentName, row.destination]),
+      [
+        ["海嵐閣", "海富苑", "/estates/hoi-fu-court"],
+        ["海泰閣", "海富苑", "/estates/hoi-fu-court"],
+        ["海裕閣", "海富苑", "/estates/hoi-fu-court"],
+        ["海韻閣", "海富苑", "/estates/hoi-fu-court"],
+        ["海欣閣", "海富苑", "/estates/hoi-fu-court"],
+      ],
+    );
+    assert.equal(byName.has("彩楊閣"), false);
+  });
+
+  it("writes the same paths into vercel.json as 301s and leaves other redirects alone", () => {
+    const vercel = JSON.parse(readFileSync(join(here, "../../vercel.json"), "utf8")) as {
+      redirects: { source: string; destination: string; statusCode: number; has?: unknown }[];
+    };
+    const estateRules = vercel.redirects.filter((rule) => rule.source.startsWith("/estates/"));
+    const other = vercel.redirects.filter((rule) => !rule.source.startsWith("/estates/"));
+    assert.deepEqual(
+      estateRules.map((rule) => [rule.source, rule.destination, rule.statusCode]),
+      redirects.map((row) => [row.source, row.destination, 301]),
+    );
+    assert.deepEqual(
+      other.map((rule) => rule.source),
+      [
+        "/go/broadband",
+        "/go/home5g",
+        "/go/village",
+        "/go/public",
+        "/go/private",
+        "/go/hkbn",
+        "/sales",
+        "/sales/:path*",
+        "/desk",
+        "/staff",
+        "/guides/is-1000m-enough",
+        "/guides/village-fees",
+        "/guides/village-cmhk",
+        "/guides/village-onsite",
+        "/guides/village-5g-test",
+        "/((?!.well-known/assetlinks.json$|manifest.webmanifest$).*)",
+        "/(.*)",
+        "/(.*)",
+      ],
+    );
+    const broadband = other.find((rule) => rule.source === "/go/broadband");
+    const home5g = other.find((rule) => rule.source === "/go/home5g");
+    assert.equal(broadband?.destination, "/plans?cat=broadband&from=ad");
+    assert.equal(broadband?.statusCode, 302);
+    assert.equal(home5g?.destination, "/plans?cat=home5g&from=ad");
+    assert.equal(home5g?.statusCode, 302);
+    assert.equal(
+      vercel.redirects.some((rule) => rule.source === "/guides/home-broadband-2026"),
+      false,
+    );
+    for (const rule of estateRules) {
+      assert.equal(rule.statusCode, 301);
+      assert.equal(rule.destination.startsWith("/estates/"), true);
+      assert.equal("has" in rule, false);
+    }
+    const route = readFileSync(join(here, "../routes/estates_.$slug.tsx"), "utf8");
+    assert.match(route, /getEstatePage\(params\.slug\)/);
+    assert.match(route, /if \(!page\) throw notFound\(\)/);
+    assert.match(route, /estateCanonicalPath\(page\)/);
+    assert.match(route, /noindex,follow/);
   });
 });

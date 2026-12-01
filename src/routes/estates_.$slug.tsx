@@ -10,20 +10,19 @@ import {
   estateFaq,
   estatePageFacts,
   estateSearchNote,
-  estatePagePath,
+  estateCanonicalPath,
   estatePageTitle,
   estatePlans,
   estateSeoDescription,
   estateSeoTitle,
   getEstatePage,
-  getEstatePageByName,
   isIndexableEstatePage,
   nearbyEstatePages,
   relatedGuideSlug,
 } from "@/lib/estate-pages";
 import { useI18n, usePageTitle } from "@/lib/i18n";
 import { canonicalUrl, notFoundHead } from "@/lib/canonical";
-import { estateDisplayName, parentEstate, placeDisplayName } from "@/lib/estates";
+import { estateDisplayName, placeDisplayName } from "@/lib/estates";
 import { estateFaqJsonLd, estateJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 import { isNetvigatorOnlyEstate } from "@/lib/estate-new-intake";
@@ -44,11 +43,8 @@ export const Route = createFileRoute("/estates_/$slug")({
     const { estate } = page;
     const title = estateSeoTitle(estate);
     const description = estateSeoDescription(estate);
-    const url = canonicalUrl(estatePagePath(page));
     const indexable = isIndexableEstatePage(page);
-    const parent = !indexable ? parentEstate(estate) : undefined;
-    const parentPage = parent ? getEstatePageByName(parent.name) : undefined;
-    const canonicalHref = parentPage ? canonicalUrl(estatePagePath(parentPage)) : url;
+    const canonicalHref = canonicalUrl(estateCanonicalPath(page));
     return {
       meta: [
         { title },
