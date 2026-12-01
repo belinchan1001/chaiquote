@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { applyRestoredMessagesCopy, applyVillageHubCite } from "./restore-truncated-catalogues.mjs";
+import { applyFromFeeLabel, applyRestoredMessagesCopy, applyVillageHubCite } from "./restore-truncated-catalogues.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const PIN = "b86773afe803c90cd34ea95d6c0720ed92c74bd3";
@@ -15,7 +15,7 @@ test("production catalogue restore rewrites the pinned HKBN flash window to 15 D
   assert.match(script, new RegExp(`${PIN}/src/lib/messages\\.ts`));
   assert.doesNotMatch(script, new RegExp(SUPERSEDED));
   assert.match(script, /after: applyRestoredMessagesCopy/);
-  assert.match(script, /return applyVillageHubCite\(applySep30RegisterCopy\(text\)\)/);
+  assert.match(script, /return applyFromFeeLabel\(applyVillageHubCite\(applySep30RegisterCopy\(text\)\)\)/);
 
   const pinned = execFileSync("git", ["show", `${PIN}:src/lib/messages.ts`], { encoding: "utf8" });
   assert.match(pinned, /須 2026-09-22 至 2026-11-30 成功預約安裝/);
@@ -28,6 +28,16 @@ test("production catalogue restore rewrites the pinned HKBN flash window to 15 D
   assert.doesNotMatch(patched, /村屋由指定地址優惠 \{fee218\}／月起/);
   assert.doesNotMatch(patched, /村屋由指定地址優惠 HK\$218／月起/);
   assert.doesNotMatch(patched, /村屋由指定地址優惠／月起/);
+  assert.match(pinned, /fromFee: "\{fee\} 起"/);
+  assert.match(pinned, /fromFee: "From \{fee\}"/);
+  assert.match(patched, /fromFee: "\{fee\}／月"/);
+  assert.match(patched, /fromFee: "\{fee\}\/month"/);
+  assert.doesNotMatch(patched, /fromFee: "\{fee\} 起"/);
+  assert.doesNotMatch(patched, /fromFee: "From \{fee\}"/);
+  const revertedFee = patched.replace('fromFee: "{fee}／月"', 'fromFee: "{fee} 起"');
+  assert.equal(applyFromFeeLabel(revertedFee).includes('fromFee: "{fee} 起"'), false);
+  assert.match(applyFromFeeLabel(revertedFee), /fromFee: "\{fee\}／月"/);
+  assert.throws(() => applyFromFeeLabel("no fromFee label"), /did not land the listed monthly fee label/);
   assert.match(patched, /約 \{fee58\}／月（\{months58\} 個月）/);
   const englishCite = "Village houses from a specified-address promo of {fee218}/month";
   assert.equal(patched.includes(englishCite), pinned.includes(englishCite));

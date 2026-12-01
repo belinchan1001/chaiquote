@@ -89,8 +89,34 @@ export function applyVillageHubCite(text) {
   return next;
 }
 
+/**
+ * The same pin labels the catalogue tile "{fee} 起" / "From {fee}".
+ * That is a starting-price floor. Rewrite only those two keys to the
+ * listed monthly fee. Do not retarget the pin.
+ */
+const FROM_FEE_LABEL_OLD = [
+  ['fromFee: "{fee} 起"', 'fromFee: "{fee}／月"'],
+  ['fromFee: "From {fee}"', 'fromFee: "{fee}/month"'],
+];
+const FROM_FEE_LABEL_NEW = ['fromFee: "{fee}／月"', 'fromFee: "{fee}/month"'];
+const FROM_FEE_LABEL_STALE = ['fromFee: "{fee} 起"', 'fromFee: "From {fee}"'];
+
+export function applyFromFeeLabel(text) {
+  let next = text;
+  for (const [from, to] of FROM_FEE_LABEL_OLD) next = next.split(from).join(to);
+  const missing = FROM_FEE_LABEL_NEW.filter((phrase) => !next.includes(phrase));
+  if (missing.length > 0) {
+    throw new Error(`messages.ts restore did not land the listed monthly fee label (${missing.join("; ")})`);
+  }
+  const left = FROM_FEE_LABEL_STALE.filter((phrase) => next.includes(phrase));
+  if (left.length > 0) {
+    throw new Error(`messages.ts restore still has the old from-fee floor (${left.join("; ")})`);
+  }
+  return next;
+}
+
 export function applyRestoredMessagesCopy(text) {
-  return applyVillageHubCite(applySep30RegisterCopy(text));
+  return applyFromFeeLabel(applyVillageHubCite(applySep30RegisterCopy(text)));
 }
 
 function isDirectRun() {
@@ -111,9 +137,10 @@ const FILES = [
     // Must be a commit whose messages.ts already contains every key the app
     // renders, including the locked 齊Quote AI entry. Bump this hash whenever
     // src/lib/messages.ts changes, or the build will ship an older catalogue.
-    // after() rewrites the HKBN flash deadline to 15 Dec 2026 成功登記 and the
-    // village directory cite to 村屋有指定地址優惠 {fee218}／月. This pin still
-    // has the older wording for both. Do not retarget the pin for either.
+    // after() rewrites the HKBN flash deadline to 15 Dec 2026 成功登記, the
+    // village directory cite to 村屋有指定地址優惠 {fee218}／月, and fromFee
+    // from "{fee} 起" / "From {fee}" to the listed monthly fee. This pin still
+    // has the older wording. Do not retarget the pin.
     url: "https://raw.githubusercontent.com/belinchan1001/chaiquote/b86773afe803c90cd34ea95d6c0720ed92c74bd3/src/lib/messages.ts",
     minBytes: 40000,
     after: applyRestoredMessagesCopy,

@@ -53,12 +53,12 @@ export const GUIDE_ARTICLES: Guide[] = [
           [
             "[公屋／居屋](/guides/public-hos-fees)",
             "約 HK$58–98／月",
-            "有線指定屋苑 $58 起（48 個月）；HKBN 約 $98（36 個月）",
+            "有線指定屋苑列出 $58（48 個月）；HKBN 約 $98（36 個月）",
           ],
           [
             "[私樓](/guides/private-1000-fees)",
             "約 HK$88–109／月",
-            "有線私人樓宇 $88 起；HKBN 約 $109（24 個月）",
+            "有線私人樓宇列出 $88；HKBN 約 $109（24 個月）",
           ],
           [
             "[村屋](/guides/village)",
@@ -80,12 +80,12 @@ export const GUIDE_ARTICLES: Guide[] = [
           [
             "[Public / HOS](/guides/public-hos-fees)",
             "about HK$58–98/month",
-            "i-Cable designated estates from $58 (48 months); HKBN about $98 (36 months)",
+            "i-Cable designated estates list $58 (48 months); HKBN about $98 (36 months)",
           ],
           [
             "[Private](/guides/private-1000-fees)",
             "about HK$88–109/month",
-            "i-Cable private buildings from $88; HKBN about $109 (24 months)",
+            "i-Cable private buildings list $88; HKBN about $109 (24 months)",
           ],
           [
             "[Village](/guides/village)",
@@ -140,9 +140,9 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "公屋、居屋、私樓、村屋點睇",
         paragraphs: [
           "多數會唔同價，唔好當同一張表。批量合約同計劃代碼可以分開，所以篩選時要揀啱「公屋」或「居屋」。",
-          "站內列出嘅 1000M 例子，公居屋大約由 **HK$58／月**起（例如有線指定屋苑 48 個月計劃），亦有約 **HK$98／月** 一類（例如香港寬頻 36 個月）。呢啲係站內列出參考，唔保證你個邨一定有。",
+          "站內列出嘅 1000M 例子，公居屋有一條有線指定屋苑 48 個月計劃 **HK$58／月**，亦有約 **HK$98／月** 一類（例如香港寬頻 36 個月）。呢啲係站內列出參考，唔保證你個邨一定有。",
           "想知點解要分開報，可以睇 [公屋同居屋寬頻有咩分別](/guides/public-vs-hos)。屋苑例子例如 [天耀邨](/estates/tin-yiu)：用公屋表，唔好用嘉湖私樓價去估。",
-          "選擇通常多啲。站內列出嘅私樓 1000M 例子大約 **HK$88–109／月**（例如有線私人樓宇 36 個月 HK$88 起；香港寬頻 24 個月 HK$109）。部分計劃卡會標明同時適用公屋／居屋——以計劃卡為準，唔好反過來用公居屋最低價估所有私樓。",
+          "選擇通常多啲。站內列出嘅私樓 1000M 例子大約 **HK$88–109／月**（例如有線私人樓宇 36 個月列出 HK$88；香港寬頻 24 個月 HK$109）。部分計劃卡會標明同時適用公屋／居屋——以計劃卡為準，唔好反過來用公居屋最低價估所有私樓。",
           "屋苑例子例如 [太古城](/estates/taikoo-shing)：先確認樓類係私樓，再對計劃。",
           `${VILLAGE_SPECIFIED_ADDRESS_CITE}香港寬頻特選村屋 2000M 約 **HK$229／月**係另一個例子，表上可以去到約 **HK$376／月**；供應商同覆蓋要因應地址再問。`,
           "你如果住新界村屋，應該先睇 [中國移動香港村屋 1000M](/guides/village)、[村屋光纖點算](/guides/village) 同 [村屋光纖月費表](/guides/village)。拉唔到線，或者想同無線方案一齊比較，可以再睇 [光纖定 5G 家居](/guides/fiber-vs-5g)。",
@@ -155,7 +155,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           },
           {
             kind: "p",
-            text: "站內列出嘅 1000M 例子，公居屋大約由 **HK$58／月**起（例如有線指定屋苑 48 個月計劃），亦有約 **HK$98／月** 一類（例如香港寬頻 36 個月）。呢啲係站內列出參考，唔保證你個邨一定有。",
+            text: "站內列出嘅 1000M 例子，公居屋有一條有線指定屋苑 48 個月計劃 **HK$58／月**，亦有約 **HK$98／月** 一類（例如香港寬頻 36 個月）。呢啲係站內列出參考，唔保證你個邨一定有。",
           },
           {
             kind: "p",
@@ -164,7 +164,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           { kind: "h3", text: "私樓" },
           {
             kind: "p",
-            text: "選擇通常多啲。站內列出嘅私樓 1000M 例子大約 **HK$88–109／月**（例如有線私人樓宇 36 個月 HK$88 起；香港寬頻 24 個月 HK$109）。部分計劃卡會標明同時適用公屋／居屋——以計劃卡為準，唔好反過來用公居屋最低價估所有私樓。",
+            text: "選擇通常多啲。站內列出嘅私樓 1000M 例子大約 **HK$88–109／月**（例如有線私人樓宇 36 個月列出 HK$88；香港寬頻 24 個月 HK$109）。部分計劃卡會標明同時適用公屋／居屋——以計劃卡為準，唔好反過來用公居屋最低價估所有私樓。",
           },
           {
             kind: "p",
@@ -282,9 +282,9 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "Public, HOS, private and village",
         paragraphs: [
           "They are often different prices. Do not treat them as one table. Bulk contracts and plan codes can be separate, so filter “public” or “HOS” on purpose.",
-          "Listed 1000M examples for public / HOS start at about **HK$58/month** (for example an i-Cable designated-estate 48-month plan) and also around **HK$98/month** (for example HKBN, 36 months). These are listed references. They do not mean your estate has them.",
+          "Listed 1000M examples for public / HOS include an i-Cable designated-estate 48-month plan at **HK$58/month** and also around **HK$98/month** (for example HKBN, 36 months). These are listed references. They do not mean your estate has them.",
           "Why the quotes are separate: [public vs HOS broadband](/guides/public-vs-hos). Example estate: [Tin Yiu Estate](/estates/tin-yiu). Use the public-housing table. Do not estimate it with a Kingswood Villas private-estate price.",
-          "There are usually more choices. Listed private 1000M examples are about **HK$88–109/month** (i-Cable private buildings, 36 months, from HK$88; HKBN, 24 months, HK$109). Some plan cards say they also apply to public housing or HOS — follow the plan card. Do not use the lowest public / HOS price for every private flat.",
+          "There are usually more choices. Listed private 1000M examples are about **HK$88–109/month** (i-Cable private buildings, 36 months, listed at HK$88; HKBN, 24 months, HK$109). Some plan cards say they also apply to public housing or HOS — follow the plan card. Do not use the lowest public / HOS price for every private flat.",
           "Example estate: [Taikoo Shing](/estates/taikoo-shing). Confirm it is private, then compare plans.",
           `${VILLAGE_SPECIFIED_ADDRESS_CITE_EN} HKBN selected village 2000M at about **HK$229/month** is another example, and the table goes up to about **HK$376/month**. The provider and coverage still depend on the address.`,
           "If you live in a New Territories village house, start with [CMHK village 1000M](/guides/village), [village fibre](/guides/village) and the [village fibre fee table](/guides/village). If a line cannot be pulled, or you want a wireless option beside it, see [fibre or 5G home](/guides/fiber-vs-5g).",
@@ -297,7 +297,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           },
           {
             kind: "p",
-            text: "Listed 1000M examples for public / HOS start at about **HK$58/month** (for example an i-Cable designated-estate 48-month plan) and also around **HK$98/month** (for example HKBN, 36 months). These are listed references. They do not mean your estate has them.",
+            text: "Listed 1000M examples for public / HOS include an i-Cable designated-estate 48-month plan at **HK$58/month** and also around **HK$98/month** (for example HKBN, 36 months). These are listed references. They do not mean your estate has them.",
           },
           {
             kind: "p",
@@ -306,7 +306,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           { kind: "h3", text: "Private" },
           {
             kind: "p",
-            text: "There are usually more choices. Listed private 1000M examples are about **HK$88–109/month** (i-Cable private buildings, 36 months, from HK$88; HKBN, 24 months, HK$109). Some plan cards say they also apply to public housing or HOS — follow the plan card. Do not use the lowest public / HOS price for every private flat.",
+            text: "There are usually more choices. Listed private 1000M examples are about **HK$88–109/month** (i-Cable private buildings, 36 months, listed at HK$88; HKBN, 24 months, HK$109). Some plan cards say they also apply to public housing or HOS — follow the plan card. Do not use the lowest public / HOS price for every private flat.",
           },
           {
             kind: "p",
@@ -1529,7 +1529,7 @@ export const GUIDE_ARTICLES: Guide[] = [
     faq: [
       {
         q: "公屋寬頻月費大概幾錢？",
-        a: "公屋 1000M 站內列出由有線 HK$58／48 個月起，完整表就係本頁。HGC 轉台 HK$75／36 個月，香港寬頻 HK$98／36 個月。呢啲唔係保證價，亦唔代表你屋邨一定有。實際以電訊商確認為準。",
+        a: "公屋 1000M 站內有一條有線指定屋苑例子 HK$58／月（48 個月），完整表就係本頁。HGC 轉台 HK$75／36 個月，香港寬頻 HK$98／36 個月。呢啲唔係保證價，亦唔代表你屋邨一定有。實際以電訊商確認為準。",
       },
       {
         q: "公屋同居屋價會唔會一樣？",
@@ -1551,7 +1551,7 @@ export const GUIDE_ARTICLES: Guide[] = [
     faqEn: [
       {
         q: "What are typical public-housing fibre monthly fees?",
-        a: "Listed public-housing 1000M starts at i-Cable HK$58 / 48 months. This page is the full table. HGC switch is HK$75 / 36 months and HKBN is HK$98 / 36 months. These are not guaranteed prices and do not mean your estate has them.",
+        a: "One listed public-housing 1000M example is i-Cable HK$58/month (48 months). This page is the full table. HGC switch is HK$75 / 36 months and HKBN is HK$98 / 36 months. These are not guaranteed prices and do not mean your estate has them.",
       },
       {
         q: "Are public-housing and HOS fees the same?",
@@ -2006,11 +2006,11 @@ export const GUIDE_ARTICLES: Guide[] = [
       },
       {
         q: "六大電訊 1000M 大約幾錢？",
-        a: "有線 1000M 站內列出由 HK$58 起，分樓類表見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees) 同 [私樓 1000M 參考月費](/guides/private-1000-fees)。本頁係六大電訊一眼範圍。以下 1000M 參考沿用站內計劃卡，唔係劃一價，亦唔係排名。請到[光纖格價](/plans?cat=broadband)頁按屋苑核對最新計劃卡。香港寬頻約 HK$98–109；網上行約 HK$108；HGC 約 HK$75–89（私樓常見約 HK$89）；有線約 HK$58–68（唔計 myTV）；中國移動香港約 HK$88–98；數碼通約 HK$88。唔係劃一價，亦唔係保證價。快閃另計，唔入主表。村屋見 [村屋光纖月費](/guides/village)。",
+        a: "有線 1000M 站內有指定屋苑例子 HK$58／月（48 個月），分樓類表見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees) 同 [私樓 1000M 參考月費](/guides/private-1000-fees)。本頁係六大電訊一眼範圍。以下 1000M 參考沿用站內計劃卡，唔係劃一價，亦唔係排名。請到[光纖格價](/plans?cat=broadband)頁按屋苑核對最新計劃卡。香港寬頻約 HK$98–109；網上行約 HK$108；HGC 約 HK$75–89（私樓常見約 HK$89）；有線約 HK$58–68（唔計 myTV）；中國移動香港約 HK$88–98；數碼通約 HK$88。唔係劃一價，亦唔係保證價。快閃另計，唔入主表。村屋見 [村屋光纖月費](/guides/village)。",
       },
       {
         q: "公屋同居屋月費點解會唔同？",
-        a: "公屋 1000M 站內列出由 HK$58 起，完整表見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)。公屋同居屋好多時分開批量計劃，篩選時分開揀。頁上數字只係站內列出、僅供參考。",
+        a: "公屋 1000M 站內有一條有線指定屋苑例子 HK$58／月（48 個月），完整表見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)。公屋同居屋好多時分開批量計劃，篩選時分開揀。頁上數字只係站內列出、僅供參考。",
       },
       {
         q: "村屋可唔可以用最低嗰格？",
@@ -2044,11 +2044,11 @@ export const GUIDE_ARTICLES: Guide[] = [
       },
       {
         q: "What do the six carriers charge for 1000M?",
-        a: "Listed i-Cable 1000M starts at HK$58. Housing tables: [public / HOS 1000M](/guides/public-hos-fees) and [private 1000M](/guides/private-1000-fees). This page is the six-carrier range, still to be confirmed: HKBN about HK$98–109; Netvigator about HK$108; HGC about HK$75–89 (private estates often about HK$89); i-Cable about HK$58–68 (myTV not included); CMHK about HK$88–98; SmarTone about HK$88. Not one flat price and not a guaranteed fee. Flash offers stay off this table. Villages: [village fibre fees](/guides/village).",
+        a: "One listed i-Cable 1000M example is the designated-estate plan at HK$58/month (48 months). Housing tables: [public / HOS 1000M](/guides/public-hos-fees) and [private 1000M](/guides/private-1000-fees). This page is the six-carrier range, still to be confirmed: HKBN about HK$98–109; Netvigator about HK$108; HGC about HK$75–89 (private estates often about HK$89); i-Cable about HK$58–68 (myTV not included); CMHK about HK$88–98; SmarTone about HK$88. Not one flat price and not a guaranteed fee. Flash offers stay off this table. Villages: [village fibre fees](/guides/village).",
       },
       {
         q: "Why do public-housing and HOS fees differ?",
-        a: "Listed public-housing 1000M starts at HK$58. Full table: [public / HOS 1000M reference fees](/guides/public-hos-fees). Public and HOS often have separate bulk plans. Figures on this page are listed on the site, for reference only.",
+        a: "One listed public-housing 1000M example is i-Cable designated-estate HK$58/month for 48 months. Full table: [public / HOS 1000M reference fees](/guides/public-hos-fees). Public and HOS often have separate bulk plans. Figures on this page are listed on the site, for reference only.",
       },
       {
         q: "Can a village house use the lowest cell?",
@@ -2240,7 +2240,7 @@ export const GUIDE_ARTICLES: Guide[] = [
     faq: [
       {
         q: "私樓寬頻月費大概幾錢？",
-        a: "私樓 1000M 站內列出由有線 HK$88／36 個月起，完整表就係本頁。HGC HK$89／39 個月，香港寬頻 HK$98／36 個月。公居屋表由 HK$58 起，見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)，唔好混用。唔係保證價。",
+        a: "私樓 1000M 站內有一條有線私人樓宇例子 HK$88／月（36 個月），完整表就係本頁。HGC HK$89／39 個月，香港寬頻 HK$98／36 個月。公居屋表嘅有線指定屋苑例子係 HK$58／月（48 個月），見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)，唔好混用。唔係保證價。",
       },
       {
         q: "係咪保證價？",
@@ -2258,7 +2258,7 @@ export const GUIDE_ARTICLES: Guide[] = [
     faqEn: [
       {
         q: "What are typical private-estate fibre monthly fees?",
-        a: "Listed private-estate 1000M starts at i-Cable HK$88 / 36 months. This page is the full table. HGC is HK$89 / 39 months and HKBN is HK$98 / 36 months. Public / HOS starts at HK$58: [public / HOS 1000M](/guides/public-hos-fees). Do not mix them. Not a guaranteed price.",
+        a: "One listed private-estate 1000M example is i-Cable HK$88/month (36 months). This page is the full table. HGC is HK$89 / 39 months and HKBN is HK$98 / 36 months. One public / HOS example is i-Cable designated-estate HK$58/month for 48 months: [public / HOS 1000M](/guides/public-hos-fees). Do not mix them. Not a guaranteed price.",
       },
       {
         q: "Is this a guaranteed price?",
@@ -4818,7 +4818,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "元朗唔係一區一價",
         paragraphs: [
           "搜「元朗寬頻」見到嘅，多數仍然要先分樓類。朗屏邨、水邊圍邨係公屋；鳳庭苑、宏富苑係居屋；YOHO Town、YOHO Midtown、加州花園、錦繡花園、峻巒係私樓。同一條 1000M，三種樓類計劃可以完全唔同。",
-          "全港用同一套表：公居屋 1000M 站內列出由 HK$58 起，見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)；村屋見 [村屋光纖月費](/guides/village)。呢區用全港同一套樓類參考月費，請按你嘅樓類睇對應月費頁。天水圍地址喺齊Quote 歸入元朗區，但天耀邨、嘉湖山莊**唔好**用呢頁嘅例子混埋，見 [天水圍寬頻](/guides/tin-shui-wai)。下列月費係**站內列出**例子，**僅供參考**，唔代表你座樓一定有。呢張表**唔係排名**。公屋同居屋點分，見 [公屋同居屋有咩分別](/guides/public-vs-hos)。",
+          "全港用同一套表：公居屋 1000M 站內有一條有線指定屋苑例子 HK$58／月（48 個月），見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)；村屋見 [村屋光纖月費](/guides/village)。呢區用全港同一套樓類參考月費，請按你嘅樓類睇對應月費頁。天水圍地址喺齊Quote 歸入元朗區，但天耀邨、嘉湖山莊**唔好**用呢頁嘅例子混埋，見 [天水圍寬頻](/guides/tin-shui-wai)。下列月費係**站內列出**例子，**僅供參考**，唔代表你座樓一定有。呢張表**唔係排名**。公屋同居屋點分，見 [公屋同居屋有咩分別](/guides/public-vs-hos)。",
         ],
       },
       {
@@ -4906,7 +4906,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "Not one district price",
         paragraphs: [
           "Yuen Long searches still start with housing type. Long Ping and Shui Pin Wai are public; Fung Ting Court is HOS; YOHO Town is private. The same 1000M line can be a different plan in each.",
-          "Use the same Hong Kong tables: listed public / HOS 1000M starts at HK$58 ([public / HOS 1000M](/guides/public-hos-fees)); private estates ([private 1000M](/guides/private-1000-fees)); villages ([village fibre fees](/guides/village)). This page does not copy a second price list. Tin Shui Wai is filed under Yuen Long, but Tin Yiu and Kingswood **do not** use this page. See [Tin Shui Wai](/guides/tin-shui-wai). Fees below are **listed on this site**, **for reference only**. This table is **not a ranking**. Public vs HOS: [public vs HOS](/guides/public-vs-hos).",
+          "Use the same Hong Kong tables: one listed public / HOS 1000M example is i-Cable designated-estate HK$58/month for 48 months ([public / HOS 1000M](/guides/public-hos-fees)); private estates ([private 1000M](/guides/private-1000-fees)); villages ([village fibre fees](/guides/village)). This page does not copy a second price list. Tin Shui Wai is filed under Yuen Long, but Tin Yiu and Kingswood **do not** use this page. See [Tin Shui Wai](/guides/tin-shui-wai). Fees below are **listed on this site**, **for reference only**. This table is **not a ranking**. Public vs HOS: [public vs HOS](/guides/public-vs-hos).",
         ],
       },
       {
@@ -4991,7 +4991,7 @@ export const GUIDE_ARTICLES: Guide[] = [
     faq: [
       {
         q: "元朗寬頻月費係咪全區一樣？",
-        a: "公屋 1000M 站內列出由 HK$58 起，完整表見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)。元朗唔係全區一價。天水圍見 [天水圍寬頻](/guides/tin-shui-wai)。頁上數字僅供參考。",
+        a: "公屋 1000M 站內有一條有線指定屋苑例子 HK$58／月（48 個月），完整表見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)。元朗唔係全區一價。天水圍見 [天水圍寬頻](/guides/tin-shui-wai)。頁上數字僅供參考。",
       },
       {
         q: "朗屏邨可唔可以用 YOHO 嗰行價？",
@@ -5005,7 +5005,7 @@ export const GUIDE_ARTICLES: Guide[] = [
     faqEn: [
       {
         q: "Is Yuen Long one broadband fee?",
-        a: "Listed public / HOS 1000M starts at HK$58. Full table: [public / HOS 1000M](/guides/public-hos-fees). Private estates: [private 1000M](/guides/private-1000-fees). Yuen Long is not one fee. Tin Shui Wai has its own page. Figures here are for reference only.",
+        a: "One listed public / HOS 1000M example is i-Cable designated-estate HK$58/month for 48 months. Full table: [public / HOS 1000M](/guides/public-hos-fees). Private estates: [private 1000M](/guides/private-1000-fees). Yuen Long is not one fee. Tin Shui Wai has its own page. Figures here are for reference only.",
       },
       {
         q: "Can Long Ping use a YOHO row?",
@@ -5420,7 +5420,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "屯門唔係一區一價",
         paragraphs: [
           "搜「屯門寬頻」見到嘅，多數仍然要先分樓類。良景邨、山景邨、大興邨、安定邨係公屋；兆康苑、兆翠苑係居屋；黃金海岸、瓏門、愛琴灣係私樓。同一條 1000M，三種樓類計劃可以完全唔同。",
-          "全港用同一套表：公居屋 1000M 站內列出由 HK$58 起，見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)；村屋見 [村屋光纖月費](/guides/village)。呢區用全港同一套樓類參考月費，請按你嘅樓類睇對應月費頁。下列月費係**站內列出**例子，**僅供參考**，唔代表你座樓一定有。呢張表**唔係排名**。公屋同居屋點分，見 [公屋同居屋有咩分別](/guides/public-vs-hos)。",
+          "全港用同一套表：公居屋 1000M 站內有一條有線指定屋苑例子 HK$58／月（48 個月），見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)；村屋見 [村屋光纖月費](/guides/village)。呢區用全港同一套樓類參考月費，請按你嘅樓類睇對應月費頁。下列月費係**站內列出**例子，**僅供參考**，唔代表你座樓一定有。呢張表**唔係排名**。公屋同居屋點分，見 [公屋同居屋有咩分別](/guides/public-vs-hos)。",
         ],
       },
       {
@@ -5508,7 +5508,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "Not one district price",
         paragraphs: [
           "Tuen Mun searches still start with housing type. Leung King and Shan King are public; Siu Hong Court is HOS; Gold Coast and Century Gateway are private. The same 1000M line can be a different plan in each.",
-          "Use the same Hong Kong tables: listed public / HOS 1000M starts at HK$58 ([public / HOS 1000M](/guides/public-hos-fees)); private estates ([private 1000M](/guides/private-1000-fees)); villages ([village fibre fees](/guides/village)). This page does not copy a second price list. Fees below are **listed on this site**, **for reference only**. This table is **not a ranking**. Public vs HOS: [public vs HOS](/guides/public-vs-hos).",
+          "Use the same Hong Kong tables: one listed public / HOS 1000M example is i-Cable designated-estate HK$58/month for 48 months ([public / HOS 1000M](/guides/public-hos-fees)); private estates ([private 1000M](/guides/private-1000-fees)); villages ([village fibre fees](/guides/village)). This page does not copy a second price list. Fees below are **listed on this site**, **for reference only**. This table is **not a ranking**. Public vs HOS: [public vs HOS](/guides/public-vs-hos).",
         ],
       },
       {
@@ -5593,7 +5593,7 @@ export const GUIDE_ARTICLES: Guide[] = [
     faq: [
       {
         q: "屯門寬頻月費係咪全區一樣？",
-        a: "公屋 1000M 站內列出由 HK$58 起，完整表見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)。屯門唔係全區一價，公屋、居屋、私樓分開報。頁上數字僅供參考。",
+        a: "公屋 1000M 站內有一條有線指定屋苑例子 HK$58／月（48 個月），完整表見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)。屯門唔係全區一價，公屋、居屋、私樓分開報。頁上數字僅供參考。",
       },
       {
         q: "良景邨可唔可以用黃金海岸嗰行價？",
@@ -5607,7 +5607,7 @@ export const GUIDE_ARTICLES: Guide[] = [
     faqEn: [
       {
         q: "Is Tuen Mun one broadband fee?",
-        a: "Listed public / HOS 1000M starts at HK$58. Full table: [public / HOS 1000M](/guides/public-hos-fees). Private estates: [private 1000M](/guides/private-1000-fees). Tuen Mun is not one fee. Figures here are for reference only.",
+        a: "One listed public / HOS 1000M example is i-Cable designated-estate HK$58/month for 48 months. Full table: [public / HOS 1000M](/guides/public-hos-fees). Private estates: [private 1000M](/guides/private-1000-fees). Tuen Mun is not one fee. Figures here are for reference only.",
       },
       {
         q: "Can Leung King use a Gold Coast row?",
@@ -6010,7 +6010,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "觀塘同九龍灣唔係一區一價",
         paragraphs: [
           "搜「觀塘寬頻」或者「九龍灣寬頻」見到嘅，多數仍然要先分樓類。觀塘邨、坪石邨、啟業邨、牛頭角上邨、順利邨、秀茂坪邨、藍田邨係公屋；康華苑、鯉安苑、順緻苑係居屋；德福花園、淘大花園、麗晶花園、麗港城、匯景花園係私樓。同一條 1000M，三種樓類計劃可以完全唔同。",
-          "全港用同一套表：公居屋 1000M 站內列出由 HK$58 起，見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)；村屋見 [村屋光纖月費](/guides/village)。呢區用全港同一套樓類參考月費，請按你嘅樓類睇對應月費頁。九龍灣喺觀塘區入面，唔係另一張區價。德福花園、麗晶花園、啟業邨、坪石邨都要按自己嘅樓類睇。下列月費係**站內列出**例子，**僅供參考**，唔代表你座樓一定有。呢張表**唔係排名**。公屋同居屋點分，見 [公屋同居屋有咩分別](/guides/public-vs-hos)。",
+          "全港用同一套表：公居屋 1000M 站內有一條有線指定屋苑例子 HK$58／月（48 個月），見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)；村屋見 [村屋光纖月費](/guides/village)。呢區用全港同一套樓類參考月費，請按你嘅樓類睇對應月費頁。九龍灣喺觀塘區入面，唔係另一張區價。德福花園、麗晶花園、啟業邨、坪石邨都要按自己嘅樓類睇。下列月費係**站內列出**例子，**僅供參考**，唔代表你座樓一定有。呢張表**唔係排名**。公屋同居屋點分，見 [公屋同居屋有咩分別](/guides/public-vs-hos)。",
         ],
       },
       {
@@ -6098,7 +6098,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "Not one district price",
         paragraphs: [
           "Kwun Tong and Kowloon Bay searches still start with housing type. Kwun Tong Estate, Ping Shek and Kai Yip are public; Hong Wah Court is HOS; Telford Gardens and Laguna City are private. The same 1000M line can be a different plan in each.",
-          "Use the same Hong Kong tables: listed public / HOS 1000M starts at HK$58 ([public / HOS 1000M](/guides/public-hos-fees)); private estates ([private 1000M](/guides/private-1000-fees)); villages ([village fibre fees](/guides/village)). This page does not copy a second price list. Kowloon Bay sits inside Kwun Tong district. It is not a second price list. Fees below are **listed on this site**, **for reference only**. This table is **not a ranking**. Public vs HOS: [public vs HOS](/guides/public-vs-hos).",
+          "Use the same Hong Kong tables: one listed public / HOS 1000M example is i-Cable designated-estate HK$58/month for 48 months ([public / HOS 1000M](/guides/public-hos-fees)); private estates ([private 1000M](/guides/private-1000-fees)); villages ([village fibre fees](/guides/village)). This page does not copy a second price list. Kowloon Bay sits inside Kwun Tong district. It is not a second price list. Fees below are **listed on this site**, **for reference only**. This table is **not a ranking**. Public vs HOS: [public vs HOS](/guides/public-vs-hos).",
         ],
       },
       {
@@ -6183,7 +6183,7 @@ export const GUIDE_ARTICLES: Guide[] = [
     faq: [
       {
         q: "觀塘寬頻月費係咪全區一樣？",
-        a: "公屋 1000M 站內列出由 HK$58 起，完整表見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)。觀塘同九龍灣唔係全區一價，仍然要先分樓類。頁上數字僅供參考。",
+        a: "公屋 1000M 站內有一條有線指定屋苑例子 HK$58／月（48 個月），完整表見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)。觀塘同九龍灣唔係全區一價，仍然要先分樓類。頁上數字僅供參考。",
       },
       {
         q: "坪石邨可唔可以用德福花園嗰行價？",
@@ -6197,7 +6197,7 @@ export const GUIDE_ARTICLES: Guide[] = [
     faqEn: [
       {
         q: "Is Kwun Tong one broadband fee?",
-        a: "Listed public / HOS 1000M starts at HK$58. Full table: [public / HOS 1000M](/guides/public-hos-fees). Private estates: [private 1000M](/guides/private-1000-fees). Kwun Tong and Kowloon Bay are not one fee. Figures here are for reference only.",
+        a: "One listed public / HOS 1000M example is i-Cable designated-estate HK$58/month for 48 months. Full table: [public / HOS 1000M](/guides/public-hos-fees). Private estates: [private 1000M](/guides/private-1000-fees). Kwun Tong and Kowloon Bay are not one fee. Figures here are for reference only.",
       },
       {
         q: "Can Ping Shek use a Telford Gardens row?",
@@ -6264,7 +6264,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "馬鞍山要同沙田其他屋苑分開睇樓類",
         paragraphs: [
           "行政區上馬鞍山屬沙田，但搜「馬鞍山寬頻」仍然要先分樓類。耀安邨、恆安邨係公屋；錦英苑、錦豐苑、富安花園係居屋；新港城、迎海、銀禧花園、聽濤雅苑、馬鞍山中心係私樓。同一條 1000M，公屋價同私樓價可以唔同。",
-          "全港用同一套表：公居屋 1000M 站內列出由 HK$58 起，見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)；村屋見 [村屋光纖月費](/guides/village)。呢區用全港同一套樓類參考月費，請按你嘅樓類睇對應月費頁。沙田第一城、瀝源邨、禾輋邨**唔好**用呢頁嘅例子混埋，見 [沙田寬頻](/guides/sha-tin)。下列月費係**站內列出**例子，**僅供參考**，唔代表你座樓一定有。呢張表**唔係排名**。公屋同居屋點分，見 [公屋同居屋有咩分別](/guides/public-vs-hos)。",
+          "全港用同一套表：公居屋 1000M 站內有一條有線指定屋苑例子 HK$58／月（48 個月），見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)；村屋見 [村屋光纖月費](/guides/village)。呢區用全港同一套樓類參考月費，請按你嘅樓類睇對應月費頁。沙田第一城、瀝源邨、禾輋邨**唔好**用呢頁嘅例子混埋，見 [沙田寬頻](/guides/sha-tin)。下列月費係**站內列出**例子，**僅供參考**，唔代表你座樓一定有。呢張表**唔係排名**。公屋同居屋點分，見 [公屋同居屋有咩分別](/guides/public-vs-hos)。",
         ],
       },
       {
@@ -6352,7 +6352,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "Sort Ma On Shan by housing type",
         paragraphs: [
           "Ma On Shan is in Sha Tin district, but a search still starts with housing type. Yiu On and Heng On are public; Kam Ying Court is HOS; Sunshine City and Double Cove are private. The same 1000M line can be a different plan in each.",
-          "Use the same Hong Kong tables: listed public / HOS 1000M starts at HK$58 ([public / HOS 1000M](/guides/public-hos-fees)); private estates ([private 1000M](/guides/private-1000-fees)); villages ([village fibre fees](/guides/village)). This page does not copy a second price list. City One and Lek Yuen **do not** use this page. See [Sha Tin](/guides/sha-tin). Fees below are **listed on this site**, **for reference only**. This table is **not a ranking**. Public vs HOS: [public vs HOS](/guides/public-vs-hos).",
+          "Use the same Hong Kong tables: one listed public / HOS 1000M example is i-Cable designated-estate HK$58/month for 48 months ([public / HOS 1000M](/guides/public-hos-fees)); private estates ([private 1000M](/guides/private-1000-fees)); villages ([village fibre fees](/guides/village)). This page does not copy a second price list. City One and Lek Yuen **do not** use this page. See [Sha Tin](/guides/sha-tin). Fees below are **listed on this site**, **for reference only**. This table is **not a ranking**. Public vs HOS: [public vs HOS](/guides/public-vs-hos).",
         ],
       },
       {
@@ -6437,7 +6437,7 @@ export const GUIDE_ARTICLES: Guide[] = [
     faq: [
       {
         q: "馬鞍山寬頻月費係咪全區一樣？",
-        a: "公屋 1000M 站內列出由 HK$58 起，完整表見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)。馬鞍山唔係全區一價。沙田第一城同瀝源邨見 [沙田寬頻](/guides/sha-tin)。頁上數字僅供參考。",
+        a: "公屋 1000M 站內有一條有線指定屋苑例子 HK$58／月（48 個月），完整表見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)。馬鞍山唔係全區一價。沙田第一城同瀝源邨見 [沙田寬頻](/guides/sha-tin)。頁上數字僅供參考。",
       },
       {
         q: "耀安邨可唔可以用新港城嗰行價？",
@@ -6451,7 +6451,7 @@ export const GUIDE_ARTICLES: Guide[] = [
     faqEn: [
       {
         q: "Is Ma On Shan one broadband fee?",
-        a: "Listed public / HOS 1000M starts at HK$58. Full table: [public / HOS 1000M](/guides/public-hos-fees). Private estates: [private 1000M](/guides/private-1000-fees). Ma On Shan is not one fee. City One and Lek Yuen are on the [Sha Tin](/guides/sha-tin) page. Figures here are for reference only.",
+        a: "One listed public / HOS 1000M example is i-Cable designated-estate HK$58/month for 48 months. Full table: [public / HOS 1000M](/guides/public-hos-fees). Private estates: [private 1000M](/guides/private-1000-fees). Ma On Shan is not one fee. City One and Lek Yuen are on the [Sha Tin](/guides/sha-tin) page. Figures here are for reference only.",
       },
       {
         q: "Can Yiu On use a Sunshine City row?",
@@ -7224,12 +7224,12 @@ export const GUIDE_ARTICLES: Guide[] = [
         rows: [
           [
             "公居屋 1000M",
-            "約 HK$98／月起（36 個月連 Wi-Fi 7，或 24 個月快閃）",
+            "列出約 HK$98／月（36 個月連 Wi-Fi 7，或 24 個月快閃）",
             "約 HK$108／月（36 個月＋路由器）；HK$128／月（36 個月＋Wi-Fi 6）",
           ],
           [
             "私樓 1000M",
-            "約 HK$98／月起（同上；另有 HK$109／24 個月）",
+            "列出約 HK$98／月（同上；另有 HK$109／24 個月）",
             "約 HK$108／月（36 個月＋路由器）；綑綁方案約 HK$186–198／月",
           ],
           [
@@ -7239,7 +7239,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           ],
           [
             "私樓 2500M",
-            "約 HK$148–149／月起；影視會籍例子 HK$178／36 個月",
+            "列出約 HK$148–149／月；影視會籍例子 HK$178／36 個月",
             "約 HK$178／月（36 個月＋Wi-Fi 7）；綑綁方案約 HK$244／月",
           ],
           [
@@ -7265,12 +7265,12 @@ export const GUIDE_ARTICLES: Guide[] = [
         rows: [
           [
             "Public / HOS 1000M",
-            "from about HK$98/month (36 months with Wi-Fi 7, or a 24-month flash offer)",
+            "lists about HK$98/month (36 months with Wi-Fi 7, or a 24-month flash offer)",
             "about HK$108/month (36 months + router); HK$128/month (36 months + Wi-Fi 6)",
           ],
           [
             "Private 1000M",
-            "from about HK$98/month (same as above; also HK$109 for 24 months)",
+            "lists about HK$98/month (same as above; also HK$109 for 24 months)",
             "about HK$108/month (36 months + router); bundled plans about HK$186–198/month",
           ],
           [
@@ -7280,7 +7280,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           ],
           [
             "Private 2500M",
-            "from about HK$148–149/month; a TV-membership example is HK$178 for 36 months",
+            "lists about HK$148–149/month; a TV-membership example is HK$178 for 36 months",
             "about HK$178/month (36 months + Wi-Fi 7); a bundled plan about HK$244/month",
           ],
           [

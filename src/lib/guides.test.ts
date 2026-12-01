@@ -1745,8 +1745,10 @@ describe("internal editorial notes stay off cleaned Chinese guide copy", () => {
     assert.equal(home5g.modified, "2026-11-29");
 
     assert.match(chinesePublicText(year.slug), /免費比較/);
-    assert.match(chinesePublicText("yuen-long"), /由 HK\$58 起/);
-    assert.match(chinesePublicText("sha-tin"), /由 HK\$58 起/);
+    assert.match(chinesePublicText("yuen-long"), /有線指定屋苑例子 HK\$58／月（48 個月）/);
+    assert.doesNotMatch(chinesePublicText("yuen-long"), /由 HK\$58 起/);
+    assert.match(chinesePublicText("sha-tin"), /有線指定屋苑例子 HK\$58／月（48 個月）/);
+    assert.doesNotMatch(chinesePublicText("sha-tin"), /由 HK\$58 起/);
 
     const earlyLine = "呢頁唔放任何金額例子。決定之前，對住合約原文問清未完約期、終止費同路由器點處理。";
     assert.match(early.description, /呢頁唔放任何金額例子。決定之前，對住合約原文問清未完約期、終止費同路由器點處理。/);
