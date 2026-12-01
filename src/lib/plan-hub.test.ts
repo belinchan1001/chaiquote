@@ -254,7 +254,7 @@ describe("plan category hub", () => {
     assert.equal(zh.lead, plansBroadbandLead("zh"));
     assert.match(
       zh.lead,
-      /^齊Quote 係獨立寬頻比較站。光纖參考月費按樓類：公居屋約 HK\$58–98、私樓約 HK\$88–109、村屋由指定地址優惠 HK\$218／月起（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK\$680），唔等於所有村屋都係呢個價；同系列正價為 HK\$378。（資料更新 \d{4}-\d{2}-\d{2}）；唔係全港劃一價，以電訊商確認為準。$/,
+      /^齊Quote 係獨立寬頻比較站。光纖參考月費按樓類：公居屋約 HK\$58–98、私樓約 HK\$88–109、村屋有指定地址優惠 HK\$218／月（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK\$680），唔等於所有村屋都係呢個價；同系列正價為 HK\$378。（資料更新 \d{4}-\d{2}-\d{2}）；唔係全港劃一價，以電訊商確認為準。$/,
     );
     assert.equal(zh.lead.includes(PLANS_LISTING_COPY_DATE.broadband), true);
     assert.doesNotMatch(`${zh.h1}${zh.lead}`, /最平|最抵|最低|全港最平/);
@@ -352,7 +352,7 @@ describe("plan category hub", () => {
     assert.equal(zhParts.after.startsWith("）"), true);
     assert.equal(
       zh,
-      "齊Quote 係獨立寬頻比較站。光纖參考月費按樓類：公居屋約 HK$58–98、私樓約 HK$88–109、村屋由指定地址優惠 HK$218／月起（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK$680），唔等於所有村屋都係呢個價；同系列正價為 HK$378。（資料更新 2026-11-21）；唔係全港劃一價，以電訊商確認為準。",
+      "齊Quote 係獨立寬頻比較站。光纖參考月費按樓類：公居屋約 HK$58–98、私樓約 HK$88–109、村屋有指定地址優惠 HK$218／月（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK$680），唔等於所有村屋都係呢個價；同系列正價為 HK$378。（資料更新 2026-11-21）；唔係全港劃一價，以電訊商確認為準。",
     );
     const en = plansBroadbandLead("en", "2026-11-21");
     const enParts = plansBroadbandLeadParts(en);

@@ -102,11 +102,13 @@ describe("guide manuscript dates vs catalogue stamp", () => {
 });
 
 describe("village guide cite", () => {
-  const opening = `${linkCmhkVillageAmounts(VILLAGE_SPECIFIED_ADDRESS_CITE)}唔好用私樓或公屋價。有冇線睇條村、條街，列出嘅月費係參考例子。完整表見 [村屋光纖月費](/guides/village-fees)。新選擇見 [中國移動香港村屋 1000M](/guides/village-cmhk)。`;
-  const cite = `${VILLAGE_SPECIFIED_ADDRESS_CITE}唔好用太古城、嘉湖或公屋價去估。有冇線睇條村、條街，列出嘅月費係參考例子。覆蓋要填完整地址。`;
+  const villageFee =
+    "村屋有指定地址優惠 HK$218／月（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK$680），唔等於所有村屋都係呢個價；同系列正價為 HK$378。";
+  const opening = `${linkCmhkVillageAmounts(villageFee)}唔好用私樓或公屋價。有冇線睇條村、條街，列出嘅月費係參考例子。四間固網商牌面月費見本頁「站內參考月費」。`;
+  const cite = `${villageFee}唔好用太古城、嘉湖或公屋價去估。有冇線睇條村、條街，列出嘅月費係參考例子。覆蓋要填完整地址。`;
   const who =
     "站內列出嘅村屋光纖計劃，包括中國移動香港、香港寬頻、網上行同 HGC。有線同數碼通嘅家居光纖計劃唔適用村屋。";
-  const fees = `${linkCmhkVillageAmounts(VILLAGE_SPECIFIED_ADDRESS_CITE)}香港寬頻特選村屋 2000M（24 個月）HK$229。網上行村屋 1000M（36 個月）HK$278。HGC 村屋 1G 連電話（24 個月）HK$319。完整表見 [村屋光纖月費](/guides/village-fees)。新選擇見 [中國移動香港村屋 1000M](/guides/village-cmhk)。`;
+  const fees = `${linkCmhkVillageAmounts(villageFee)}香港寬頻特選村屋 2000M（24 個月）HK$229。網上行村屋 1000M（36 個月）HK$278。HGC 村屋 1G 連電話（24 個月）HK$319。四間固網商牌面月費見上面個表。`;
 
   it("locks the specified-address cite, and keeps CMHK in the provider list", () => {
     const guide = getGuide("village");
@@ -128,6 +130,19 @@ describe("village guide cite", () => {
       "如果你而家轉台，要先查舊約完約日，再約新線；做法係先裝後停，見[轉台寬頻](/guides/switch-broadband)。",
     );
     assert.equal(guide.body[1]?.paragraphs[0], fees);
+    const matrix = guide.body[1]?.matrix;
+    assert.ok(matrix);
+    assert.deepEqual(matrix.headers, ["固網商", "計劃", "牌面月費", "合約"]);
+    assert.deepEqual(
+      matrix.rows.map((row) => [row[0], row[2], row[3]]),
+      [
+        ["中國移動香港（指定地址）", "HK$218／月", "24 個月"],
+        ["中國移動香港（正價）", "HK$378／月", "24 個月"],
+        ["香港寬頻", "HK$229／月", "24 個月"],
+        ["網上行", "HK$278／月", "36 個月"],
+        ["HGC", "HK$319／月", "24 個月"],
+      ],
+    );
     assert.equal(fees.includes("網上行村屋 1000M（36 個月）HK$278"), true);
     assert.equal(fees.includes("網上行村屋 1000M（24 個月）"), false);
     assert.equal(
@@ -142,7 +157,7 @@ describe("village guide cite", () => {
     assert.equal(guide.body[1]?.paragraphs[2]?.includes("嗰啲月費"), true);
     assert.equal(
       guide.body[2]?.paragraphs[0],
-      "拉線路經、井蓋、天台機位，網上相睇唔晒。需要就約[實地視察同現場測 5G](/guides/village-onsite)。",
+      "拉線路經、井蓋、天台機位，網上相睇唔晒。需要就約實地視察同現場測 5G。",
     );
     assert.equal(
       guide.body[2]?.paragraphs[1],
@@ -152,7 +167,10 @@ describe("village guide cite", () => {
       guide.body[2]?.paragraphs[2],
       "以上僅供參考，唔係排名，亦唔保證你座村屋一定有線；實際覆蓋、安裝期、月費同合約，一律以電訊商確認為準。",
     );
-    assert.match(guide.excerptEn, /specified-address promo of \[HK\$218\/month\]/);
+    assert.match(guide.excerptEn, /have a specified-address promo of \[HK\$218\/month\]/);
+    assert.doesNotMatch(guide.excerpt ?? "", /／月起/);
+    assert.doesNotMatch(guide.faq?.[0]?.a ?? "", /／月起/);
+    assert.doesNotMatch(`${guide.excerpt}\n${guide.excerptEn}\n${guide.descriptionEn}`, /\/guides\/village-fees|\/guides\/village-cmhk/);
     assert.match(guide.excerptEn, /list price in the same series is \[HK\$378\]/);
     assert.match(guide.descriptionEn ?? "", /specified-address promo of HK\$218\/month/);
     assert.match(guide.descriptionEn ?? "", /list price in the same series is HK\$378/);
@@ -162,10 +180,10 @@ describe("village guide cite", () => {
     );
     assert.equal(
       guide.bodyEn[1]?.paragraphs[0],
-      "Village houses from a specified-address promo of [HK$218/month](/plans/cmhk-ftth-1000-village-24m-218) (CMHK village 1000M, 24 months, installation waived from HK$680) are not that price at every village house; the list price in the same series is [HK$378](/plans/cmhk-ftth-1000-village-24m-378). HKBN selected village 2000M (24 months) is HK$229. Netvigator village 1000M (36 months) is HK$278. HGC village 1G with a phone line (24 months) is HK$319. Full table: [village fibre fees](/guides/village-fees). New choice: [CMHK village 1000M](/guides/village-cmhk).",
+      "Village houses have a specified-address promo of [HK$218/month](/plans/cmhk-ftth-1000-village-24m-218) (CMHK village 1000M, 24 months, installation waived from HK$680). That promo is not the price at every village house; the list price in the same series is [HK$378](/plans/cmhk-ftth-1000-village-24m-378). HKBN selected village 2000M (24 months) is HK$229. Netvigator village 1000M (36 months) is HK$278. HGC village 1G with a phone line (24 months) is HK$319. The four-carrier table is above.",
     );
     assert.equal(guidePlainText(opening).includes("["), false);
-    assert.equal(guidePlainText(opening).includes(VILLAGE_SPECIFIED_ADDRESS_CITE), true);
+    assert.equal(guidePlainText(opening).includes("村屋有指定地址優惠 HK$218／月"), true);
     assert.doesNotMatch(guidePlainText(opening), /村屋由 HK\$218(?:／月)?起/);
     assert.equal(sitemapLastmod("/guides/village"), "2026-11-20");
 
@@ -200,12 +218,12 @@ describe("village guide cite", () => {
     assert.equal((fees.match(/HK\$229/g) ?? []).length, 1);
     assert.match(opening, /\/plans\/cmhk-ftth-1000-village-24m-218/);
     assert.match(opening, /\/plans\/cmhk-ftth-1000-village-24m-378/);
-    assert.match(opening, /\/guides\/village-fees/);
-    assert.match(opening, /\/guides\/village-cmhk/);
+    assert.doesNotMatch(opening, /\/guides\/village-fees/);
+    assert.doesNotMatch(opening, /\/guides\/village-cmhk/);
     assert.match(fees, /\/plans\/cmhk-ftth-1000-village-24m-218/);
     assert.match(fees, /\/plans\/cmhk-ftth-1000-village-24m-378/);
-    assert.match(fees, /\/guides\/village-fees/);
-    assert.equal(guide.related?.includes("village-cmhk"), true);
+    assert.doesNotMatch(fees, /\/guides\/village-fees/);
+    assert.equal(guide.related?.includes("village-cmhk"), false);
     assert.deepEqual(
       guide.plans?.map((item) => item.href),
       ["/plans?cat=broadband&housing=village", "/plans?cat=home5g"],
@@ -214,7 +232,7 @@ describe("village guide cite", () => {
     assert.equal(guide.plansOnlyCta, undefined);
     assert.deepEqual(
       guide.estates?.map((item) => item.href),
-      ["/estates", "/guides/village-onsite"],
+      ["/estates"],
     );
 
     const page = readFileSync(join(here, "../routes/guides_.$slug.tsx"), "utf8");
@@ -297,7 +315,6 @@ describe("HKBN vs Netvigator guide", () => {
       "/guides/public-hos-fees",
       "/guides/private-1000-fees",
       "/guides/village",
-      "/guides/village-fees",
       "/guides/1000m-or-2500m",
       "/guides/contract-fees",
       "/plans?cat=broadband",
@@ -423,7 +440,7 @@ describe("HKBN vs Netvigator guide", () => {
       "全站（各電訊商）光纖參考：",
       "公居屋約 HK$58–98／月",
       "私樓約 HK$88–109／月",
-      "村屋由指定地址優惠 HK$218／月起",
+      "村屋有指定地址優惠 HK$218／月",
       "中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK$680",
       "唔等於所有村屋都係呢個價",
       "同系列正價為 HK$378。",
@@ -518,7 +535,6 @@ describe("village fibre fee guide", () => {
       "/plans?cat=broadband&housing=village",
       "/plans?cat=home5g",
       "/guides/village",
-      "/guides/village-onsite",
       "/guides/home-broadband-2026",
       "/guides/private-1000-fees",
       "/guides/home5g",
@@ -528,11 +544,11 @@ describe("village fibre fee guide", () => {
       "/plans/hkbn-village-2000-24m",
       "/plans/cmhk-ftth-1000-village-24m-218",
       "/plans/cmhk-ftth-1000-village-24m-378",
-      "/guides/village-cmhk",
     ]) {
       assert.equal(page.includes(href), true, href);
     }
-    assert.equal(guide.related?.includes("village-cmhk"), true);
+    assert.equal(page.includes("/guides/village-cmhk"), false);
+    assert.equal(guide.related?.includes("village-cmhk"), false);
     assert.equal(guide.plansOnlyCta, undefined);
     assert.equal(sitemapLastmod("/guides/village-fees"), "2026-11-14");
   });
@@ -561,10 +577,10 @@ describe("CMHK village 1000M guide", () => {
         labelEn: "Village fibre plans",
       },
     ]);
-    assert.deepEqual(guide.related, ["village", "village-fees", "fiber"]);
-    assert.equal(getGuide("fiber")?.related?.includes("village-cmhk"), true);
-    assert.equal(getGuide("village")?.related?.includes("village-cmhk"), true);
-    assert.equal(getGuide("village-fees")?.related?.includes("village-cmhk"), true);
+    assert.deepEqual(guide.related, ["village", "fiber"]);
+    assert.equal(getGuide("fiber")?.related?.includes("village"), true);
+    assert.equal(getGuide("village")?.related?.includes("village-cmhk"), false);
+    assert.equal(getGuide("village-fees")?.related?.includes("village"), true);
 
     assert.equal(guide.answer?.lead.length, 0);
     assert.equal(guidePlainText(guide.answer?.cite ?? ""), VILLAGE_CMHK_OPENING);
@@ -589,7 +605,7 @@ describe("CMHK village 1000M guide", () => {
     assert.equal(guidePlainText(guide.excerpt), VILLAGE_CMHK_OPENING);
     assert.match(guide.answer?.cite ?? "", /\/plans\/cmhk-ftth-1000-village-24m-378/);
     assert.match(guide.answer?.cite ?? "", /\/plans\/cmhk-ftth-1000-village-24m-218/);
-    assert.match(guide.answer?.afterCite?.[0] ?? "", /\[村屋光纖月費\]\(\/guides\/village-fees\)/);
+    assert.match(guide.answer?.afterCite?.[0] ?? "", /\[村屋光纖月費\]\(\/guides\/village\)/);
     assert.match(guide.answer?.afterCite?.[0] ?? "", /\[村屋光纖點算\]\(\/guides\/village\)/);
 
     const table = guide.answer?.table;
@@ -607,7 +623,7 @@ describe("CMHK village 1000M guide", () => {
     assert.equal(table.rows[2]?.[1], "HK$229");
     assert.equal(table.rows[3]?.[1], "HK$278");
     assert.equal(table.rows[4]?.[1], "HK$319");
-    assert.match(table.notes?.[0] ?? "", /\/guides\/village-fees/);
+    assert.match(table.notes?.[0] ?? "", /\/guides\/village/);
 
     const route = readFileSync(join(here, "../routes/guides_.$slug.tsx"), "utf8");
     const tableFn = route.slice(
@@ -632,7 +648,7 @@ describe("CMHK village 1000M guide", () => {
     assert.equal(page.includes("WhatsApp"), false);
     assert.match(page, /\/plans\?cat=broadband&housing=village/);
     assert.match(page, /\/guides\/village/);
-    assert.match(page, /\/guides\/village-fees/);
+    assert.doesNotMatch(page, /\/guides\/village-fees/);
 
     const fiber = getGuide("fiber");
     assert.equal(fiber?.answer?.cite.includes(VILLAGE_SPECIFIED_ADDRESS_CITE), true);
@@ -841,7 +857,7 @@ describe("total-cost and contract-fee guides", () => {
         assert.equal(/[、，。：]$/u.test(visible.trim()), false, item);
       }
     }
-    assert.match(worked?.paragraphs.at(-1) ?? "", /\[村屋光纖月費\]\(\/guides\/village-fees\)/);
+    assert.match(worked?.paragraphs.at(-1) ?? "", /\[村屋光纖月費\]\(\/guides\/village\)/);
     assert.doesNotMatch(worked?.paragraphs.at(-1) ?? "", /HK\$218|HK\$378/);
 
     assert.equal(
@@ -1067,7 +1083,7 @@ describe("switch and renewal guides", () => {
     assert.equal(concepts?.matrix?.rows.length, 4);
     assert.match(
       switched.body.find((section) => section.heading === "新線安裝期")?.paragraphs[0] ?? "",
-      /\[村屋寬頻：實地視察同現場測 5G\]\(https:\/\/www\.chaiquote\.hk\/guides\/village-onsite\)/,
+      /\[村屋寬頻：實地視察同現場測 5G\]\(https:\/\/www\.chaiquote\.hk\/guides\/village\)/,
     );
     assert.match(
       switched.body.find((section) => section.heading === "安裝費、預繳、路由器")?.paragraphs[2] ?? "",
@@ -1097,7 +1113,7 @@ describe("switch and renewal guides", () => {
     );
     assert.equal(
       switched.faq?.[1]?.a,
-      "通常要身分證明同安裝地址；有時會問舊台月結單或者管理處資料。實際清單以電訊商申請要求為準，本頁唔會寫死每一間嘅文件。",
+      "通常要身分證明同安裝地址；有時會問舊台月結單或者管理處資料。每間電訊商要嘅文件可以唔同，申請前向該電訊商確認。",
     );
     assert.equal(
       switched.faq?.[2]?.a,
@@ -1750,7 +1766,7 @@ describe("internal editorial notes stay off cleaned Chinese guide copy", () => {
     const switched = getGuide("switch-broadband");
     assert.match(
       switched?.faq?.map((item) => item.a).join("\n") ?? "",
-      /本頁唔會寫死每一間嘅文件。/,
+      /每間電訊商要嘅文件可以唔同，申請前向該電訊商確認。/,
     );
   });
 
@@ -1802,6 +1818,36 @@ describe("internal editorial notes stay off cleaned Chinese guide copy", () => {
 function mdLeak(text: string) {
   return text.includes("](") || text.includes("**");
 }
+
+describe("2027 pin and approved guide redirects", () => {
+  it("drops the editor instructions and keeps the three hub pages", () => {
+    const hub = getGuide("hk-telecom-broadband-price-comparison");
+    const intake = getGuide("new-estate-intake-broadband-timeline");
+    const switched = getGuide("switch-broadband");
+    assert.ok(hub && intake && switched);
+    const hubText = JSON.stringify(hub);
+    const intakeText = JSON.stringify(intake);
+    assert.equal(hubText.includes("兩頁唔合併"), false);
+    assert.match(hubText, /兩頁分開睇/);
+    assert.equal(intakeText.includes("唔好同朗然或樂啟軒當成同一個盤"), false);
+    assert.match(intakeText, /朗然同樂啟軒係另外兩個屋苑/);
+    assert.match(intakeText, /樂啟軒同「樂啟都匯」出租部分唔係同一個項目/);
+    assert.equal(switched.faq?.[1]?.a.includes("本頁唔會寫死"), false);
+    const index = readFileSync(join(here, "../routes/guides.tsx"), "utf8");
+    assert.match(index, /2027 核心格價及轉台必讀總表/);
+    assert.match(index, /hk-telecom-broadband-price-comparison/);
+    assert.match(index, /new-estate-intake-broadband-timeline/);
+    assert.match(index, /switch-broadband/);
+    const vercel = readFileSync(join(here, "../../vercel.json"), "utf8");
+    assert.match(vercel, /"source": "\/guides\/is-1000m-enough"/);
+    assert.match(vercel, /"destination": "\/guides\/1000m-or-2500m"/);
+    assert.equal(vercel.includes('"/guides/home-broadband-2026"'), false);
+    for (const source of ["village-fees", "village-cmhk", "village-onsite", "village-5g-test"]) {
+      assert.match(vercel, new RegExp(`"source": "/guides/${source}"`));
+    }
+    assert.match(vercel, /"destination": "\/guides\/village"/);
+  });
+});
 
 describe("guide table of contents", () => {
   it("puts a real space between the number and the heading, and renders one nav", () => {

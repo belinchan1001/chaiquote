@@ -61,9 +61,9 @@ export const GUIDE_ARTICLES: Guide[] = [
             "有線私人樓宇 $88 起；HKBN 約 $109（24 個月）",
           ],
           [
-            "[村屋](/guides/village-fees)",
+            "[村屋](/guides/village)",
             "指定地址優惠 HK$218／月；正價 HK$378",
-            "唔等於所有村屋。見 [中國移動香港村屋 1000M](/guides/village-cmhk)。",
+            "唔等於所有村屋。見 [中國移動香港村屋 1000M](/guides/village)。",
           ],
         ],
       },
@@ -88,9 +88,9 @@ export const GUIDE_ARTICLES: Guide[] = [
             "i-Cable private buildings from $88; HKBN about $109 (24 months)",
           ],
           [
-            "[Village](/guides/village-fees)",
+            "[Village](/guides/village)",
             "specified-address promo HK$218/month; list price HK$378",
-            "Not every village house. See [CMHK village 1000M](/guides/village-cmhk).",
+            "Not every village house. See [CMHK village 1000M](/guides/village).",
           ],
         ],
       },
@@ -103,10 +103,8 @@ export const GUIDE_ARTICLES: Guide[] = [
       "home-broadband-2026",
       "public-hos-fees",
       "private-1000-fees",
-      "village-fees",
-      "village-cmhk",
-      "public-vs-hos",
       "village",
+      "public-vs-hos",
       "fiber-vs-5g",
       "1000m-or-2500m",
       "switch-broadband",
@@ -147,7 +145,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           "選擇通常多啲。站內列出嘅私樓 1000M 例子大約 **HK$88–109／月**（例如有線私人樓宇 36 個月 HK$88 起；香港寬頻 24 個月 HK$109）。部分計劃卡會標明同時適用公屋／居屋——以計劃卡為準，唔好反過來用公居屋最低價估所有私樓。",
           "屋苑例子例如 [太古城](/estates/taikoo-shing)：先確認樓類係私樓，再對計劃。",
           `${VILLAGE_SPECIFIED_ADDRESS_CITE}香港寬頻特選村屋 2000M 約 **HK$229／月**係另一個例子，表上可以去到約 **HK$376／月**；供應商同覆蓋要因應地址再問。`,
-          "你如果住新界村屋，應該先睇 [中國移動香港村屋 1000M](/guides/village-cmhk)、[村屋光纖點算](/guides/village) 同 [村屋光纖月費表](/guides/village-fees)。拉唔到線，或者想同無線方案一齊比較，可以再睇 [光纖定 5G 家居](/guides/fiber-vs-5g)。",
+          "你如果住新界村屋，應該先睇 [中國移動香港村屋 1000M](/guides/village)、[村屋光纖點算](/guides/village) 同 [村屋光纖月費表](/guides/village)。拉唔到線，或者想同無線方案一齊比較，可以再睇 [光纖定 5G 家居](/guides/fiber-vs-5g)。",
         ],
         flow: [
           { kind: "h3", text: "公屋／居屋" },
@@ -179,7 +177,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           },
           {
             kind: "p",
-            text: "你如果住新界村屋，應該先睇 [中國移動香港村屋 1000M](/guides/village-cmhk)、[村屋光纖點算](/guides/village) 同 [村屋光纖月費表](/guides/village-fees)。拉唔到線，或者想同無線方案一齊比較，可以再睇 [光纖定 5G 家居](/guides/fiber-vs-5g)。",
+            text: "你如果住新界村屋，應該先睇 [中國移動香港村屋 1000M](/guides/village)、[村屋光纖點算](/guides/village) 同 [村屋光纖月費表](/guides/village)。拉唔到線，或者想同無線方案一齊比較，可以再睇 [光纖定 5G 家居](/guides/fiber-vs-5g)。",
           },
         ],
       },
@@ -289,7 +287,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           "There are usually more choices. Listed private 1000M examples are about **HK$88–109/month** (i-Cable private buildings, 36 months, from HK$88; HKBN, 24 months, HK$109). Some plan cards say they also apply to public housing or HOS — follow the plan card. Do not use the lowest public / HOS price for every private flat.",
           "Example estate: [Taikoo Shing](/estates/taikoo-shing). Confirm it is private, then compare plans.",
           `${VILLAGE_SPECIFIED_ADDRESS_CITE_EN} HKBN selected village 2000M at about **HK$229/month** is another example, and the table goes up to about **HK$376/month**. The provider and coverage still depend on the address.`,
-          "If you live in a New Territories village house, start with [CMHK village 1000M](/guides/village-cmhk), [village fibre](/guides/village) and the [village fibre fee table](/guides/village-fees). If a line cannot be pulled, or you want a wireless option beside it, see [fibre or 5G home](/guides/fiber-vs-5g).",
+          "If you live in a New Territories village house, start with [CMHK village 1000M](/guides/village), [village fibre](/guides/village) and the [village fibre fee table](/guides/village). If a line cannot be pulled, or you want a wireless option beside it, see [fibre or 5G home](/guides/fiber-vs-5g).",
         ],
         flow: [
           { kind: "h3", text: "Public / HOS" },
@@ -321,7 +319,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           },
           {
             kind: "p",
-            text: "If you live in a New Territories village house, start with [CMHK village 1000M](/guides/village-cmhk), [village fibre](/guides/village) and the [village fibre fee table](/guides/village-fees). If a line cannot be pulled, or you want a wireless option beside it, see [fibre or 5G home](/guides/fiber-vs-5g).",
+            text: "If you live in a New Territories village house, start with [CMHK village 1000M](/guides/village), [village fibre](/guides/village) and the [village fibre fee table](/guides/village). If a line cannot be pulled, or you want a wireless option beside it, see [fibre or 5G home](/guides/fiber-vs-5g).",
           },
         ],
       },
@@ -427,7 +425,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       },
       {
         q: "村屋有冇光纖？",
-        a: "有指定計劃，但唔等於公屋價，亦唔等於一定拉到。先睇 [村屋光纖點算](/guides/village)；月費例子見 [村屋光纖月費](/guides/village-fees)。",
+        a: "有指定計劃，但唔等於公屋價，亦唔等於一定拉到。先睇 [村屋光纖點算](/guides/village)；月費例子見 [村屋光纖月費](/guides/village)。",
       },
       {
         q: "轉台會唔會斷網？",
@@ -457,7 +455,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       },
       {
         q: "Do village houses have fibre?",
-        a: "There are named plans. That is not a public-housing price, and it does not mean a line can be pulled. Start with [village fibre](/guides/village). Fee examples: [village fibre fees](/guides/village-fees).",
+        a: "There are named plans. That is not a public-housing price, and it does not mean a line can be pulled. Start with [village fibre](/guides/village). Fee examples: [village fibre fees](/guides/village).",
       },
       {
         q: "Will switching cut the connection?",
@@ -505,7 +503,6 @@ export const GUIDE_ARTICLES: Guide[] = [
       "home5g-data-cap",
       "fiber-vs-5g",
       "village",
-      "village-onsite",
       "fiber",
       "is-1000m-enough",
       "hk-telecom-broadband-price-comparison",
@@ -619,7 +616,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       {
         heading: "同光纖點揀",
         paragraphs: [
-          "可以拉光纖就優先光纖。拉唔到、要即日上網，先睇 5G 家居。預算夠可以兩條線：光纖主用、5G 後備。村屋兩邊都可能要問，見 [村屋寬頻點算](/guides/village)、[實地視察同測 5G](/guides/village-onsite)。",
+          "可以拉光纖就優先光纖。拉唔到、要即日上網，先睇 5G 家居。預算夠可以兩條線：光纖主用、5G 後備。村屋兩邊都可能要問，見 [村屋寬頻點算](/guides/village)、[實地視察同測 5G](/guides/village)。",
         ],
         table: {
           caption: "光纖 vs 5G 家居",
@@ -722,7 +719,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       {
         heading: "Before you take the router to a new address, ask how the address is updated",
         paragraphs: [
-          "Taking the router with you does not mean the registered address follows automatically. Ask whether the service address can be changed, whether there is a limit on how often, and whether a fibre-style relocation fee applies. This page does not quote an unverified flat relocation range. Some 3 Hong Kong plan cards say the area is not locked and you can move. The contract still prevails. Compare village fibre as well: [village broadband](/guides/village). A 2027 village long guide is still to be written.",
+          "Taking the router with you does not mean the registered address follows automatically. Ask whether the service address can be changed, whether there is a limit on how often, and whether a fibre-style relocation fee applies. Some 3 Hong Kong plan cards say the area is not locked and you can move. The contract still prevails. Compare village fibre as well: [village broadband](/guides/village).",
         ],
       },
       {
@@ -758,7 +755,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "Next step",
         paragraphs: [
           "Open [5G home plans](/plans?cat=home5g), enter the address, and check the labelled fee, the term, the data cap and the router clause on WhatsApp 6309 9966. If a line can be pulled in, also see [fibre plans](/plans?cat=broadband). Say the district, estate or street, housing type, the term you want, and whether you need a router. Email: info@chaiquote.hk.",
-          "Further reading: [total contract cost](/guides/broadband-total-cost), [data caps](/guides/home5g-data-cap), [fibre or 5G home](/guides/fiber-vs-5g), [village broadband](/guides/village) (a 2027 village long guide is still to be written), [new-intake estates](/new-intake), [2027 intake timeline](/guides/new-estate-intake-broadband-timeline), [2027 fee hub](/guides/hk-telecom-broadband-price-comparison).",
+          "Further reading: [total contract cost](/guides/broadband-total-cost), [data caps](/guides/home5g-data-cap), [fibre or 5G home](/guides/fiber-vs-5g), [village broadband](/guides/village), [new-intake estates](/new-intake), [2027 intake timeline](/guides/new-estate-intake-broadband-timeline), [2027 fee hub](/guides/hk-telecom-broadband-price-comparison).",
         ],
       },
     ],
@@ -1387,7 +1384,7 @@ export const GUIDE_ARTICLES: Guide[] = [
     h1En: "What are common listed 1000M fees for public / HOS housing?",
     published: "2026-09-11",
     modified: "2026-11-24",
-    related: ["public-vs-hos", "home-broadband-2026", "private-1000-fees", "village-fees", "estate-filter", "fiber", "switch-broadband", "is-1000m-enough", "tin-shui-wai", "sha-tin"],
+    related: ["public-vs-hos", "home-broadband-2026", "private-1000-fees", "village", "estate-filter", "fiber", "switch-broadband", "is-1000m-enough", "tin-shui-wai", "sha-tin"],
     plans: [
       { href: "/plans?cat=broadband&housing=public", label: "公屋光纖計劃" },
       { href: "/plans?cat=broadband&housing=hos", label: "居屋光纖計劃" },
@@ -1452,7 +1449,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "地區例子",
         paragraphs: [
           "天水圍公屋例如 [天耀邨](/estates/tin-yiu)、[天瑞邨](/estates/tin-shui)，用呢張公居屋表，唔好用嘉湖私樓價。詳情見 [天水圍寬頻](/guides/tin-shui-wai)。",
-          "沙田公屋例如 [瀝源邨](/estates/lek-yuen)、[禾輋邨](/estates/wo-che)，見 [沙田寬頻](/guides/sha-tin)。將軍澳公屋例如 [坑口邨](/estates/hang-hau)、[寶林邨](/estates/po-lam)，見 [將軍澳寬頻](/guides/tseung-kwan-o)。村屋／丁屋唔入呢張表，見 [村屋光纖月費](/guides/village-fees)。",
+          "沙田公屋例如 [瀝源邨](/estates/lek-yuen)、[禾輋邨](/estates/wo-che)，見 [沙田寬頻](/guides/sha-tin)。將軍澳公屋例如 [坑口邨](/estates/hang-hau)、[寶林邨](/estates/po-lam)，見 [將軍澳寬頻](/guides/tseung-kwan-o)。村屋／丁屋唔入呢張表，見 [村屋光纖月費](/guides/village)。",
         ],
       },
       {
@@ -1518,7 +1515,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "District examples",
         paragraphs: [
           "Tin Shui Wai public estates such as [Tin Yiu](/estates/tin-yiu) use this public / HOS table, not Kingswood private pricing. See [Tin Shui Wai broadband](/guides/tin-shui-wai).",
-          "Sha Tin public estates: [Sha Tin broadband](/guides/sha-tin). Tseung Kwan O public estates: [Tseung Kwan O broadband](/guides/tseung-kwan-o). Village houses are not on this table; see [village fibre fees](/guides/village-fees).",
+          "Sha Tin public estates: [Sha Tin broadband](/guides/sha-tin). Tseung Kwan O public estates: [Tseung Kwan O broadband](/guides/tseung-kwan-o). Village houses are not on this table; see [village fibre fees](/guides/village).",
         ],
       },
       {
@@ -1602,12 +1599,11 @@ export const GUIDE_ARTICLES: Guide[] = [
     related: [
       "public-hos-fees",
       "private-1000-fees",
-      "village-fees",
+      "village",
       "1000m-or-2500m",
       "broadband-total-cost",
       "estate-filter",
       "switch-broadband",
-      "village",
       "fiber",
       "is-1000m-enough",
       "public-vs-hos",
@@ -1617,7 +1613,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       { href: "/estates", label: "屋苑目錄" },
       { href: "/guides/public-hos-fees", label: "公屋／居屋參考月費" },
       { href: "/guides/private-1000-fees", label: "私樓 1000M 參考月費" },
-      { href: "/guides/village-fees", label: "村屋光纖月費" },
+      { href: "/guides/village", label: "村屋光纖月費" },
       { href: "/guides/village", label: "村屋點算" },
     ],
     cta: {
@@ -1693,7 +1689,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           ],
           notes: [
             "範圍來自站內列出計劃。以下 1000M 參考沿用站內計劃卡，唔係劃一價，亦唔係排名。請到[光纖格價](/plans?cat=broadband)頁按屋苑核對最新計劃卡。快閃、入伙限定同 myTV 組合唔入主區間。",
-            "公屋、居屋、私樓、村屋**唔好混價**。公居屋見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)；村屋見 [村屋光纖月費](/guides/village-fees)。",
+            "公屋、居屋、私樓、村屋**唔好混價**。公居屋見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)；村屋見 [村屋光纖月費](/guides/village)。",
             "月費唔等於合約總成本。免月費、回贈、預繳同安裝費要另外計，見 [寬頻合約總成本點計](/guides/broadband-total-cost)。",
           ],
         },
@@ -1702,7 +1698,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "點理解呢張表",
         paragraphs: [
           "主格係參考範圍，**唔係排名**，亦唔保證你屋苑有，更唔保證一定係表上數字。適用樓類以計劃卡為準。",
-          "按樓類再睇：[公屋／居屋 1000M 參考月費](/guides/public-hos-fees)、[私樓 1000M 參考月費](/guides/private-1000-fees)、[村屋光纖月費](/guides/village-fees)。村屋月費同公屋／居屋／私樓**唔好混用**。",
+          "按樓類再睇：[公屋／居屋 1000M 參考月費](/guides/public-hos-fees)、[私樓 1000M 參考月費](/guides/private-1000-fees)、[村屋光纖月費](/guides/village)。村屋月費同公屋／居屋／私樓**唔好混用**。",
         ],
       },
       {
@@ -1879,7 +1875,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           ],
           notes: [
             "Ranges come from plans listed on this site, follow those listed prices, and still need checking. Flash offers, intake-only deals and myTV bundles stay out of the main band.",
-            "Do **not** mix public, HOS, private and village fees. Public / HOS: [public / HOS 1000M reference fees](/guides/public-hos-fees). Private: [private-estate 1000M reference fees](/guides/private-1000-fees). Village: [village fibre fees](/guides/village-fees).",
+            "Do **not** mix public, HOS, private and village fees. Public / HOS: [public / HOS 1000M reference fees](/guides/public-hos-fees). Private: [private-estate 1000M reference fees](/guides/private-1000-fees). Village: [village fibre fees](/guides/village).",
             "A monthly fee is not the total contract cost. Count free months, rebates, prepayment and installation separately. See [how to calculate total contract cost](/guides/broadband-total-cost).",
           ],
         },
@@ -1888,7 +1884,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "How to read this table",
         paragraphs: [
           "The main cells are reference ranges. This is **not a ranking**, and it does not guarantee a plan at your estate or that you will pay the figure in the cell. Housing type is confirmed on the plan card.",
-          "By housing type: [public / HOS 1000M reference fees](/guides/public-hos-fees), [private-estate 1000M reference fees](/guides/private-1000-fees), [village fibre fees](/guides/village-fees). Do **not** mix village fees with public, HOS or private fees.",
+          "By housing type: [public / HOS 1000M reference fees](/guides/public-hos-fees), [private-estate 1000M reference fees](/guides/private-1000-fees), [village fibre fees](/guides/village). Do **not** mix village fees with public, HOS or private fees.",
         ],
       },
       {
@@ -2010,7 +2006,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       },
       {
         q: "六大電訊 1000M 大約幾錢？",
-        a: "有線 1000M 站內列出由 HK$58 起，分樓類表見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees) 同 [私樓 1000M 參考月費](/guides/private-1000-fees)。本頁係六大電訊一眼範圍。以下 1000M 參考沿用站內計劃卡，唔係劃一價，亦唔係排名。請到[光纖格價](/plans?cat=broadband)頁按屋苑核對最新計劃卡。香港寬頻約 HK$98–109；網上行約 HK$108；HGC 約 HK$75–89（私樓常見約 HK$89）；有線約 HK$58–68（唔計 myTV）；中國移動香港約 HK$88–98；數碼通約 HK$88。唔係劃一價，亦唔係保證價。快閃另計，唔入主表。村屋見 [村屋光纖月費](/guides/village-fees)。",
+        a: "有線 1000M 站內列出由 HK$58 起，分樓類表見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees) 同 [私樓 1000M 參考月費](/guides/private-1000-fees)。本頁係六大電訊一眼範圍。以下 1000M 參考沿用站內計劃卡，唔係劃一價，亦唔係排名。請到[光纖格價](/plans?cat=broadband)頁按屋苑核對最新計劃卡。香港寬頻約 HK$98–109；網上行約 HK$108；HGC 約 HK$75–89（私樓常見約 HK$89）；有線約 HK$58–68（唔計 myTV）；中國移動香港約 HK$88–98；數碼通約 HK$88。唔係劃一價，亦唔係保證價。快閃另計，唔入主表。村屋見 [村屋光纖月費](/guides/village)。",
       },
       {
         q: "公屋同居屋月費點解會唔同？",
@@ -2018,11 +2014,11 @@ export const GUIDE_ARTICLES: Guide[] = [
       },
       {
         q: "村屋可唔可以用最低嗰格？",
-        a: "唔可以。最低格係有線指定屋苑一類，唔適用村屋。村屋係另一套月費，見 [村屋光纖月費](/guides/village-fees)。有線同數碼通站內暫無村屋 1000M。",
+        a: "唔可以。最低格係有線指定屋苑一類，唔適用村屋。村屋係另一套月費，見 [村屋光纖月費](/guides/village)。有線同數碼通站內暫無村屋 1000M。",
       },
       {
         q: "HK$58 類適唔適用村屋？",
-        a: "唔適用。HK$58 類係有線指定屋苑 1000M，適用公屋、居屋、私樓，唔適用村屋。村屋月費同安裝環境係另一套，見 [村屋光纖月費](/guides/village-fees)。",
+        a: "唔適用。HK$58 類係有線指定屋苑 1000M，適用公屋、居屋、私樓，唔適用村屋。村屋月費同安裝環境係另一套，見 [村屋光纖月費](/guides/village)。",
       },
       {
         q: "表上數字係咪保證價？",
@@ -2048,7 +2044,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       },
       {
         q: "What do the six carriers charge for 1000M?",
-        a: "Listed i-Cable 1000M starts at HK$58. Housing tables: [public / HOS 1000M](/guides/public-hos-fees) and [private 1000M](/guides/private-1000-fees). This page is the six-carrier range, still to be confirmed: HKBN about HK$98–109; Netvigator about HK$108; HGC about HK$75–89 (private estates often about HK$89); i-Cable about HK$58–68 (myTV not included); CMHK about HK$88–98; SmarTone about HK$88. Not one flat price and not a guaranteed fee. Flash offers stay off this table. Villages: [village fibre fees](/guides/village-fees).",
+        a: "Listed i-Cable 1000M starts at HK$58. Housing tables: [public / HOS 1000M](/guides/public-hos-fees) and [private 1000M](/guides/private-1000-fees). This page is the six-carrier range, still to be confirmed: HKBN about HK$98–109; Netvigator about HK$108; HGC about HK$75–89 (private estates often about HK$89); i-Cable about HK$58–68 (myTV not included); CMHK about HK$88–98; SmarTone about HK$88. Not one flat price and not a guaranteed fee. Flash offers stay off this table. Villages: [village fibre fees](/guides/village).",
       },
       {
         q: "Why do public-housing and HOS fees differ?",
@@ -2056,11 +2052,11 @@ export const GUIDE_ARTICLES: Guide[] = [
       },
       {
         q: "Can a village house use the lowest cell?",
-        a: "No. The lowest cell is an i-Cable designated-estate class and does not apply to village houses. Village fees are a separate set; see [village fibre fees](/guides/village-fees). i-Cable and SmarTone have no village 1000M listed on this site.",
+        a: "No. The lowest cell is an i-Cable designated-estate class and does not apply to village houses. Village fees are a separate set; see [village fibre fees](/guides/village). i-Cable and SmarTone have no village 1000M listed on this site.",
       },
       {
         q: "Does the HK$58 class apply to village houses?",
-        a: "No. The HK$58 class is i-Cable 1000M for designated estates in public, HOS and private housing, not village houses. Village fees and install conditions are a separate set; see [village fibre fees](/guides/village-fees).",
+        a: "No. The HK$58 class is i-Cable 1000M for designated estates in public, HOS and private housing, not village houses. Village fees and install conditions are a separate set; see [village fibre fees](/guides/village).",
       },
       {
         q: "Is the table a guaranteed price?",
@@ -2094,7 +2090,7 @@ export const GUIDE_ARTICLES: Guide[] = [
     h1En: "What are common listed 1000M fees for private estates?",
     published: "2026-09-12",
     modified: "2026-11-24",
-    related: ["public-hos-fees", "home-broadband-2026", "village-fees", "estate-filter", "fiber", "public-vs-hos", "sha-tin", "tseung-kwan-o"],
+    related: ["public-hos-fees", "home-broadband-2026", "village", "estate-filter", "fiber", "public-vs-hos", "sha-tin", "tseung-kwan-o"],
     plans: [{ href: "/plans?cat=broadband&housing=private", label: "私樓光纖計劃" }],
     estates: [
       { href: "/estates/taikoo-shing", label: "太古城" },
@@ -2152,7 +2148,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       {
         heading: "點理解呢批例子",
         paragraphs: [
-          "唔好用公屋／居屋價去估私樓。公居屋 1000M 見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)。六大電訊 1000M 參考月費表見 [2026 家居寬頻 1000M](/guides/home-broadband-2026)。村屋唔入呢張表，見 [村屋光纖月費](/guides/village-fees)。",
+          "唔好用公屋／居屋價去估私樓。公居屋 1000M 見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)。六大電訊 1000M 參考月費表見 [2026 家居寬頻 1000M](/guides/home-broadband-2026)。村屋唔入呢張表，見 [村屋光纖月費](/guides/village)。",
           "呢張表**唔係排名**，亦唔保證你屋苑有其中一條。適用樓類以計劃卡為準。",
           "點查：先用樓類篩（私樓），再睇計劃卡上嘅月費、合約同適用樓類，最後用 WhatsApp 查核。覆蓋同月費以電訊商確認為準。",
         ],
@@ -2222,7 +2218,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       {
         heading: "How to read these examples",
         paragraphs: [
-          "Do not guess a private-estate fee from a public-housing price. Public / HOS 1000M: [public / HOS 1000M reference fees](/guides/public-hos-fees). Six-carrier 1000M table: [2026 home broadband 1000M](/guides/home-broadband-2026). Village houses: [village fibre fees](/guides/village-fees).",
+          "Do not guess a private-estate fee from a public-housing price. Public / HOS 1000M: [public / HOS 1000M reference fees](/guides/public-hos-fees). Six-carrier 1000M table: [2026 home broadband 1000M](/guides/home-broadband-2026). Village houses: [village fibre fees](/guides/village).",
           "This table is **not a ranking**, and it does not guarantee any of these plans at your estate. Housing type is confirmed on the plan card.",
           "How to check: filter by housing type (private), read the fee, contract and housing tags on the plan card, then confirm on WhatsApp. Coverage and fees are confirmed by the carrier.",
         ],
@@ -2292,11 +2288,11 @@ export const GUIDE_ARTICLES: Guide[] = [
     h1En: "What are common listed village fibre monthly fees?",
     published: "2026-09-12",
     modified: "2026-11-14",
-    related: ["village-cmhk", "village", "home-broadband-2026", "village-onsite", "fiber", "estate-filter", "tseung-kwan-o", "tin-shui-wai"],
+    related: ["village", "home-broadband-2026", "fiber", "estate-filter", "tseung-kwan-o", "tin-shui-wai"],
     plans: [{ href: "/plans?cat=broadband&housing=village", label: "村屋光纖計劃" }],
     estates: [
       { href: "/guides/village", label: "村屋點算" },
-      { href: "/guides/village-onsite", label: "實地視察" },
+      { href: "/guides/village", label: "實地視察" },
       { href: "/estates", label: "屋苑目錄" },
     ],
     inquiry: { housing: "village" },
@@ -2312,7 +2308,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       {
         heading: "村屋係另一套",
         paragraphs: [
-          `村屋光纖月費係**另一套**計劃，**唔好**套用公屋／居屋／私樓月費。${VILLAGE_SPECIFIED_ADDRESS_CITE}下列係**站內列出**例子，僅供參考。詳見 [中國移動香港村屋 1000M](/guides/village-cmhk)。`,
+          `村屋光纖月費係**另一套**計劃，**唔好**套用公屋／居屋／私樓月費。${VILLAGE_SPECIFIED_ADDRESS_CITE}下列係**站內列出**例子，僅供參考。詳見 [中國移動香港村屋 1000M](/guides/village)。`,
         ],
         table: {
           caption: "站內列出｜僅供參考",
@@ -2372,7 +2368,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "點解村屋光纖月費通常分開報",
         paragraphs: [
           `公屋、居屋好多時有批量合約；村屋、丁屋入線睇條村、條街、井蓋同屋地，所以月費、安裝費、完工期都係另一套。${VILLAGE_SPECIFIED_ADDRESS_CITE}香港寬頻特選村屋 2000M HK$229 係另一行例子，唔等於新界每條村都有。`,
-          "報價一定要填完整地址，唔好只寫「元朗村屋」。需要可以約 [實地視察同現場測 5G](/guides/village-onsite)。",
+          "報價一定要填完整地址，唔好只寫「元朗村屋」。需要可以約 [實地視察同現場測 5G](/guides/village)。",
         ],
       },
       {
@@ -2400,7 +2396,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       {
         heading: "Village is a separate set",
         paragraphs: [
-          `Village fibre monthly fees are a **separate set** of plans. Do **not** apply public / HOS / private fees. ${VILLAGE_SPECIFIED_ADDRESS_CITE_EN} The rows below are **listed on this site**, for reference only. See [CMHK village 1000M](/guides/village-cmhk).`,
+          `Village fibre monthly fees are a **separate set** of plans. Do **not** apply public / HOS / private fees. ${VILLAGE_SPECIFIED_ADDRESS_CITE_EN} The rows below are **listed on this site**, for reference only. See [CMHK village 1000M](/guides/village).`,
         ],
         table: {
           caption: "Listed on this site | for reference only",
@@ -2460,7 +2456,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "Why village fibre is quoted separately",
         paragraphs: [
           `Public and HOS estates often have bulk contracts. Village houses depend on the village, the street and the install path, so the fee table is a **separate set**. ${VILLAGE_SPECIFIED_ADDRESS_CITE_EN} HKBN selected village 2000M at HK$229 is another listed example, not every village in the New Territories.`,
-          "Give the full address. You can book [an on-site visit / 5G test](/guides/village-onsite).",
+          "Give the full address. You can book [an on-site visit / 5G test](/guides/village).",
         ],
       },
       {
@@ -2491,7 +2487,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       },
       {
         q: "拉唔到光纖點算？",
-        a: "村屋未必拉到光纖。可以先睇 [5G 家居攻略](/guides/home5g)，或者約 [實地視察同現場測 5G](/guides/village-onsite)。覆蓋以電訊商確認為準。",
+        a: "村屋未必拉到光纖。可以先睇 [5G 家居攻略](/guides/home5g)，或者約 [實地視察同現場測 5G](/guides/village)。覆蓋以電訊商確認為準。",
       },
       {
         q: "可唔可以用私樓表上嘅價？",
@@ -2517,7 +2513,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       },
       {
         q: "What if fibre cannot be pulled?",
-        a: "Village houses may not get fibre. See [5G home](/guides/home5g), or book [an on-site visit / 5G test](/guides/village-onsite). Coverage is confirmed by the carrier.",
+        a: "Village houses may not get fibre. See [5G home](/guides/home5g), or book [an on-site visit / 5G test](/guides/village). Coverage is confirmed by the carrier.",
       },
       {
         q: "Can I use the private-estate table prices?",
@@ -2554,7 +2550,7 @@ export const GUIDE_ARTICLES: Guide[] = [
     h1En: "How do I use the ChaiQuote estate filter?",
     published: "2026-09-11",
     modified: "2026-09-14",
-    related: ["fiber", "village", "public-hos-fees", "private-1000-fees", "village-fees", "public-vs-hos", "switch-broadband"],
+    related: ["fiber", "village", "public-hos-fees", "private-1000-fees", "public-vs-hos", "switch-broadband"],
     plans: [
       { href: "/", label: "返首頁搜屋苑" },
       { href: "/plans?cat=broadband", label: "去光纖格價" },
@@ -2603,7 +2599,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         paragraphs: [
           "名唔全、錯字或者嘈音，結果可能唔準；可以改少少字再試，或者去 [屋苑目錄](/estates) 搵。",
           "入伙限定、快閃計劃只適用指定屋苑，**唔等於全港**都有同一價。",
-          "村屋係另一套，見 [村屋寬頻點算](/guides/village)、[村屋光纖月費](/guides/village-fees)。",
+          "村屋係另一套，見 [村屋寬頻點算](/guides/village)、[村屋光纖月費](/guides/village)。",
           DISCLAIMER,
         ],
       },
@@ -2648,7 +2644,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         paragraphs: [
           "Incomplete names, typos or noisy results can miss. Try a shorter name, or browse the [estate directory](/estates).",
           "Intake-only and flash offers apply to named estates. They are **not** the same fee across Hong Kong.",
-          "Village houses are a separate set of plans; see [village broadband](/guides/village) and [village fibre fees](/guides/village-fees).",
+          "Village houses are a separate set of plans; see [village broadband](/guides/village) and [village fibre fees](/guides/village).",
           DISCLAIMER_EN,
         ],
       },
@@ -2664,7 +2660,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       },
       {
         q: "村屋點處理？",
-        a: "村屋唔好用公屋價去估。月費例子見 [村屋光纖月費](/guides/village-fees)。另見 [村屋寬頻點算](/guides/village)，需要可以約 [實地視察](/guides/village-onsite)。",
+        a: "村屋唔好用公屋價去估。月費例子見 [村屋光纖月費](/guides/village)。另見 [村屋寬頻點算](/guides/village)，需要可以約 [實地視察](/guides/village)。",
       },
     ],
     faqEn: [
@@ -2678,7 +2674,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       },
       {
         q: "How should village houses be handled?",
-        a: "Do not reuse a public-housing fee for a village house. Fee examples: [village fibre fees](/guides/village-fees). Also see [village broadband](/guides/village); book an [on-site check](/guides/village-onsite) if needed.",
+        a: "Do not reuse a public-housing fee for a village house. Fee examples: [village fibre fees](/guides/village). Also see [village broadband](/guides/village); book an [on-site check](/guides/village) if needed.",
       },
     ],
   },
@@ -2880,7 +2876,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           "禮券只計面值，使用限期同門檻都要睇；未到手就當未減。",
           "合約若列明行政費或服務費，要一併加進總支出，再除以合約月數。",
           "計劃卡上嘅牌面月費，有時已經綑綁流動電話、家居電話或者電視。呢類要用整份合約去計平均，唔好用淨寬頻嘅平均，去對已經包咗其他服務嘅牌面。",
-          "村屋要分清**指定地址優惠**同系列**正價**：兩筆都係牌面月費，唔係平均月費，亦唔等於所有村屋都用同一個數。數字以[村屋光纖月費](/guides/village-fees)為準。",
+          "村屋要分清**指定地址優惠**同系列**正價**：兩筆都係牌面月費，唔係平均月費，亦唔等於所有村屋都用同一個數。數字以[村屋光纖月費](/guides/village)為準。",
         ],
         flow: [
           { kind: "p", text: "公式如下：" },
@@ -2927,7 +2923,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           },
           {
             kind: "p",
-            text: "村屋要分清**指定地址優惠**同系列**正價**：兩筆都係牌面月費，唔係平均月費，亦唔等於所有村屋都用同一個數。數字以[村屋光纖月費](/guides/village-fees)為準。",
+            text: "村屋要分清**指定地址優惠**同系列**正價**：兩筆都係牌面月費，唔係平均月費，亦唔等於所有村屋都用同一個數。數字以[村屋光纖月費](/guides/village)為準。",
           },
         ],
       },
@@ -3002,7 +2998,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           "A voucher counts only as its face value. Check the expiry and any minimum spend. If you do not have it yet, do not subtract it.",
           "If the contract names an admin or service fee, add it to the total, then divide by the contract months.",
           "The listed fee on a plan card is sometimes bundled with a mobile line, a home phone or TV. Average the whole contract. Do not compare a broadband-only average with a listed fee that already includes other services.",
-          "For a village house, keep the **specified-address promo** and the series **list price** apart. Both are listed monthly fees, not an average, and they are not one number for every village house. Use the figures on [village fibre fees](/guides/village-fees).",
+          "For a village house, keep the **specified-address promo** and the series **list price** apart. Both are listed monthly fees, not an average, and they are not one number for every village house. Use the figures on [village fibre fees](/guides/village).",
         ],
         flow: [
           { kind: "p", text: "The formula:" },
@@ -3049,7 +3045,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           },
           {
             kind: "p",
-            text: "For a village house, keep the **specified-address promo** and the series **list price** apart. Both are listed monthly fees, not an average, and they are not one number for every village house. Use the figures on [village fibre fees](/guides/village-fees).",
+            text: "For a village house, keep the **specified-address promo** and the series **list price** apart. Both are listed monthly fees, not an average, and they are not one number for every village house. Use the figures on [village fibre fees](/guides/village).",
           },
         ],
       },
@@ -3274,7 +3270,7 @@ export const GUIDE_ARTICLES: Guide[] = [
               "3. 新線安裝期同路經",
               "最快上門日期、要唔要管理處批文；舊樓或村屋會唔會因睇位拉線而加長排期",
               "影響新舊線重疊日數",
-              "村屋有時要現場視察先確定入屋路經，見[村屋寬頻：實地視察同現場測 5G](https://www.chaiquote.hk/guides/village-onsite)",
+              "村屋有時要現場視察先確定入屋路經，見[村屋寬頻：實地視察同現場測 5G](https://www.chaiquote.hk/guides/village)",
             ],
             [
               "4. 安裝費、預繳及一次性行政費",
@@ -3348,7 +3344,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       {
         heading: "新線安裝期",
         paragraphs: [
-          "問新台：幾時可以上門、要唔要管理處批准、舊樓／村屋會唔會加日。村屋有時要現場先確定路經，見[村屋寬頻：實地視察同現場測 5G](https://www.chaiquote.hk/guides/village-onsite)。",
+          "問新台：幾時可以上門、要唔要管理處批准、舊樓／村屋會唔會加日。村屋有時要現場先確定路經，見[村屋寬頻：實地視察同現場測 5G](https://www.chaiquote.hk/guides/village)。",
           "安裝當日要測到成功上網，先算新線可用。未測好就切舊台，屋企會無網。記住**先裝後停**。",
         ],
       },
@@ -3427,7 +3423,7 @@ export const GUIDE_ARTICLES: Guide[] = [
             {
               label: "New-line install date",
               value: "When a technician can come, and whether management approval is needed.",
-              href: "/guides/village-onsite",
+              href: "/guides/village",
             },
             {
               label: "Install fee / prepay",
@@ -3450,7 +3446,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       {
         heading: "New-line install window",
         paragraphs: [
-          "Ask the new carrier when they can visit, whether the building office must approve, and whether an older block or village house adds days. Village houses sometimes need a site visit first; see [village on-site check](/guides/village-onsite).",
+          "Ask the new carrier when they can visit, whether the building office must approve, and whether an older block or village house adds days. Village houses sometimes need a site visit first; see [village on-site check](/guides/village).",
           "The new line counts as ready only after it is tested on install day. Cutting the old plan before that leaves the home offline. Remember: **install first, then stop**.",
         ],
       },
@@ -3476,7 +3472,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       },
       {
         q: "申請要唔要證件？",
-        a: "通常要身分證明同安裝地址；有時會問舊台月結單或者管理處資料。實際清單以電訊商申請要求為準，本頁唔會寫死每一間嘅文件。",
+        a: "通常要身分證明同安裝地址；有時會問舊台月結單或者管理處資料。每間電訊商要嘅文件可以唔同，申請前向該電訊商確認。",
       },
       {
         q: "寬頻可唔可以攜號？",
@@ -4210,7 +4206,7 @@ export const GUIDE_ARTICLES: Guide[] = [
     h1En: "Broadband in older walk-ups: what to do without fibre",
     published: "2026-10-21",
     modified: "2026-10-21",
-    related: ["fiber", "fiber-vs-5g", "home5g", "village", "village-onsite", "estate-filter", "switch-broadband"],
+    related: ["fiber", "fiber-vs-5g", "home5g", "village", "estate-filter", "switch-broadband"],
     plans: [
       { href: "/plans?cat=broadband", label: "去光纖格價" },
       { href: "/plans?cat=home5g", label: "去 5G 家居格價" },
@@ -4228,7 +4224,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "拉唔到先比較 5G 家居",
         paragraphs: [
           "電訊商確認暫時入唔到光纖，先睇 5G 家居：插電路由器，用流動網絡開家用 Wi-Fi。速度快慢視現場訊號，唔好當固定光纖。詳見 [香港 5G 家居點揀](/guides/home5g)。",
-          "村屋或者入線特別難嘅地址，光纖同 5G 可以一齊問。需要現場睇路經，見 [村屋寬頻點算](/guides/village) 同 [實地視察](/guides/village-onsite)。",
+          "村屋或者入線特別難嘅地址，光纖同 5G 可以一齊問。需要現場睇路經，見 [村屋寬頻點算](/guides/village) 同 [實地視察](/guides/village)。",
         ],
         table: {
           caption: "舊樓先問邊樣",
@@ -4287,7 +4283,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "Compare 5G home only after fibre is ruled out",
         paragraphs: [
           "If the carrier says fibre cannot be pulled in, compare 5G home: a plug-in router on the mobile network. It is not a fixed line. See [5G home](/guides/home5g).",
-          "Village houses and difficult routes can compare both. See [village broadband](/guides/village) and [an on-site visit](/guides/village-onsite).",
+          "Village houses and difficult routes can compare both. See [village broadband](/guides/village) and [an on-site visit](/guides/village).",
         ],
         table: {
           caption: "What to ask first",
@@ -4458,7 +4454,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "同光纖點比",
         paragraphs: [
           "可以拉光纖，多數人會用光纖做主線，因為唔使靠現場流動訊號。5G 家居啱未有光纖、租樓、或者等安裝期間做後備。兩邊分別見 [5G家居定光纖](/guides/fiber-vs-5g)。",
-          "比較之前最好喺你個單位試一次訊號。試到嘅速度只係參考，繁忙時段可以唔同。村屋更加要喺放機位置試，見 [村屋 5G 家居實測](/guides/village-5g-test)。降速之後手感差，有時係擺位而唔係用量，見 [寬頻路由器點揀](/guides/router-wifi)。",
+          "比較之前最好喺你個單位試一次訊號。試到嘅速度只係參考，繁忙時段可以唔同。村屋更加要喺放機位置試，見 [村屋 5G 家居實測](/guides/village)。降速之後手感差，有時係擺位而唔係用量，見 [寬頻路由器點揀](/guides/router-wifi)。",
         ],
       },
       {
@@ -4529,7 +4525,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "Compared with fibre",
         paragraphs: [
           "Where fibre can be installed, most homes use it as the main line. 5G home fits when fibre is not in yet, for a rental, or as a backup while you wait. See [fibre vs 5G home](/guides/fiber-vs-5g).",
-          "Test the signal in the flat first. One test is a reference; busy hours can differ. Village houses need the test where the router would sit: [village 5G home test](/guides/village-5g-test). A slow feel after the allowance is sometimes placement: [choosing a router](/guides/router-wifi).",
+          "Test the signal in the flat first. One test is a reference; busy hours can differ. Village houses need the test where the router would sit: [village 5G home test](/guides/village). A slow feel after the allowance is sometimes placement: [choosing a router](/guides/router-wifi).",
         ],
       },
       {
@@ -4794,7 +4790,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       "estate-filter",
       "home-broadband-2026",
       "public-vs-hos",
-      "village-fees",
+      "village",
     ],
     plans: [
       { href: "/plans?cat=broadband&housing=public", label: "公屋光纖計劃" },
@@ -4822,7 +4818,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "元朗唔係一區一價",
         paragraphs: [
           "搜「元朗寬頻」見到嘅，多數仍然要先分樓類。朗屏邨、水邊圍邨係公屋；鳳庭苑、宏富苑係居屋；YOHO Town、YOHO Midtown、加州花園、錦繡花園、峻巒係私樓。同一條 1000M，三種樓類計劃可以完全唔同。",
-          "全港用同一套表：公居屋 1000M 站內列出由 HK$58 起，見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)；村屋見 [村屋光纖月費](/guides/village-fees)。呢區用全港同一套樓類參考月費，請按你嘅樓類睇對應月費頁。天水圍地址喺齊Quote 歸入元朗區，但天耀邨、嘉湖山莊**唔好**用呢頁嘅例子混埋，見 [天水圍寬頻](/guides/tin-shui-wai)。下列月費係**站內列出**例子，**僅供參考**，唔代表你座樓一定有。呢張表**唔係排名**。公屋同居屋點分，見 [公屋同居屋有咩分別](/guides/public-vs-hos)。",
+          "全港用同一套表：公居屋 1000M 站內列出由 HK$58 起，見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)；村屋見 [村屋光纖月費](/guides/village)。呢區用全港同一套樓類參考月費，請按你嘅樓類睇對應月費頁。天水圍地址喺齊Quote 歸入元朗區，但天耀邨、嘉湖山莊**唔好**用呢頁嘅例子混埋，見 [天水圍寬頻](/guides/tin-shui-wai)。下列月費係**站內列出**例子，**僅供參考**，唔代表你座樓一定有。呢張表**唔係排名**。公屋同居屋點分，見 [公屋同居屋有咩分別](/guides/public-vs-hos)。",
         ],
       },
       {
@@ -4899,7 +4895,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       {
         heading: "下一步",
         paragraphs: [
-          "返首頁輸入座數同街道，或者開 [公屋光纖格價](/plans?cat=broadband&housing=public)。天水圍見 [天水圍寬頻](/guides/tin-shui-wai)。其他地區：[沙田寬頻](/guides/sha-tin)、[將軍澳寬頻](/guides/tseung-kwan-o)。錦田、八鄉、屏山、洪水橋等村屋見 [村屋光纖月費](/guides/village-fees)。六大電訊 1000M 表見 [2026 家居寬頻 1000M](/guides/home-broadband-2026)。",
+          "返首頁輸入座數同街道，或者開 [公屋光纖格價](/plans?cat=broadband&housing=public)。天水圍見 [天水圍寬頻](/guides/tin-shui-wai)。其他地區：[沙田寬頻](/guides/sha-tin)、[將軍澳寬頻](/guides/tseung-kwan-o)。錦田、八鄉、屏山、洪水橋等村屋見 [村屋光纖月費](/guides/village)。六大電訊 1000M 表見 [2026 家居寬頻 1000M](/guides/home-broadband-2026)。",
           "附近屯門見 [屯門寬頻](/guides/tuen-mun)。轉台要新線裝好先停舊線，見 [轉台寬頻](/guides/switch-broadband)。屋苑頁先於區表，唔好用區名估座數。",
           DISCLAIMER,
         ],
@@ -4910,7 +4906,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "Not one district price",
         paragraphs: [
           "Yuen Long searches still start with housing type. Long Ping and Shui Pin Wai are public; Fung Ting Court is HOS; YOHO Town is private. The same 1000M line can be a different plan in each.",
-          "Use the same Hong Kong tables: listed public / HOS 1000M starts at HK$58 ([public / HOS 1000M](/guides/public-hos-fees)); private estates ([private 1000M](/guides/private-1000-fees)); villages ([village fibre fees](/guides/village-fees)). This page does not copy a second price list. Tin Shui Wai is filed under Yuen Long, but Tin Yiu and Kingswood **do not** use this page. See [Tin Shui Wai](/guides/tin-shui-wai). Fees below are **listed on this site**, **for reference only**. This table is **not a ranking**. Public vs HOS: [public vs HOS](/guides/public-vs-hos).",
+          "Use the same Hong Kong tables: listed public / HOS 1000M starts at HK$58 ([public / HOS 1000M](/guides/public-hos-fees)); private estates ([private 1000M](/guides/private-1000-fees)); villages ([village fibre fees](/guides/village)). This page does not copy a second price list. Tin Shui Wai is filed under Yuen Long, but Tin Yiu and Kingswood **do not** use this page. See [Tin Shui Wai](/guides/tin-shui-wai). Fees below are **listed on this site**, **for reference only**. This table is **not a ranking**. Public vs HOS: [public vs HOS](/guides/public-vs-hos).",
         ],
       },
       {
@@ -4986,7 +4982,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       {
         heading: "Next step",
         paragraphs: [
-          "Type the block and street on the home page, or open [public fibre plans](/plans?cat=broadband&housing=public). Tin Shui Wai: [Tin Shui Wai](/guides/tin-shui-wai). Also: [Sha Tin](/guides/sha-tin), [Tseung Kwan O](/guides/tseung-kwan-o). Nearby villages: [village fibre fees](/guides/village-fees).",
+          "Type the block and street on the home page, or open [public fibre plans](/plans?cat=broadband&housing=public). Tin Shui Wai: [Tin Shui Wai](/guides/tin-shui-wai). Also: [Sha Tin](/guides/sha-tin), [Tseung Kwan O](/guides/tseung-kwan-o). Nearby villages: [village fibre fees](/guides/village).",
           "Nearby Tuen Mun: [Tuen Mun](/guides/tuen-mun). To switch, install the new line first: [switching broadband](/guides/switch-broadband). Use the estate page, not the district name alone.",
           DISCLAIMER_EN,
         ],
@@ -5003,7 +4999,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       },
       {
         q: "元朗村屋用唔用得公屋表？",
-        a: "唔得。錦田、八鄉、屏山、洪水橋等村屋係另一套計劃，見 [村屋光纖月費](/guides/village-fees)。",
+        a: "唔得。錦田、八鄉、屏山、洪水橋等村屋係另一套計劃，見 [村屋光纖月費](/guides/village)。",
       },
     ],
     faqEn: [
@@ -5017,7 +5013,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       },
       {
         q: "Can a Yuen Long village house use the public table?",
-        a: "No. Kam Tin, Pat Heung, Ping Shan and Hung Shui Kiu use a separate set. See [village fibre fees](/guides/village-fees).",
+        a: "No. Kam Tin, Pat Heung, Ping Shan and Hung Shui Kiu use a separate set. See [village fibre fees](/guides/village).",
       },
     ],
   },
@@ -5396,7 +5392,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       "estate-filter",
       "home-broadband-2026",
       "public-vs-hos",
-      "village-fees",
+      "village",
     ],
     plans: [
       { href: "/plans?cat=broadband&housing=public", label: "公屋光纖計劃" },
@@ -5424,7 +5420,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "屯門唔係一區一價",
         paragraphs: [
           "搜「屯門寬頻」見到嘅，多數仍然要先分樓類。良景邨、山景邨、大興邨、安定邨係公屋；兆康苑、兆翠苑係居屋；黃金海岸、瓏門、愛琴灣係私樓。同一條 1000M，三種樓類計劃可以完全唔同。",
-          "全港用同一套表：公居屋 1000M 站內列出由 HK$58 起，見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)；村屋見 [村屋光纖月費](/guides/village-fees)。呢區用全港同一套樓類參考月費，請按你嘅樓類睇對應月費頁。下列月費係**站內列出**例子，**僅供參考**，唔代表你座樓一定有。呢張表**唔係排名**。公屋同居屋點分，見 [公屋同居屋有咩分別](/guides/public-vs-hos)。",
+          "全港用同一套表：公居屋 1000M 站內列出由 HK$58 起，見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)；村屋見 [村屋光纖月費](/guides/village)。呢區用全港同一套樓類參考月費，請按你嘅樓類睇對應月費頁。下列月費係**站內列出**例子，**僅供參考**，唔代表你座樓一定有。呢張表**唔係排名**。公屋同居屋點分，見 [公屋同居屋有咩分別](/guides/public-vs-hos)。",
         ],
       },
       {
@@ -5501,7 +5497,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       {
         heading: "下一步",
         paragraphs: [
-          "返首頁輸入座數同街道，或者開 [公屋光纖格價](/plans?cat=broadband&housing=public)。附近地區：[元朗寬頻](/guides/yuen-long)、[天水圍寬頻](/guides/tin-shui-wai)。其他：[沙田寬頻](/guides/sha-tin)、[將軍澳寬頻](/guides/tseung-kwan-o)。龍鼓灘、青山村等村屋見 [村屋光纖月費](/guides/village-fees)。六大電訊 1000M 表見 [2026 家居寬頻 1000M](/guides/home-broadband-2026)。",
+          "返首頁輸入座數同街道，或者開 [公屋光纖格價](/plans?cat=broadband&housing=public)。附近地區：[元朗寬頻](/guides/yuen-long)、[天水圍寬頻](/guides/tin-shui-wai)。其他：[沙田寬頻](/guides/sha-tin)、[將軍澳寬頻](/guides/tseung-kwan-o)。龍鼓灘、青山村等村屋見 [村屋光纖月費](/guides/village)。六大電訊 1000M 表見 [2026 家居寬頻 1000M](/guides/home-broadband-2026)。",
           "就嚟搬家先問搬遷定終止，見 [搬屋寬頻](/guides/move-broadband)。轉台要先裝後停，見 [轉台寬頻](/guides/switch-broadband)。用屋苑名，唔好只搜「屯門」。",
           DISCLAIMER,
         ],
@@ -5512,7 +5508,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "Not one district price",
         paragraphs: [
           "Tuen Mun searches still start with housing type. Leung King and Shan King are public; Siu Hong Court is HOS; Gold Coast and Century Gateway are private. The same 1000M line can be a different plan in each.",
-          "Use the same Hong Kong tables: listed public / HOS 1000M starts at HK$58 ([public / HOS 1000M](/guides/public-hos-fees)); private estates ([private 1000M](/guides/private-1000-fees)); villages ([village fibre fees](/guides/village-fees)). This page does not copy a second price list. Fees below are **listed on this site**, **for reference only**. This table is **not a ranking**. Public vs HOS: [public vs HOS](/guides/public-vs-hos).",
+          "Use the same Hong Kong tables: listed public / HOS 1000M starts at HK$58 ([public / HOS 1000M](/guides/public-hos-fees)); private estates ([private 1000M](/guides/private-1000-fees)); villages ([village fibre fees](/guides/village)). This page does not copy a second price list. Fees below are **listed on this site**, **for reference only**. This table is **not a ranking**. Public vs HOS: [public vs HOS](/guides/public-vs-hos).",
         ],
       },
       {
@@ -5588,7 +5584,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       {
         heading: "Next step",
         paragraphs: [
-          "Type the block and street on the home page, or open [public fibre plans](/plans?cat=broadband&housing=public). Nearby: [Yuen Long](/guides/yuen-long), [Tin Shui Wai](/guides/tin-shui-wai). Also: [Sha Tin](/guides/sha-tin), [Tseung Kwan O](/guides/tseung-kwan-o). Nearby villages: [village fibre fees](/guides/village-fees).",
+          "Type the block and street on the home page, or open [public fibre plans](/plans?cat=broadband&housing=public). Nearby: [Yuen Long](/guides/yuen-long), [Tin Shui Wai](/guides/tin-shui-wai). Also: [Sha Tin](/guides/sha-tin), [Tseung Kwan O](/guides/tseung-kwan-o). Nearby villages: [village fibre fees](/guides/village).",
           "If you are about to move, see [moving broadband](/guides/move-broadband). To switch, install first: [switching broadband](/guides/switch-broadband). Search the estate name, not only “Tuen Mun”.",
           DISCLAIMER_EN,
         ],
@@ -5605,7 +5601,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       },
       {
         q: "屯門村屋用唔用得公屋表？",
-        a: "唔得。龍鼓灘、青山村等村屋係另一套計劃，見 [村屋光纖月費](/guides/village-fees)。",
+        a: "唔得。龍鼓灘、青山村等村屋係另一套計劃，見 [村屋光纖月費](/guides/village)。",
       },
     ],
     faqEn: [
@@ -5619,7 +5615,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       },
       {
         q: "Can a Tuen Mun village house use the public table?",
-        a: "No. Places such as Lung Kwu Tan use a separate set. See [village fibre fees](/guides/village-fees).",
+        a: "No. Places such as Lung Kwu Tan use a separate set. See [village fibre fees](/guides/village).",
       },
     ],
   },
@@ -5986,7 +5982,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       "home-broadband-2026",
       "sha-tin",
       "tseung-kwan-o",
-      "village-fees",
+      "village",
     ],
     plans: [
       { href: "/plans?cat=broadband&housing=public", label: "公屋光纖計劃" },
@@ -6014,7 +6010,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "觀塘同九龍灣唔係一區一價",
         paragraphs: [
           "搜「觀塘寬頻」或者「九龍灣寬頻」見到嘅，多數仍然要先分樓類。觀塘邨、坪石邨、啟業邨、牛頭角上邨、順利邨、秀茂坪邨、藍田邨係公屋；康華苑、鯉安苑、順緻苑係居屋；德福花園、淘大花園、麗晶花園、麗港城、匯景花園係私樓。同一條 1000M，三種樓類計劃可以完全唔同。",
-          "全港用同一套表：公居屋 1000M 站內列出由 HK$58 起，見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)；村屋見 [村屋光纖月費](/guides/village-fees)。呢區用全港同一套樓類參考月費，請按你嘅樓類睇對應月費頁。九龍灣喺觀塘區入面，唔係另一張區價。德福花園、麗晶花園、啟業邨、坪石邨都要按自己嘅樓類睇。下列月費係**站內列出**例子，**僅供參考**，唔代表你座樓一定有。呢張表**唔係排名**。公屋同居屋點分，見 [公屋同居屋有咩分別](/guides/public-vs-hos)。",
+          "全港用同一套表：公居屋 1000M 站內列出由 HK$58 起，見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)；村屋見 [村屋光纖月費](/guides/village)。呢區用全港同一套樓類參考月費，請按你嘅樓類睇對應月費頁。九龍灣喺觀塘區入面，唔係另一張區價。德福花園、麗晶花園、啟業邨、坪石邨都要按自己嘅樓類睇。下列月費係**站內列出**例子，**僅供參考**，唔代表你座樓一定有。呢張表**唔係排名**。公屋同居屋點分，見 [公屋同居屋有咩分別](/guides/public-vs-hos)。",
         ],
       },
       {
@@ -6091,7 +6087,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       {
         heading: "下一步",
         paragraphs: [
-          "返首頁輸入座數同街道，或者開 [公屋光纖格價](/plans?cat=broadband&housing=public) 同 [私樓光纖格價](/plans?cat=broadband&housing=private)。茶果嶺、鯉魚門等村屋見 [村屋光纖月費](/guides/village-fees)。其他地區：[沙田寬頻](/guides/sha-tin)、[將軍澳寬頻](/guides/tseung-kwan-o)。六大電訊 1000M 表見 [2026 家居寬頻 1000M](/guides/home-broadband-2026)。",
+          "返首頁輸入座數同街道，或者開 [公屋光纖格價](/plans?cat=broadband&housing=public) 同 [私樓光纖格價](/plans?cat=broadband&housing=private)。茶果嶺、鯉魚門等村屋見 [村屋光纖月費](/guides/village)。其他地區：[沙田寬頻](/guides/sha-tin)、[將軍澳寬頻](/guides/tseung-kwan-o)。六大電訊 1000M 表見 [2026 家居寬頻 1000M](/guides/home-broadband-2026)。",
           "舊樓唐樓入唔入到線，見 [舊樓寬頻](/guides/old-building-broadband)。轉台步驟見 [轉台寬頻](/guides/switch-broadband)。搜「九龍灣」仍然要揀樓類。",
           DISCLAIMER,
         ],
@@ -6102,7 +6098,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "Not one district price",
         paragraphs: [
           "Kwun Tong and Kowloon Bay searches still start with housing type. Kwun Tong Estate, Ping Shek and Kai Yip are public; Hong Wah Court is HOS; Telford Gardens and Laguna City are private. The same 1000M line can be a different plan in each.",
-          "Use the same Hong Kong tables: listed public / HOS 1000M starts at HK$58 ([public / HOS 1000M](/guides/public-hos-fees)); private estates ([private 1000M](/guides/private-1000-fees)); villages ([village fibre fees](/guides/village-fees)). This page does not copy a second price list. Kowloon Bay sits inside Kwun Tong district. It is not a second price list. Fees below are **listed on this site**, **for reference only**. This table is **not a ranking**. Public vs HOS: [public vs HOS](/guides/public-vs-hos).",
+          "Use the same Hong Kong tables: listed public / HOS 1000M starts at HK$58 ([public / HOS 1000M](/guides/public-hos-fees)); private estates ([private 1000M](/guides/private-1000-fees)); villages ([village fibre fees](/guides/village)). This page does not copy a second price list. Kowloon Bay sits inside Kwun Tong district. It is not a second price list. Fees below are **listed on this site**, **for reference only**. This table is **not a ranking**. Public vs HOS: [public vs HOS](/guides/public-vs-hos).",
         ],
       },
       {
@@ -6178,7 +6174,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       {
         heading: "Next step",
         paragraphs: [
-          "Type the block and street on the home page, or open [public fibre plans](/plans?cat=broadband&housing=public) and [private fibre plans](/plans?cat=broadband&housing=private). Nearby villages: [village fibre fees](/guides/village-fees). Also: [Sha Tin](/guides/sha-tin), [Tseung Kwan O](/guides/tseung-kwan-o).",
+          "Type the block and street on the home page, or open [public fibre plans](/plans?cat=broadband&housing=public) and [private fibre plans](/plans?cat=broadband&housing=private). Nearby villages: [village fibre fees](/guides/village). Also: [Sha Tin](/guides/sha-tin), [Tseung Kwan O](/guides/tseung-kwan-o).",
           "Older walk-ups: [older buildings](/guides/old-building-broadband). Switching: [switching broadband](/guides/switch-broadband). “Kowloon Bay” still needs a housing type.",
           DISCLAIMER_EN,
         ],
@@ -6195,7 +6191,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       },
       {
         q: "茶果嶺村用唔用得公屋表？",
-        a: "唔得。茶果嶺、鯉魚門等村屋係另一套計劃，見 [村屋光纖月費](/guides/village-fees)。",
+        a: "唔得。茶果嶺、鯉魚門等村屋係另一套計劃，見 [村屋光纖月費](/guides/village)。",
       },
     ],
     faqEn: [
@@ -6209,7 +6205,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       },
       {
         q: "Can Cha Kwo Ling Village use the public table?",
-        a: "No. Cha Kwo Ling and Lei Yue Mun villages use a separate set. See [village fibre fees](/guides/village-fees).",
+        a: "No. Cha Kwo Ling and Lei Yue Mun villages use a separate set. See [village fibre fees](/guides/village).",
       },
     ],
   },
@@ -6240,7 +6236,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       "fiber",
       "home-broadband-2026",
       "tseung-kwan-o",
-      "village-fees",
+      "village",
     ],
     plans: [
       { href: "/plans?cat=broadband&housing=private", label: "私樓光纖計劃" },
@@ -6268,7 +6264,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "馬鞍山要同沙田其他屋苑分開睇樓類",
         paragraphs: [
           "行政區上馬鞍山屬沙田，但搜「馬鞍山寬頻」仍然要先分樓類。耀安邨、恆安邨係公屋；錦英苑、錦豐苑、富安花園係居屋；新港城、迎海、銀禧花園、聽濤雅苑、馬鞍山中心係私樓。同一條 1000M，公屋價同私樓價可以唔同。",
-          "全港用同一套表：公居屋 1000M 站內列出由 HK$58 起，見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)；村屋見 [村屋光纖月費](/guides/village-fees)。呢區用全港同一套樓類參考月費，請按你嘅樓類睇對應月費頁。沙田第一城、瀝源邨、禾輋邨**唔好**用呢頁嘅例子混埋，見 [沙田寬頻](/guides/sha-tin)。下列月費係**站內列出**例子，**僅供參考**，唔代表你座樓一定有。呢張表**唔係排名**。公屋同居屋點分，見 [公屋同居屋有咩分別](/guides/public-vs-hos)。",
+          "全港用同一套表：公居屋 1000M 站內列出由 HK$58 起，見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)；私樓見 [私樓 1000M 參考月費](/guides/private-1000-fees)；村屋見 [村屋光纖月費](/guides/village)。呢區用全港同一套樓類參考月費，請按你嘅樓類睇對應月費頁。沙田第一城、瀝源邨、禾輋邨**唔好**用呢頁嘅例子混埋，見 [沙田寬頻](/guides/sha-tin)。下列月費係**站內列出**例子，**僅供參考**，唔代表你座樓一定有。呢張表**唔係排名**。公屋同居屋點分，見 [公屋同居屋有咩分別](/guides/public-vs-hos)。",
         ],
       },
       {
@@ -6345,8 +6341,8 @@ export const GUIDE_ARTICLES: Guide[] = [
       {
         heading: "下一步",
         paragraphs: [
-          "返首頁輸入座數同街道，或者開 [私樓光纖格價](/plans?cat=broadband&housing=private) 同 [公屋光纖格價](/plans?cat=broadband&housing=public)。沙田其他屋苑見 [沙田寬頻](/guides/sha-tin)。馬鞍山村、烏溪沙村等村屋見 [村屋光纖月費](/guides/village-fees)。六大電訊 1000M 表見 [2026 家居寬頻 1000M](/guides/home-broadband-2026)。",
-          "村屋 5G 要現場試訊號，見 [村屋 5G 家居實測](/guides/village-5g-test)。轉台見 [轉台寬頻](/guides/switch-broadband)。私樓表同公屋表分開對，唔好拉勻。",
+          "返首頁輸入座數同街道，或者開 [私樓光纖格價](/plans?cat=broadband&housing=private) 同 [公屋光纖格價](/plans?cat=broadband&housing=public)。沙田其他屋苑見 [沙田寬頻](/guides/sha-tin)。馬鞍山村、烏溪沙村等村屋見 [村屋光纖月費](/guides/village)。六大電訊 1000M 表見 [2026 家居寬頻 1000M](/guides/home-broadband-2026)。",
+          "村屋 5G 要現場試訊號，見 [村屋 5G 家居實測](/guides/village)。轉台見 [轉台寬頻](/guides/switch-broadband)。私樓表同公屋表分開對，唔好拉勻。",
           DISCLAIMER,
         ],
       },
@@ -6356,7 +6352,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "Sort Ma On Shan by housing type",
         paragraphs: [
           "Ma On Shan is in Sha Tin district, but a search still starts with housing type. Yiu On and Heng On are public; Kam Ying Court is HOS; Sunshine City and Double Cove are private. The same 1000M line can be a different plan in each.",
-          "Use the same Hong Kong tables: listed public / HOS 1000M starts at HK$58 ([public / HOS 1000M](/guides/public-hos-fees)); private estates ([private 1000M](/guides/private-1000-fees)); villages ([village fibre fees](/guides/village-fees)). This page does not copy a second price list. City One and Lek Yuen **do not** use this page. See [Sha Tin](/guides/sha-tin). Fees below are **listed on this site**, **for reference only**. This table is **not a ranking**. Public vs HOS: [public vs HOS](/guides/public-vs-hos).",
+          "Use the same Hong Kong tables: listed public / HOS 1000M starts at HK$58 ([public / HOS 1000M](/guides/public-hos-fees)); private estates ([private 1000M](/guides/private-1000-fees)); villages ([village fibre fees](/guides/village)). This page does not copy a second price list. City One and Lek Yuen **do not** use this page. See [Sha Tin](/guides/sha-tin). Fees below are **listed on this site**, **for reference only**. This table is **not a ranking**. Public vs HOS: [public vs HOS](/guides/public-vs-hos).",
         ],
       },
       {
@@ -6432,8 +6428,8 @@ export const GUIDE_ARTICLES: Guide[] = [
       {
         heading: "Next step",
         paragraphs: [
-          "Type the block and street on the home page, or open [private fibre plans](/plans?cat=broadband&housing=private) and [public fibre plans](/plans?cat=broadband&housing=public). The rest of Sha Tin: [Sha Tin](/guides/sha-tin). Nearby villages: [village fibre fees](/guides/village-fees).",
-          "Village 5G needs an on-site test: [village 5G home test](/guides/village-5g-test). Switching: [switching broadband](/guides/switch-broadband). Keep the private table and the public table apart.",
+          "Type the block and street on the home page, or open [private fibre plans](/plans?cat=broadband&housing=private) and [public fibre plans](/plans?cat=broadband&housing=public). The rest of Sha Tin: [Sha Tin](/guides/sha-tin). Nearby villages: [village fibre fees](/guides/village).",
+          "Village 5G needs an on-site test: [village 5G home test](/guides/village). Switching: [switching broadband](/guides/switch-broadband). Keep the private table and the public table apart.",
           DISCLAIMER_EN,
         ],
       },
@@ -6449,7 +6445,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       },
       {
         q: "馬鞍山村用唔用得公屋表？",
-        a: "唔得。馬鞍山村、烏溪沙村等村屋係另一套計劃，見 [村屋光纖月費](/guides/village-fees)。",
+        a: "唔得。馬鞍山村、烏溪沙村等村屋係另一套計劃，見 [村屋光纖月費](/guides/village)。",
       },
     ],
     faqEn: [
@@ -6463,7 +6459,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       },
       {
         q: "Can Ma On Shan Tsuen use the public table?",
-        a: "No. Ma On Shan Tsuen and Wu Kai Sha Village use a separate set. See [village fibre fees](/guides/village-fees).",
+        a: "No. Ma On Shan Tsuen and Wu Kai Sha Village use a separate set. See [village fibre fees](/guides/village).",
       },
     ],
   },
@@ -6736,7 +6732,7 @@ export const GUIDE_ARTICLES: Guide[] = [
     h1En: "Village 5G home: what an on-site signal test should check",
     published: "2026-10-21",
     modified: "2026-10-21",
-    related: ["village", "village-onsite", "village-fees", "home5g", "fiber-vs-5g", "home5g-data-cap", "router-wifi"],
+    related: ["village", "home5g", "fiber-vs-5g", "home5g-data-cap", "router-wifi"],
     plans: [
       { href: "/plans?cat=home5g", label: "去 5G 家居格價" },
       { href: "/plans?cat=broadband", label: "去光纖格價" },
@@ -6750,14 +6746,14 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "地圖有色，唔等於你個位有訊號",
         paragraphs: [
           "村屋 5G 家居用流動網絡做家用 Wi-Fi。地圖色塊、廣告速度，都唔等於你條村、你間屋、你打算放路由器嘅角落。簽約前最好喺嗰個位置試一次。窗邊、廳同房可以差好遠。",
-          "試到嘅速度只代表嗰一下。繁忙時段、隔牆、天氣都可以唔同。需要有人上門睇同測，見 [實地視察](/guides/village-onsite)。實際可唔可以申請，仍然以電訊商確認為準。",
+          "試到嘅速度只代表嗰一下。繁忙時段、隔牆、天氣都可以唔同。需要有人上門睇同測，見 [實地視察](/guides/village)。實際可唔可以申請，仍然以電訊商確認為準。",
         ],
       },
       {
         heading: "同光纖點比較",
         paragraphs: [
           "可以拉光纖就優先問光纖。光纖係固定線路，延遲通常較平穩，少受附近流動網絡忙唔忙影響。5G 家居可以係未有光纖、或者等安裝期間嘅選擇，唔好當固定光纖。比較見 [5G家居定光纖](/guides/fiber-vs-5g) 同 [香港 5G 家居點揀](/guides/home5g)。",
-          "村屋光纖係另一套計劃，月費同安裝環境同公屋、居屋、私樓**唔好混用**。見 [村屋寬頻點算](/guides/village) 同 [村屋光纖月費](/guides/village-fees)。呢頁唔用公屋參考月費去估村屋。",
+          "村屋光纖係另一套計劃，月費同安裝環境同公屋、居屋、私樓**唔好混用**。見 [村屋寬頻點算](/guides/village) 同 [村屋光纖月費](/guides/village)。呢頁唔用公屋參考月費去估村屋。",
           "手感不穩先分係訊號、擺位定用量條款，唔好一開始就換計劃。點分見 [寬頻邊間最穩](/guides/broadband-stability)。用屋苑或者村名對樓類，見 [齊Quote 點用屋苑篩](/guides/estate-filter)。地圖色塊仍然唔可以代替現場試。",
         ],
       },
@@ -6788,14 +6784,14 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "A coloured map is not the signal at your spot",
         paragraphs: [
           "Village 5G home is household Wi-Fi on the mobile network. A coverage colour and an advertised speed are not your village, your house, or the corner where the router would sit. Test that spot before you sign. A window, the living room and a bedroom can differ.",
-          "A short test is one moment. Busy hours, walls and weather can change it. When someone needs to visit and measure, see [an on-site visit](/guides/village-onsite). Whether you can apply is still confirmed by the carrier.",
+          "A short test is one moment. Busy hours, walls and weather can change it. When someone needs to visit and measure, see [an on-site visit](/guides/village). Whether you can apply is still confirmed by the carrier.",
         ],
       },
       {
         heading: "Compare it with fibre",
         paragraphs: [
           "If fibre can be pulled in, ask about fibre first. Fibre is a fixed line. Latency is usually steadier, and less tied to how busy the mobile network nearby is. 5G home can cover a wait, or a house with no fibre yet. Do not treat it as fixed fibre. See [fibre vs 5G home](/guides/fiber-vs-5g) and [5G home](/guides/home5g).",
-          "Village fibre is a separate set of plans. Do **not** mix its fees with public, HOS or private housing. See [village broadband](/guides/village) and [village fibre fees](/guides/village-fees). This page does not reuse a public-housing reference fee for a village.",
+          "Village fibre is a separate set of plans. Do **not** mix its fees with public, HOS or private housing. See [village broadband](/guides/village) and [village fibre fees](/guides/village). This page does not reuse a public-housing reference fee for a village.",
           "If the line feels unstable, separate signal, placement and the usage clause before you switch plans. How to tell them apart: [broadband stability](/guides/broadband-stability). Match the estate or village name to a housing type with the [estate filter](/guides/estate-filter). A map colour still does not replace a test at the spot.",
         ],
       },
@@ -6824,11 +6820,11 @@ export const GUIDE_ARTICLES: Guide[] = [
     faq: [
       {
         q: "地圖有覆蓋，村屋係咪就有 5G 訊號？",
-        a: "唔可以咁假設。要喺打算放路由器嘅位置試。窗邊同屋入面可以差好遠。見 [實地視察](/guides/village-onsite)。",
+        a: "唔可以咁假設。要喺打算放路由器嘅位置試。窗邊同屋入面可以差好遠。見 [實地視察](/guides/village)。",
       },
       {
         q: "村屋可唔可以用公屋光纖月費去估？",
-        a: "唔可以。村屋光纖係另一套。見 [村屋光纖月費](/guides/village-fees)。",
+        a: "唔可以。村屋光纖係另一套。見 [村屋光纖月費](/guides/village)。",
       },
       {
         q: "5G 家居用耐咗會唔會變慢？",
@@ -6838,11 +6834,11 @@ export const GUIDE_ARTICLES: Guide[] = [
     faqEn: [
       {
         q: "If the map shows coverage, does the village have 5G signal?",
-        a: "Do not assume that. Test where the router would sit. A window and the inside of the house can differ. See [an on-site visit](/guides/village-onsite).",
+        a: "Do not assume that. Test where the router would sit. A window and the inside of the house can differ. See [an on-site visit](/guides/village).",
       },
       {
         q: "Can I estimate a village with a public-housing fibre fee?",
-        a: "No. Village fibre is a separate set. See [village fibre fees](/guides/village-fees).",
+        a: "No. Village fibre is a separate set. See [village fibre fees](/guides/village).",
       },
       {
         q: "Can 5G home slow down after heavy use?",
@@ -7041,7 +7037,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       lead: [],
       cite: linkCmhkVillageAmounts(VILLAGE_CMHK_OPENING),
       afterCite: [
-        "完整表見 [村屋光纖月費](/guides/village-fees)。覆蓋同價錢亦見 [村屋光纖點算](/guides/village)。",
+        "完整表見 [村屋光纖月費](/guides/village)。覆蓋同價錢亦見 [村屋光纖點算](/guides/village)。",
       ],
       table: {
         caption: "村屋光纖例子（站內列出，僅供參考）",
@@ -7079,7 +7075,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           ],
         ],
         notes: [
-          "完整表見 [村屋光纖月費](/guides/village-fees)。月費係例子。覆蓋同優惠要核對門牌，以電訊商確認為準。HK$229 只係香港寬頻特選村屋 2000M 例子，唔係全站村屋起步價。",
+          "完整表見 [村屋光纖月費](/guides/village)。月費係例子。覆蓋同優惠要核對門牌，以電訊商確認為準。HK$229 只係香港寬頻特選村屋 2000M 例子，唔係全站村屋起步價。",
         ],
       },
     },
@@ -7087,7 +7083,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       lead: [],
       cite: VILLAGE_CMHK_OPENING_EN,
       afterCite: [
-        "Full table: [village fibre fees](/guides/village-fees). Coverage and the fee are also on [village fibre](/guides/village).",
+        "Full table: [village fibre fees](/guides/village). Coverage and the fee are also on [village fibre](/guides/village).",
       ],
       table: {
         caption: "Village fibre examples listed on this site, for reference only",
@@ -7125,11 +7121,11 @@ export const GUIDE_ARTICLES: Guide[] = [
           ],
         ],
         notes: [
-          "Full table: [village fibre fees](/guides/village-fees). Fees are examples. Coverage and the promo must be checked against the address. The carrier confirms. HK$229 is only the HKBN selected village 2000M example, not the sitewide village starting fee.",
+          "Full table: [village fibre fees](/guides/village). Fees are examples. Coverage and the promo must be checked against the address. The carrier confirms. HK$229 is only the HKBN selected village 2000M example, not the sitewide village starting fee.",
         ],
       },
     },
-    related: ["village", "village-fees", "fiber"],
+    related: ["village", "fiber"],
     plans: [
       {
         href: "/plans?cat=broadband&housing=village",
@@ -7149,7 +7145,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "覆蓋睇條村同條街",
         paragraphs: [
           "有冇線睇條村、條街，甚至左右鄰。上面月費係站內列出嘅例子，唔等於新界每條村都裝到。",
-          "想先了解邊間有村屋光纖，見 [村屋光纖點算](/guides/village)。完整月費表見 [村屋光纖月費](/guides/village-fees)。",
+          "想先了解邊間有村屋光纖，見 [村屋光纖點算](/guides/village)。完整月費表見 [村屋光纖月費](/guides/village)。",
         ],
       },
       {
@@ -7178,7 +7174,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "Coverage depends on the village and the street",
         paragraphs: [
           "A line depends on the village, the street, even the house next door. The fees above are examples listed on this site, not a promise for every village in the New Territories.",
-          "Who lists village fibre: [village fibre](/guides/village). The full fee table: [village fibre fees](/guides/village-fees).",
+          "Who lists village fibre: [village fibre](/guides/village). The full fee table: [village fibre fees](/guides/village).",
         ],
       },
       {
@@ -7303,7 +7299,6 @@ export const GUIDE_ARTICLES: Guide[] = [
       "public-hos-fees",
       "private-1000-fees",
       "village",
-      "village-fees",
       "1000m-or-2500m",
       "contract-fees",
     ],
@@ -7326,7 +7321,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         paragraphs: [
           "公居屋要同一樓類、同一速率先對。香港寬頻呢欄有時係限時快閃；網上行會標明路由器或者 Wi-Fi。先睇上面張表，更完整嘅公居屋例子見 [公屋／居屋 1000M 參考月費](/guides/public-hos-fees)。",
           "私樓選擇通常密啲，標示月費要連綑綁一齊睇，唔好將淨寬頻同綑綁混成一個價。詳細見 [私樓 1000M 參考月費](/guides/private-1000-fees)。",
-          "村屋係另一套，通常唔能夠用公屋或者私樓價去估。覆蓋同完工期要因應你條村、條街再問。可以再睇 [村屋光纖點算](/guides/village) 同 [村屋光纖月費表](/guides/village-fees)。",
+          "村屋係另一套，通常唔能夠用公屋或者私樓價去估。覆蓋同完工期要因應你條村、條街再問。可以再睇 [村屋光纖點算](/guides/village) 同 [村屋光纖月費表](/guides/village)。",
         ],
         flow: [
           { kind: "h3", text: "公屋／居屋" },
@@ -7342,7 +7337,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           { kind: "h3", text: "村屋" },
           {
             kind: "p",
-            text: "村屋係另一套，通常唔能夠用公屋或者私樓價去估。覆蓋同完工期要因應你條村、條街再問。可以再睇 [村屋光纖點算](/guides/village) 同 [村屋光纖月費表](/guides/village-fees)。",
+            text: "村屋係另一套，通常唔能夠用公屋或者私樓價去估。覆蓋同完工期要因應你條村、條街再問。可以再睇 [村屋光纖點算](/guides/village) 同 [村屋光纖月費表](/guides/village)。",
           },
         ],
       },
@@ -7442,7 +7437,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         paragraphs: [
           "For public housing and HOS, compare the same housing type and the same speed. The HKBN column is sometimes a flash offer; Netvigator labels the router or Wi-Fi. Read the table above. A fuller public / HOS set is in [public / HOS 1000M reference fees](/guides/public-hos-fees).",
           "Private flats usually have more combinations, so read a bundle with the labelled fee. Do not fold broadband-only and a bundle into one price. Detail: [private 1000M reference fees](/guides/private-1000-fees).",
-          "A village house is a separate set. Do not estimate it with a public-housing or private-flat price. Coverage and how long the install takes depend on the village and the street. See [village fibre](/guides/village) and the [village fibre fee table](/guides/village-fees).",
+          "A village house is a separate set. Do not estimate it with a public-housing or private-flat price. Coverage and how long the install takes depend on the village and the street. See [village fibre](/guides/village) and the [village fibre fee table](/guides/village).",
         ],
         flow: [
           { kind: "h3", text: "Public housing / HOS" },
@@ -7458,7 +7453,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           { kind: "h3", text: "Village" },
           {
             kind: "p",
-            text: "A village house is a separate set. Do not estimate it with a public-housing or private-flat price. Coverage and how long the install takes depend on the village and the street. See [village fibre](/guides/village) and the [village fibre fee table](/guides/village-fees).",
+            text: "A village house is a separate set. Do not estimate it with a public-housing or private-flat price. Coverage and how long the install takes depend on the village and the street. See [village fibre](/guides/village) and the [village fibre fee table](/guides/village).",
           },
         ],
       },

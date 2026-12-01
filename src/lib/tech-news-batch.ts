@@ -1160,12 +1160,12 @@ export const TECH_NEWS_BATCH: readonly TechNewsArticle[] = [
     minutes: 4,
     published: "2026-09-24",
     seoTitle: "Apple教育優惠9月24日止：買Mac或iPad｜齊Quote",
-    h1: "Apple教育優惠今日止：買Mac或iPad先對",
+    h1: "Apple教育優惠2026年9月24日止：買Mac或iPad先對",
     description:
       "Apple 香港網上商店寫明：買 Mac 或 iPad 可享教育優惠，並可獲 HK$800 至 HK$1,200 Apple Store 禮品卡，優惠至 2026 年 9 月 24 日止。內容僅供參考，資格同禮品卡金額以官方及平台商店確認為準。",
     excerpt: "官方寫到 9 月 24 日。對象係 Mac 或 iPad，唔係手機。資格同禮品卡金額要對教育商店頁。",
     seoTitleEn: "Apple HK education offer ends 24 Sep | 齊Quote",
-    h1En: "Apple education pricing ends today: Mac or iPad only",
+    h1En: "Apple education pricing ends 24 September 2026: Mac or iPad only",
     descriptionEn:
       "Apple’s Hong Kong store: education pricing on Mac or iPad, with an HK$800–HK$1,200 Apple Store Gift Card, through 24 September 2026. Eligibility is confirmed on the education store.",
     excerptEn: "Dated 24 September. Mac or iPad, not iPhone. Gift-card amount depends on the education store page.",
@@ -1183,11 +1183,11 @@ export const TECH_NEWS_BATCH: readonly TechNewsArticle[] = [
     ],
     body: [
       {
-        heading: "官方寫到今日",
-        headingEn: "The store dates it today",
+        heading: "官方寫到2026年9月24日",
+        headingEn: "The store dates it 24 September 2026",
         paragraphs: [
           "Apple 香港網上商店頁頭寫：把握最後時機，買 Mac 或 iPad 可享教育優惠，並可獲最高達 HK$1,200 Apple Store 禮品卡；另一句寫 HK$800 至 HK$1,200，優惠至 9 月 24 日止。",
-          "呢個截止日期係商店頁寫死嘅。過咗今日，頁面撤回定續期，要以當時 Apple 商店為準，齊Quote 唔代宣布延期。",
+          "呢個截止日期係商店頁寫死嘅。過咗 2026 年 9 月 24 日，頁面撤回定續期，要以當時 Apple 商店為準，齊Quote 唔代宣布延期。",
         ],
         paragraphsEn: [
           "Apple’s Hong Kong store banner: education pricing on Mac or iPad, with an Apple Store Gift Card worded up to HK$1,200, and separately HK$800–HK$1,200, through 24 September.",
@@ -1210,9 +1210,9 @@ export const TECH_NEWS_BATCH: readonly TechNewsArticle[] = [
     tags: ["Apple", "教育優惠", "Mac", "iPad"],
     tagsEn: ["Apple", "education pricing", "Mac", "iPad"],
     editorNote:
-      "呢篇有期限先值得寫：商店自己寫到今日。過咗 9 月 24 日，數字就唔好再當仲有效。\n\n教育優惠最易睇漏資格。學生證、教職員電郵、一次一部，規矩以教育商店為準。禮品卡唔係現金，用唔用得着先決定你出唔出門。",
+      "呢篇有期限先值得寫：商店自己寫到 2026 年 9 月 24 日。過咗呢日，數字就唔好再當仲有效。\n\n教育優惠最易睇漏資格。學生證、教職員電郵、一次一部，規矩以教育商店為準。禮品卡唔係現金，用唔用得着先決定你出唔出門。",
     editorNoteEn:
-      "This is dated today on Apple’s own store. After 24 September, do not keep quoting it.\n\nEducation pricing is an identity check. A gift card is not cash. If you cannot use the card, the banner does not matter.",
+      "Apple’s store dated this offer 24 September 2026. After that date, do not keep quoting it.\n\nEducation pricing is an identity check. A gift card is not cash. If you cannot use the card, the banner does not matter.",
     related: ["airpods-5-hk", "apple-watch-12-hk", "iphone-18-pro-hk"],
     sourceUrl: "https://www.apple.com/hk-zh/store",
     image: "/images/news-gadgets.jpg",
@@ -1252,11 +1252,11 @@ export const TECH_NEWS_BATCH: readonly TechNewsArticle[] = [
         headingEn: "The dated price",
         paragraphs: [
           "任天堂香港 TOPICS（2026 年 6 月 9 日）：《Nintendo Switch Sports Resort》（Nintendo Switch 運動 度假勝地）將於 2026 年 10 月 22 日（四）在 Nintendo Switch 2 登場。建議售價盒裝 HKD 399、下載版 HKD 349，下載版現已接受預購，支援繁體同簡體中文。",
-          "距離發售約四個星期。舖頭有無實體預訂，要以商店為準，唔好當 eShop 預購等同櫃檯有貨。",
+          "發售日係 2026 年 10 月 22 日。舖頭有無實體預訂，要以商店為準，唔好當 eShop 預購等同櫃檯有貨。",
         ],
         paragraphsEn: [
           "Nintendo HK topics, 9 June 2026: Sports Resort lands on Switch 2 on Thursday 22 October. SRP HKD 399 boxed, HKD 349 download. Traditional and Simplified Chinese. Download pre-order is open.",
-          "About four weeks out. A shop pre-order is not the same as an eShop pre-order.",
+          "The release date is 22 October 2026. A shop pre-order is not the same as an eShop pre-order.",
         ],
       },
       {

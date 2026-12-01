@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { JsonLd } from "@/components/json-ld";
 import { NewsDeskChips, NewsStoryList } from "@/components/news-feed";
-import { TECH_NEWS_ARTICLES, TECH_NEWS_CATEGORIES, TECH_NEWS_SEO } from "@/lib/tech-news";
+import { isListedTechNews, TECH_NEWS_ARTICLES, TECH_NEWS_CATEGORIES, TECH_NEWS_SEO } from "@/lib/tech-news";
 import { loadPublishedNews } from "@/lib/tech-news-live";
 import { useI18n, usePageTitle } from "@/lib/i18n";
 import { canonicalUrl, shareHead } from "@/lib/canonical";
@@ -27,7 +27,8 @@ function TechNewsIndex() {
   const isEn = locale === "en";
   const { extra } = Route.useLoaderData();
   const latest = [...extra, ...TECH_NEWS_ARTICLES].filter(
-    (article, index, list) => list.findIndex((item) => item.slug === article.slug) === index,
+    (article, index, list) =>
+      isListedTechNews(article) && list.findIndex((item) => item.slug === article.slug) === index,
   );
 
   return (

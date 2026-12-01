@@ -158,7 +158,7 @@ function piecesFrom(
 }
 
 function zhVillagePieces(): { id: string; role: CiteRole; text: string; placement?: CitePlacement }[] | null {
-  const promo = take(VILLAGE_SPECIFIED_ADDRESS_CITE, "村屋由指定地址優惠 HK$218／月起");
+  const promo = take(VILLAGE_SPECIFIED_ADDRESS_CITE, "村屋有指定地址優惠 HK$218／月");
   if (!promo) return null;
   const qualifier = take(
     promo.rest,

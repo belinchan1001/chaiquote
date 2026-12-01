@@ -399,15 +399,15 @@ export const CORE_GUIDES: Guide[] = [
     seoTitle: "村屋光纖點算｜邊間有、參考月費｜齊Quote",
     h1: "村屋光纖點算：邊間有、幾多錢",
     description:
-      `${VILLAGE_SPECIFIED_ADDRESS_CITE}唔好用太古城、嘉湖或公屋價去估。有冇線睇條村、條街，列出嘅月費係參考例子。覆蓋要填完整地址。`,
+      "村屋有指定地址優惠 HK$218／月（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK$680），唔等於所有村屋都係呢個價；同系列正價為 HK$378。唔好用太古城、嘉湖或公屋價去估。有冇線睇條村、條街，列出嘅月費係參考例子。覆蓋要填完整地址。",
     title: "村屋光纖點算：邊間有、幾多錢",
     excerpt:
-      `${linkCmhkVillageAmounts(VILLAGE_SPECIFIED_ADDRESS_CITE)}唔好用私樓或公屋價。有冇線睇條村、條街，列出嘅月費係參考例子。完整表見 [村屋光纖月費](/guides/village-fees)。新選擇見 [中國移動香港村屋 1000M](/guides/village-cmhk)。`,
+      `${linkCmhkVillageAmounts("村屋有指定地址優惠 HK$218／月（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK$680），唔等於所有村屋都係呢個價；同系列正價為 HK$378。")}唔好用私樓或公屋價。有冇線睇條村、條街，列出嘅月費係參考例子。四間固網商牌面月費見本頁「站內參考月費」。`,
     titleEn: "Village fibre: who offers it, and the listed fees",
     excerptEn:
-      "Village houses from a specified-address promo of [HK$218/month](/plans/cmhk-ftth-1000-village-24m-218) (CMHK village 1000M, 24 months, installation waived from HK$680) are not that price at every village house; the list price in the same series is [HK$378](/plans/cmhk-ftth-1000-village-24m-378). Do not reuse a private-estate or public-housing fee. A line depends on the village and the street; listed fees are examples. Full table: [village fibre fees](/guides/village-fees). New choice: [CMHK village 1000M](/guides/village-cmhk).",
+      "Village houses have a specified-address promo of [HK$218/month](/plans/cmhk-ftth-1000-village-24m-218) (CMHK village 1000M, 24 months, installation waived from HK$680). That promo is not the price at every village house; the list price in the same series is [HK$378](/plans/cmhk-ftth-1000-village-24m-378). Do not reuse a private-estate or public-housing fee. A line depends on the village and the street; listed fees are examples. The four-carrier table is on this page.",
     descriptionEn:
-      "Village houses from a specified-address promo of HK$218/month (CMHK village 1000M, 24 months, installation waived from HK$680) are not that price at every village house; the list price in the same series is HK$378. Do not reuse Taikoo Shing, Kingswood or public-housing fees. Coverage needs the full address. Listed fees are examples, not a promise for every village.",
+      "Village houses have a specified-address promo of HK$218/month (CMHK village 1000M, 24 months, installation waived from HK$680). That promo is not the price at every village house; the list price in the same series is HK$378. Do not reuse Taikoo Shing, Kingswood or public-housing fees. Coverage needs the full address. Listed fees are examples, not a promise for every village.",
     h1En: "Village fibre: who offers it, and what it costs",
     published: "2026-09-05",
     modified: "2026-11-20",
@@ -422,8 +422,20 @@ export const CORE_GUIDES: Guide[] = [
       },
       {
         heading: "站內參考月費",
+        matrix: {
+          caption:
+            "四間固網商村屋光纖牌面月費。指定地址優惠唔等於每條村都係呢個價。覆蓋同安裝以電訊商確認為準。",
+          headers: ["固網商", "計劃", "牌面月費", "合約"],
+          rows: [
+            ["中國移動香港（指定地址）", "村屋 1000M 光纖", "HK$218／月", "24 個月"],
+            ["中國移動香港（正價）", "村屋 1000M 光纖", "HK$378／月", "24 個月"],
+            ["香港寬頻", "特選村屋 2000M 光纖", "HK$229／月", "24 個月"],
+            ["網上行", "村屋 1000M 光纖計劃", "HK$278／月", "36 個月"],
+            ["HGC", "村屋 1G 連電話", "HK$319／月", "24 個月"],
+          ],
+        },
         paragraphs: [
-          `${linkCmhkVillageAmounts(VILLAGE_SPECIFIED_ADDRESS_CITE)}香港寬頻特選村屋 2000M（24 個月）HK$229。網上行村屋 1000M（36 個月）HK$278。HGC 村屋 1G 連電話（24 個月）HK$319。完整表見 [村屋光纖月費](/guides/village-fees)。新選擇見 [中國移動香港村屋 1000M](/guides/village-cmhk)。`,
+          `${linkCmhkVillageAmounts("村屋有指定地址優惠 HK$218／月（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK$680），唔等於所有村屋都係呢個價；同系列正價為 HK$378。")}香港寬頻特選村屋 2000M（24 個月）HK$229。網上行村屋 1000M（36 個月）HK$278。HGC 村屋 1G 連電話（24 個月）HK$319。四間固網商牌面月費見上面個表。`,
           "以上都係計劃卡上嘅牌面月費；合約期以各計劃為準，唔好當成一律 24 個月（網上行村屋 1000M 為 36 個月）。HK$218 只係中國移動香港村屋 1000M 嘅指定地址優惠，同一系列正價係 HK$378；你個地址計唔計到優惠，要電訊商用完整地址確認。比較計劃時用牌面月費；免月費、回贈、預繳同安裝費要另外計真實平均月費，見[寬頻合約總成本點計](/guides/broadband-total-cost)。真實平均月費只供自己判斷，站內列出嘅係牌面月費。",
           "太古城、嘉湖山莊、沙田第一城同 YOHO 係私樓，見[太古城寬頻](/estates/taikoo-shing)、[嘉湖山莊寬頻](/estates/kingswood-villas)、[沙田第一城寬頻](/estates/city-one)、[YOHO寬頻](/estates/yoho)。嗰啲月費唔可以搬去村屋。公屋批量價同樣唔適用，見[公屋居屋寬頻分別](/guides/public-vs-hos)。",
         ],
@@ -431,7 +443,7 @@ export const CORE_GUIDES: Guide[] = [
       {
         heading: "拉唔到點算",
         paragraphs: [
-          "拉線路經、井蓋、天台機位，網上相睇唔晒。需要就約[實地視察同現場測 5G](/guides/village-onsite)。",
+          "拉線路經、井蓋、天台機位，網上相睇唔晒。需要就約實地視察同現場測 5G。",
           "未有光纖可以一併睇 [5G 家居](/guides/home5g)。5G 家居速度同穩定度視現場訊號，唔好當固定光纖替代。實際覆蓋、安裝期同月費以電訊商確認為準。",
           "以上僅供參考，唔係排名，亦唔保證你座村屋一定有線；實際覆蓋、安裝期、月費同合約，一律以電訊商確認為準。",
         ],
@@ -447,15 +459,27 @@ export const CORE_GUIDES: Guide[] = [
       },
       {
         heading: "Listed reference fees",
+        matrix: {
+          caption:
+            "Listed village-fibre fees from the four fixed-line carriers. A specified-address promo is not the price at every village. The carrier confirms coverage and installation.",
+          headers: ["Carrier", "Plan", "Listed fee", "Contract"],
+          rows: [
+            ["CMHK (specified address)", "Village 1000M fibre", "HK$218/month", "24 months"],
+            ["CMHK (list price)", "Village 1000M fibre", "HK$378/month", "24 months"],
+            ["HKBN", "Selected village 2000M fibre", "HK$229/month", "24 months"],
+            ["Netvigator", "Village 1000M fibre", "HK$278/month", "36 months"],
+            ["HGC", "Village 1G with phone", "HK$319/month", "24 months"],
+          ],
+        },
         paragraphs: [
-          "Village houses from a specified-address promo of [HK$218/month](/plans/cmhk-ftth-1000-village-24m-218) (CMHK village 1000M, 24 months, installation waived from HK$680) are not that price at every village house; the list price in the same series is [HK$378](/plans/cmhk-ftth-1000-village-24m-378). HKBN selected village 2000M (24 months) is HK$229. Netvigator village 1000M (36 months) is HK$278. HGC village 1G with a phone line (24 months) is HK$319. Full table: [village fibre fees](/guides/village-fees). New choice: [CMHK village 1000M](/guides/village-cmhk).",
+          "Village houses have a specified-address promo of [HK$218/month](/plans/cmhk-ftth-1000-village-24m-218) (CMHK village 1000M, 24 months, installation waived from HK$680). That promo is not the price at every village house; the list price in the same series is [HK$378](/plans/cmhk-ftth-1000-village-24m-378). HKBN selected village 2000M (24 months) is HK$229. Netvigator village 1000M (36 months) is HK$278. HGC village 1G with a phone line (24 months) is HK$319. The four-carrier table is above.",
           "Taikoo Shing, Kingswood Villas, City One and YOHO are private estates. Those fees do not carry over to a village house. Public-housing bulk prices do not either.",
         ],
       },
       {
         heading: "If fibre cannot be pulled",
         paragraphs: [
-          "The pull path, manhole and rooftop position rarely show up in photos. Book [an on-site visit / 5G test](/guides/village-onsite) if needed.",
+          "The pull path, manhole and rooftop position rarely show up in photos. Book an on-site visit or a 5G test if needed.",
           "Where there is no fibre, compare [5G home](/guides/home5g). Speed depends on the signal. Do not treat it as a fixed fibre line. Coverage, install dates and fees are confirmed by the carrier.",
         ],
       },
@@ -463,17 +487,16 @@ export const CORE_GUIDES: Guide[] = [
     faq: [
       {
         q: "村屋光纖月費係咪一律 HK$218？",
-        a: "村屋由指定地址優惠 HK$218／月起（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK$680），唔等於所有村屋都係呢個價；同系列正價為 HK$378。有冇線睇條村、條街，列出嘅月費係參考例子。覆蓋要填完整地址，以電訊商確認為準。",
+        a: "村屋有指定地址優惠 HK$218／月（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK$680），唔等於所有村屋都係呢個價；同系列正價為 HK$378。有冇線睇條村、條街，列出嘅月費係參考例子。覆蓋要填完整地址，以電訊商確認為準。",
       },
     ],
-    related: ["village-cmhk", "village-onsite", "fiber", "fiber-vs-5g", "estate-filter", "home-broadband-2026", "village-fees"],
+    related: ["fiber", "fiber-vs-5g", "estate-filter", "home-broadband-2026"],
     plans: [
       { href: "/plans?cat=broadband&housing=village", label: "村屋光纖計劃" },
       { href: "/plans?cat=home5g", label: "5G 家居格價" },
     ],
     estates: [
       { href: "/estates", label: "屋苑目錄" },
-      { href: "/guides/village-onsite", label: "實地視察" },
     ],
   },
   {
@@ -490,7 +513,7 @@ export const CORE_GUIDES: Guide[] = [
       "Not sure whether fibre is worth installing at a village house, or whether 5G home is stable enough? We can visit, or bring a router to test the signal, then advise.",
     published: "2026-09-07",
     modified: "2026-11-16",
-    related: ["village", "fiber-vs-5g", "village-fees"],
+    related: ["village", "fiber-vs-5g"],
     plans: [{ href: "/plans?cat=broadband&housing=village", label: "村屋光纖計劃" }],
     estates: [
       { href: "/estates", label: "屋苑目錄" },
@@ -546,7 +569,7 @@ export const CORE_GUIDES: Guide[] = [
         heading: "點約",
         paragraphs: [
           "WhatsApp 報完整地址＋想視察光纖／測 5G／兩樣。",
-          "可先睇 [村屋光纖月費](/guides/village-fees)，村屋建議查核／視察定案。",
+          "可先睇 [村屋光纖點算](/guides/village)，村屋建議查核／視察定案。",
         ],
       },
     ],
@@ -582,7 +605,7 @@ export const CORE_GUIDES: Guide[] = [
         heading: "How to book",
         paragraphs: [
           "WhatsApp us the full address and whether you want a fibre inspection, a 5G test, or both.",
-          "You can browse [village fibre fees](/guides/village-fees) first; for village houses we suggest confirming with a coverage check or an on-site visit.",
+          "You can browse [village fibre](/guides/village) first; for village houses we suggest confirming with a coverage check or an on-site visit.",
         ],
       },
     ],

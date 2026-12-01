@@ -36,6 +36,7 @@ import {
 import { CARD_IMAGE_SIZES, webpSrcSet } from "@/lib/image-src";
 import { useI18n, usePageTitle } from "@/lib/i18n";
 import { canonicalUrl, notFoundHead } from "@/lib/canonical";
+import { GUIDE_REDIRECTS } from "@/lib/guide-redirects";
 import { guideJsonLd } from "@/lib/seo";
 import { AppErrorInner } from "@/lib/error-component";
 import { SITE } from "@/lib/site";
@@ -53,7 +54,7 @@ export const Route = createFileRoute("/guides_/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) return notFoundHead();
     const { guide } = loaderData;
-    const url = canonicalUrl(`/guides/${guide.slug}`);
+    const url = canonicalUrl(GUIDE_REDIRECTS[guide.slug] ?? `/guides/${guide.slug}`);
     const image = guideTopicImage(guide.slug);
     return {
       meta: [

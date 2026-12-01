@@ -6,6 +6,7 @@ import { GUIDES, getGuide, guideCopy, guideManuscriptDates, guidePlainText, type
 import { useI18n, usePageTitle } from "@/lib/i18n";
 import { CARD_IMAGE_SIZES, webpSrcSet } from "@/lib/image-src";
 import { GUIDES_SEO, canonicalUrl, shareHead } from "@/lib/canonical";
+import { GUIDE_REDIRECTS } from "@/lib/guide-redirects";
 import { AppErrorInner } from "@/lib/error-component";
 import { cn } from "@/lib/utils";
 
@@ -72,6 +73,36 @@ function GuidesPage() {
           {locale === "en" ? "Six-carrier 1000M reference fees" : "六大電訊 1000M 參考月費表"}
         </Link>
       </p>
+      <section className="mt-8" aria-labelledby="guide-pin-2027">
+        <h2 id="guide-pin-2027" className="text-lg font-semibold">
+          {locale === "en" ? "2027 core comparison and switching" : "2027 核心格價及轉台必讀總表"}
+        </h2>
+        <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+          {(
+            [
+              "hk-telecom-broadband-price-comparison",
+              "new-estate-intake-broadband-timeline",
+              "switch-broadband",
+            ] as const
+          ).map((slug) => {
+            const guide = getGuide(slug);
+            if (!guide) return null;
+            const copy = guideCopy(guide, locale);
+            return (
+              <li key={slug}>
+                <Link
+                  to="/guides/$slug"
+                  params={{ slug }}
+                  className="flex h-full min-h-11 flex-col rounded-xl bg-card p-4 shadow-[var(--shadow-border)]"
+                >
+                  <p className="font-semibold">{copy.title}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">{guidePlainText(copy.excerpt)}</p>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
         {GUIDE_CATEGORY_META.map((cat) => {
@@ -133,7 +164,7 @@ function GuidesPage() {
 
       <div className="mt-14 divide-y divide-border">
         {GUIDE_CATEGORY_META.map((cat) => {
-          const items = GUIDES.filter((guide) => guide.category === cat.id);
+          const items = GUIDES.filter((guide) => guide.category === cat.id && !GUIDE_REDIRECTS[guide.slug]);
           return (
             <section key={cat.id} className="py-8">
               <h2 className="text-sm font-medium text-muted">{locale === "en" ? cat.labelEn : cat.label}</h2>
