@@ -221,8 +221,8 @@ export const CORE_GUIDES: Guide[] = [
             ["用量", "跟該光纖合約條款", "多數有高速數據上限；用完降速／降優先權"],
             [
               "站內入門例（2026-11-05）",
-              "約 [HK$58／月起](/plans/icable-ftth-1000-48m-58)（指定屋苑 1000M／48 個月）",
-              "約 [HK$88／月起](/plans/cmhk-home5g-350-48-88)（350GB／48 個月，租借 Wi-Fi 7）",
+              "例子 [HK$58／月](/plans/icable-ftth-1000-48m-58)（指定屋苑 1000M／48 個月）",
+              "例子 [HK$88／月](/plans/cmhk-home5g-350-48-88)（350GB／48 個月，租借 Wi-Fi 7）",
             ],
             ["適合", "長住、要穩、要上傳", "租樓、等光纖、未有線、即日上網"],
             [
@@ -295,8 +295,8 @@ export const CORE_GUIDES: Guide[] = [
             ["Usage", "Follows that fibre contract.", "Most plans cap high-speed data, then slow down or lose priority."],
             [
               "On-site entry example (2026-11-05)",
-              "About [HK$58/month](/plans/icable-ftth-1000-48m-58) (designated-estate 1000M / 48 months)",
-              "About [HK$88/month](/plans/cmhk-home5g-350-48-88) (350GB / 48 months, Wi-Fi 7 rental)",
+              "Example: [HK$58/month](/plans/icable-ftth-1000-48m-58) (designated-estate 1000M, 48 months)",
+              "Example: [HK$88/month](/plans/cmhk-home5g-350-48-88) (350GB, 48 months, Wi-Fi 7 rental)",
             ],
             ["Fits", "Long stay, stability, uploads", "Renting, waiting for fibre, no line yet, internet today"],
             [
@@ -362,7 +362,7 @@ export const CORE_GUIDES: Guide[] = [
       },
       {
         q: "光纖同 5G 家居站內入門參考大約幾錢？",
-        a: "2026-11-05 站內入門參考：光纖約 [HK$58／月起](/plans/icable-ftth-1000-48m-58)（指定屋苑 1000M／48 個月）；5G 家居約 [HK$88／月起](/plans/cmhk-home5g-350-48-88)（350GB／48 個月，租借 Wi-Fi 7）。僅供參考，以電訊商確認為準。",
+        a: "2026-11-05 站內有一條有線指定屋苑例子 [HK$58／月](/plans/icable-ftth-1000-48m-58)（1000M／48 個月）；5G 家居有一條例子 [HK$88／月](/plans/cmhk-home5g-350-48-88)（350GB／48 個月，租借 Wi-Fi 7）。僅供參考，以電訊商確認為準。",
       },
       {
         q: "村屋一定有光纖嗎？",

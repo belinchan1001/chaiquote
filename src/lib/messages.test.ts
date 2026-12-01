@@ -461,7 +461,9 @@ describe("homepage FAQ matches FAQPage JSON-LD", () => {
     assert.doesNotMatch(independent?.a ?? "", /最終月費、覆蓋同安裝以電訊商確認為準/);
     assert.match(independent?.a ?? "", /公屋、居屋、私樓同村屋分開列。$/);
     const publicHos = FAQ.find((item) => item.q === "公屋同埋居屋價錢會唔會唔同？");
-    assert.match(publicHos?.a ?? "", /約 HK\$58／月起/);
+    assert.match(publicHos?.a ?? "", /有一條有線指定屋苑例子「指定屋苑 1000M 光纖入屋（48 個月）」HK\$58／月/);
+    assert.doesNotMatch(publicHos?.a ?? "", /列出約/);
+    assert.doesNotMatch(publicHos?.a ?? "", /／月起/);
     assert.match(publicHos?.a ?? "", /問價填齊屋苑名稱。$/);
     assert.doesNotMatch(publicHos?.a ?? "", /實際以電訊商確認為準/);
     assert.doesNotMatch(publicHos?.a ?? "", /僅供參考，以電訊商確認為準/);
@@ -471,6 +473,7 @@ describe("homepage FAQ matches FAQPage JSON-LD", () => {
     assert.match(fees.a, /公居屋 1000M 約 HK\$58 至 HK\$98／月/);
     assert.match(fees.a, /私樓 1000M 約 HK\$88 至 HK\$109／月/);
     assert.match(fees.a, /村屋有指定地址優惠 HK\$218／月（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK\$680），唔等於所有村屋都係呢個價；同系列正價為 HK\$378。/);
+    assert.doesNotMatch(fees.a, /HK\$58 起|HK\$88 起/);
     assert.doesNotMatch(fees.a, /村屋由 HK\$218(?:／月)?起/);
     assert.doesNotMatch(fees.a, /村屋光纖由 HK\$218／月起/);
     assert.match(fees.a, /HK\$376／月/);
@@ -516,6 +519,7 @@ describe("homepage FAQ matches FAQPage JSON-LD", () => {
     assert.equal(PROVIDER_COUNT, 8);
     assert.equal(ESTATE_COUNT, 3732);
     assert.doesNotMatch(MESSAGES.en.faq7a, /cheapest|lowest|best price|best-value/i);
+    assert.doesNotMatch(MESSAGES.en.faq7a, /from HK\$(58|88)/);
     assert.match(
       fillSiteTemplate(MESSAGES.en.faq7a),
       /These are listed examples, not a ranking, and they do not mean your building has them\.$/,
