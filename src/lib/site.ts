@@ -189,7 +189,7 @@ export const VILLAGE_FIBRE_FROM_EN = "HK$218";
 
 /** GEO-locked. Do not paraphrase. */
 export const VILLAGE_SPECIFIED_ADDRESS_CITE =
-  "村屋由指定地址優惠 HK$218／月起（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK$680），唔等於所有村屋都係呢個價；同系列正價為 HK$378。";
+  "村屋有指定地址優惠 HK$218／月（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK$680），唔等於所有村屋都係呢個價；同系列正價為 HK$378。";
 
 export const VILLAGE_SPECIFIED_ADDRESS_CITE_EN =
   "Village houses from a specified-address promo of HK$218/month (CMHK village 1000M, 24 months, installation waived from HK$680) are not that price at every village house; the list price in the same series is HK$378.";
@@ -220,7 +220,7 @@ export const PLANS_BROADBAND_H1 = "香港光纖寬頻報價比較";
 export const PLANS_BROADBAND_H1_EN = "Compare Hong Kong fibre broadband quotes";
 
 const PLANS_BROADBAND_LEAD_ZH =
-  "齊Quote 係獨立寬頻比較站。光纖參考月費按樓類：公居屋約 HK$58–98、私樓約 HK$88–109、村屋由指定地址優惠 HK$218／月起（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK$680），唔等於所有村屋都係呢個價；同系列正價為 HK$378。（資料更新 {date}）；唔係全港劃一價，以電訊商確認為準。";
+  "齊Quote 係獨立寬頻比較站。光纖參考月費按樓類：公居屋約 HK$58–98、私樓約 HK$88–109、村屋有指定地址優惠 HK$218／月（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK$680），唔等於所有村屋都係呢個價；同系列正價為 HK$378。（資料更新 {date}）；唔係全港劃一價，以電訊商確認為準。";
 
 const PLANS_BROADBAND_LEAD_EN =
   "ChaiQuote is an independent broadband comparison site. Fibre reference fees by housing type: public / HOS about HK$58–98, private estates about HK$88–109, village houses from a specified-address promo of HK$218/month (CMHK village 1000M, 24 months, installation waived from HK$680), which is not the fee for every village house; the list price in the same series is HK$378 (updated {date}); not one territory-wide fee. The carrier confirms.";
@@ -293,7 +293,7 @@ export const FAQ_ZH = [
   },
   {
     q: "村屋有冇光纖？",
-    a: "村屋光纖包括中國移動香港、香港寬頻、HGC 同網上行嘅指定計劃；公屋、居屋同私樓計劃一般唔適用於村屋地址。村屋由指定地址優惠 HK$218／月起（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK$680），唔等於所有村屋都係呢個價；同系列正價為 HK$378。另有香港寬頻「特選村屋 2000M 光纖（24 個月）」HK$229 等較高規格計劃。未有光纖可一併比較 5G 家居寬頻（站內約 HK$88 起）。實際覆蓋要核對門牌。",
+    a: "村屋光纖包括中國移動香港、香港寬頻、HGC 同網上行嘅指定計劃；公屋、居屋同私樓計劃一般唔適用於村屋地址。村屋有指定地址優惠 HK$218／月（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK$680），唔等於所有村屋都係呢個價；同系列正價為 HK$378。另有香港寬頻「特選村屋 2000M 光纖（24 個月）」HK$229 等較高規格計劃。未有光纖可一併比較 5G 家居寬頻（站內約 HK$88 起）。實際覆蓋要核對門牌。",
   },
   {
     q: "商業寬頻同家居計劃有咩分別？",

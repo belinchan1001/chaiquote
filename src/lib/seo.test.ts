@@ -113,7 +113,7 @@ describe("catalogue stamp", () => {
     assert.equal(visibleLead.replaceAll(afterMidnight, PLANS_LISTING_COPY_DATE.broadband), contentLead);
     assert.match(
       visibleLead,
-      /村屋由指定地址優惠 HK\$218／月起（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK\$680），唔等於所有村屋都係呢個價；同系列正價為 HK\$378。/,
+      /村屋有指定地址優惠 HK\$218／月（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK\$680），唔等於所有村屋都係呢個價；同系列正價為 HK\$378。/,
     );
     const visibleEn = plansBroadbandLead("en", newYear);
     assert.match(visibleEn, /\(updated 2027-01-01\)/);
