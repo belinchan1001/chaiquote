@@ -33,6 +33,7 @@ export const HOME5G_CURRENT = [
 export const BUSINESS_CURRENT = [
   { id: "hkbn", label: "香港寬頻" },
   { id: "netvigator", label: "網上行／HKT" },
+  { id: "hgc", label: "HGC" },
   { id: "smartone", label: "數碼通" },
   { id: "cmhk", label: "中國移動香港" },
   { id: "other", label: "其他" },
@@ -72,6 +73,7 @@ export const BUSINESS_TARGETS = [
   { id: "all", label: "不限／睇晒所有" },
   { id: "hkbn", label: "香港寬頻" },
   { id: "netvigator", label: "網上行 (HKT)" },
+  { id: "hgc", label: "HGC" },
   { id: "smartone", label: "SmarTone" },
   { id: "cmhk", label: "中國移動 (CMHK)" },
 ] as const;

@@ -166,7 +166,11 @@ describe("port-in intake", () => {
       true,
     );
     assert.equal(
-      currentOptions("business").some((item) => item.id === "other"),
+      currentOptions("business").some((item) => item.id === "hgc" && item.label === "HGC"),
+      true,
+    );
+    assert.equal(
+      targetOptions("business").some((item) => item.id === "hgc" && item.label === "HGC"),
       true,
     );
     assert.equal(
