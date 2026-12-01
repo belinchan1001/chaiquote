@@ -4,7 +4,16 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ESTATES } from "./estates.ts";
-import { newIntakeCards, orderNewIntakeOffers } from "./new-intake-page.ts";
+import { getPlan } from "./plans.ts";
+import {
+  intakeListDescription,
+  newIntakeCards,
+  publicIntakeAlsoLine,
+  publicIntakeFace,
+  publicIntakeLeadLine,
+  PUBLIC_HGC_FACE,
+  PUBLIC_HKBN_FACE,
+} from "./new-intake-page.ts";
 import { NEW_INTAKE } from "./estate-new-intake-names.ts";
 import { MESSAGES } from "./messages.ts";
 import { SITEMAP_PAGES } from "./seo.ts";
@@ -30,31 +39,55 @@ const FAQ = [
 const here = dirname(fileURLToPath(import.meta.url));
 
 describe("new intake preview title", () => {
-  it("leads a traditional public card with the public intake plan only when fee and term tie", () => {
-    const hos = {
-      id: "hgc-ftth-2000-hos-36m",
-      name: "新居屋／簡約公屋 2000M（36 個月＋Wi-Fi 7）",
-      monthlyFee: 75,
-      contractMonths: 36,
-    };
-    const pub = {
-      id: "hkbn-ftth-2x1000-36m-75-intake",
-      name: "2×1000M 新入伙特選（36 個月）",
-      monthlyFee: 75,
-      contractMonths: 36,
-    };
-    const tied = orderNewIntakeOffers([hos, pub], true);
-    assert.equal(tied[0]?.id, pub.id);
-    assert.equal(tied[1]?.id, hos.id);
-    assert.equal(tied[0]?.monthlyFee, 75);
-    assert.equal(tied[0]?.contractMonths, 36);
-    const hosCard = orderNewIntakeOffers([hos, pub], false);
-    assert.equal(hosCard[0]?.id, hos.id);
-    assert.equal(hosCard[1]?.id, pub.id);
-    const dearer = { ...pub, monthlyFee: 99 };
-    const keepCheaper = orderNewIntakeOffers([hos, dearer], true);
-    assert.equal(keepCheaper[0]?.id, hos.id);
-    assert.equal(keepCheaper[0]?.monthlyFee, 75);
+  const hos = {
+    id: "hgc-ftth-2000-hos-36m",
+    name: "新居屋／簡約公屋 2000M（36 個月＋Wi-Fi 7）",
+    monthlyFee: 75,
+    contractMonths: 36,
+  };
+  const pub = {
+    id: "hkbn-ftth-2x1000-36m-75-intake",
+    name: "2×1000M 新入伙特選（36 個月）",
+    monthlyFee: 75,
+    contractMonths: 36,
+  };
+
+  it("names both tied plans on a traditional public card and keeps the catalogue name", () => {
+    const face = publicIntakeFace([hos, pub, { ...pub, id: "other", monthlyFee: 99 }]);
+    assert.ok(face);
+    assert.equal(face.leadName, PUBLIC_HGC_FACE);
+    assert.equal(face.leadNameEn, "2000M new-move-in offer (36 months + Wi-Fi 7)");
+    assert.equal(face.alsoName, PUBLIC_HKBN_FACE);
+    assert.equal(face.alsoNameEn, "HKBN 2×1000M new-move-in offer (36 months)");
+    assert.equal(face.monthlyFee, 75);
+    assert.equal(face.contractMonths, 36);
+    assert.equal(face.moreCount, 1);
+    assert.equal(
+      publicIntakeLeadLine(face, "zh"),
+      "指定新入伙優惠 HK$75／月 · 2000M 新入伙特選（36 個月＋Wi-Fi 7）",
+    );
+    assert.equal(
+      publicIntakeLeadLine(face, "en"),
+      "Named move-in offer HK$75/mo · 2000M new-move-in offer (36 months + Wi-Fi 7)",
+    );
+    assert.equal(
+      publicIntakeAlsoLine(face, "zh"),
+      "另有香港寬頻 2×1000M 新入伙特選（36 個月），另有 1 個指定優惠",
+    );
+    assert.equal(
+      publicIntakeAlsoLine(face, "en"),
+      "HKBN 2×1000M new-move-in offer (36 months), plus 1 more named offer",
+    );
+    assert.equal(
+      publicIntakeAlsoLine({ ...face, moreCount: 0 }, "zh"),
+      "另有香港寬頻 2×1000M 新入伙特選（36 個月）",
+    );
+    assert.doesNotMatch(
+      `${face.leadName}\n${publicIntakeAlsoLine(face, "zh")}`,
+      /新居屋|月起|低至/,
+    );
+    assert.equal(publicIntakeFace([hos, { ...pub, monthlyFee: 99 }]), undefined);
+    assert.equal(getPlan("hgc-ftth-2000-hos-36m")?.name, hos.name);
   });
 });
 
@@ -90,26 +123,64 @@ describe("new intake landing", () => {
       assert.equal(card.offers[0]?.id, "hkbn-ftth-2x1000-36m-75-intake");
     }
     const hosTitle = "新居屋／簡約公屋 2000M（36 個月＋Wi-Fi 7）";
-    const publicTitle = "2×1000M 新入伙特選（36 個月）";
-    for (const name of ["漁映樓", "鴻鵠臺", "樂嶺都匯", "樂嶺樓"]) {
+    const publicNames = ["漁映樓", "鴻鵠臺", "樂嶺都匯", "樂嶺樓"];
+    for (const name of publicNames) {
       const card = cards.find((item) => item.name === name);
       assert.ok(card, name);
       assert.equal(card.housing, "public", name);
       assert.equal(card.simplePublic, false, name);
-      assert.equal(card.offers[0]?.name, publicTitle, name);
-      assert.equal(card.offers[0]?.monthlyFee, 75, name);
-      assert.equal(card.offers[0]?.contractMonths, 36, name);
+      assert.ok(card.publicFace, name);
+      assert.equal(card.publicFace.monthlyFee, 75, name);
+      assert.equal(card.publicFace.contractMonths, 36, name);
+      assert.equal(card.publicFace.moreCount, 3, name);
       assert.equal(
-        card.offers.some((offer) => offer.name === hosTitle),
+        publicIntakeLeadLine(card.publicFace, "zh"),
+        "指定新入伙優惠 HK$75／月 · 2000M 新入伙特選（36 個月＋Wi-Fi 7）",
+        name,
+      );
+      assert.equal(
+        publicIntakeLeadLine(card.publicFace, "en"),
+        "Named move-in offer HK$75/mo · 2000M new-move-in offer (36 months + Wi-Fi 7)",
+        name,
+      );
+      assert.equal(
+        publicIntakeAlsoLine(card.publicFace, "zh"),
+        "另有香港寬頻 2×1000M 新入伙特選（36 個月），另有 3 個指定優惠",
+        name,
+      );
+      assert.equal(
+        publicIntakeAlsoLine(card.publicFace, "en"),
+        "HKBN 2×1000M new-move-in offer (36 months), plus 3 more named offers",
+        name,
+      );
+      assert.equal(
+        intakeListDescription(card),
+        "2000M 新入伙特選（36 個月＋Wi-Fi 7） HK$75／月；香港寬頻 2×1000M 新入伙特選（36 個月） HK$75／月；另有 3 個指定優惠",
+        name,
+      );
+      assert.equal(
+        card.offers.some(
+          (offer) => offer.id === "hgc-ftth-2000-hos-36m" && offer.name === hosTitle,
+        ),
         true,
         name,
       );
+      assert.doesNotMatch(intakeListDescription(card) ?? "", /新居屋|月起|低至/);
     }
+    assert.deepEqual(
+      cards
+        .filter((card) => card.publicFace)
+        .map((card) => card.name)
+        .sort(),
+      [...publicNames].sort(),
+    );
     for (const name of ["盛緻苑", "世運道簡約公屋", "恆光街項目", "青福里項目", "欣寶路項目"]) {
       const card = cards.find((item) => item.name === name);
       assert.ok(card, name);
+      assert.equal(card.publicFace, undefined, name);
       assert.equal(card.offers[0]?.name, hosTitle, name);
       assert.equal(card.offers[0]?.monthlyFee, 75, name);
+      assert.equal(intakeListDescription(card), `${hosTitle} HK$75／月`, name);
     }
     assert.equal(
       cards.some((card) => card.name === "海璇" || card.name === "晉環"),
@@ -131,6 +202,10 @@ describe("new intake landing", () => {
     assert.ok(SITEMAP_PAGES.some((page) => page.path === "/new-intake"));
     const page = readFileSync(join(here, "../routes/new-intake.tsx"), "utf8");
     assert.match(page, /newIntakeCards\(\)/);
+    assert.match(page, /card\.publicFace/);
+    assert.match(page, /intakeListDescription\(card\)/);
+    assert.match(page, /publicIntakeAlsoLine\(face, localeKey\)/);
+    assert.doesNotMatch(page, /新居屋／簡約公屋/);
     assert.doesNotMatch(page, /最平|最低|平面圖|未有指定/);
     const messages = readFileSync(join(here, "messages.ts"), "utf8");
     assert.match(messages, /newIntakeNoOffer: "可以比較\{housing\}計劃。"/);

@@ -2,7 +2,7 @@ import { ESTATE_PAGES } from "./estate-pages.ts";
 import { HKBN_INTAKE_OFFER_ESTATES, NEW_INTAKE } from "./estate-new-intake-names.ts";
 import { compact, ESTATES } from "./estates.ts";
 import { filterPlans } from "./plan-filter.ts";
-import type { Housing, Plan } from "./plans.ts";
+import { formatFee, type Housing, type Plan } from "./plans.ts";
 import { isTransitionalHousingEstate } from "./transitional-housing.ts";
 
 export type NewIntakeOffer = {
@@ -20,6 +20,27 @@ export type NewIntakeCard = {
   transitional: boolean;
   simplePublic: boolean;
   offers: NewIntakeOffer[];
+  /** Set only when a traditional public card ties the two HK$75 / 36-month plans. */
+  publicFace?: PublicIntakeFace;
+};
+
+/** Display name for those four cards. The catalogue plan name stays unchanged. */
+export const PUBLIC_HGC_FACE = "2000M 新入伙特選（36 個月＋Wi-Fi 7）";
+export const PUBLIC_HGC_FACE_EN = "2000M new-move-in offer (36 months + Wi-Fi 7)";
+export const PUBLIC_HKBN_FACE = "香港寬頻 2×1000M 新入伙特選（36 個月）";
+export const PUBLIC_HKBN_FACE_EN = "HKBN 2×1000M new-move-in offer (36 months)";
+
+const HGC_TIE_ID = "hgc-ftth-2000-hos-36m";
+const HKBN_TIE_ID = "hkbn-ftth-2x1000-36m-75-intake";
+
+export type PublicIntakeFace = {
+  leadName: string;
+  leadNameEn: string;
+  alsoName: string;
+  alsoNameEn: string;
+  monthlyFee: number;
+  contractMonths: number;
+  moreCount: number;
 };
 
 const HKBN_INTAKE = new Set<string>(HKBN_INTAKE_OFFER_ESTATES);
@@ -33,39 +54,70 @@ function offerOf(plan: Plan): NewIntakeOffer {
   };
 }
 
-/** Public-rental preview when it ties the HOS/LPH 2000M plan on fee and term. */
-const PUBLIC_INTAKE_PREVIEW_ID = "hkbn-ftth-2x1000-36m-75-intake";
-
 function isLightPublicHousing(name: string, aliases: readonly string[]): boolean {
   if (name.includes("簡約公屋")) return true;
   return aliases.some((alias) => alias.includes("簡約公屋") || alias.includes("LPH"));
 }
 
-/**
- * Fee, then term, then id. Traditional public rental ties HKBN 2×1000M with
- * the HOS/LPH plan; id order would lead with the HOS title. Keep that offer
- * in the list and lead with the public intake plan instead. HOS and 簡約公屋
- * keep the fee order.
- */
-export function orderNewIntakeOffers(
-  offers: NewIntakeOffer[],
-  traditionalPublic: boolean,
-): NewIntakeOffer[] {
-  const sorted = [...offers].sort(
+function sortOffers(offers: NewIntakeOffer[]): NewIntakeOffer[] {
+  return [...offers].sort(
     (a, b) =>
       a.monthlyFee - b.monthlyFee ||
       a.contractMonths - b.contractMonths ||
       a.id.localeCompare(b.id),
   );
-  if (!traditionalPublic) return sorted;
-  const index = sorted.findIndex((offer) => offer.id === PUBLIC_INTAKE_PREVIEW_ID);
-  if (index <= 0) return sorted;
-  const pick = sorted[index];
-  const lead = sorted[0];
-  if (!pick || !lead) return sorted;
-  if (pick.monthlyFee !== lead.monthlyFee || pick.contractMonths !== lead.contractMonths)
-    return sorted;
-  return [pick, ...sorted.slice(0, index), ...sorted.slice(index + 1)];
+}
+
+/**
+ * Traditional public rental only, and only when HGC 2000M and HKBN 2×1000M
+ * tie on fee and term. The HGC catalogue name stays on the other cards.
+ */
+export function publicIntakeFace(offers: NewIntakeOffer[]): PublicIntakeFace | undefined {
+  const hgc = offers.find((offer) => offer.id === HGC_TIE_ID);
+  const hkbn = offers.find((offer) => offer.id === HKBN_TIE_ID);
+  if (!hgc || !hkbn) return undefined;
+  if (hgc.monthlyFee !== hkbn.monthlyFee || hgc.contractMonths !== hkbn.contractMonths)
+    return undefined;
+  return {
+    leadName: PUBLIC_HGC_FACE,
+    leadNameEn: PUBLIC_HGC_FACE_EN,
+    alsoName: PUBLIC_HKBN_FACE,
+    alsoNameEn: PUBLIC_HKBN_FACE_EN,
+    monthlyFee: hgc.monthlyFee,
+    contractMonths: hgc.contractMonths,
+    moreCount: offers.filter((offer) => offer.id !== HGC_TIE_ID && offer.id !== HKBN_TIE_ID).length,
+  };
+}
+
+export function publicIntakeLeadLine(face: PublicIntakeFace, locale: "zh" | "en"): string {
+  const fee = formatFee(face.monthlyFee);
+  if (locale === "en") return `Named move-in offer ${fee}/mo · ${face.leadNameEn}`;
+  return `指定新入伙優惠 ${fee}／月 · ${face.leadName}`;
+}
+
+export function publicIntakeAlsoLine(face: PublicIntakeFace, locale: "zh" | "en"): string {
+  if (locale === "en") {
+    if (face.moreCount <= 0) return face.alsoNameEn;
+    const rest =
+      face.moreCount === 1 ? "1 more named offer" : `${face.moreCount} more named offers`;
+    return `${face.alsoNameEn}, plus ${rest}`;
+  }
+  return face.moreCount > 0
+    ? `另有${face.alsoName}，另有 ${face.moreCount} 個指定優惠`
+    : `另有${face.alsoName}`;
+}
+
+/** ItemList description. The four public cards name both tied plans. */
+export function intakeListDescription(card: NewIntakeCard): string | undefined {
+  const face = card.publicFace;
+  if (face) {
+    const fee = formatFee(face.monthlyFee);
+    const both = `${face.leadName} ${fee}／月；${face.alsoName} ${fee}／月`;
+    return face.moreCount > 0 ? `${both}；另有 ${face.moreCount} 個指定優惠` : both;
+  }
+  const offer = card.offers[0];
+  if (!offer) return undefined;
+  return `${offer.name} ${formatFee(offer.monthlyFee)}／月`;
 }
 
 function childBlocks(name: string) {
@@ -105,11 +157,11 @@ export function newIntakeCards(): NewIntakeCard[] {
     const traditionalPublic =
       housing === "public" && !isLightPublicHousing(item.name, record?.aliases ?? []);
     const offers = housing
-      ? orderNewIntakeOffers(
+      ? sortOffers(
           filterPlans({ cat: "broadband", estate: item.name, housing, intake: true }).map(offerOf),
-          traditionalPublic,
         )
       : [];
+    const publicFace = traditionalPublic ? publicIntakeFace(offers) : undefined;
     return {
       name: item.name,
       slug: pageByName.get(item.name)?.slug,
@@ -118,6 +170,7 @@ export function newIntakeCards(): NewIntakeCard[] {
       transitional,
       simplePublic: item.name.includes("簡約公屋"),
       offers,
+      ...(publicFace ? { publicFace } : {}),
     };
   });
 }

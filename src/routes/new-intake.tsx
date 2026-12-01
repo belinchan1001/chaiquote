@@ -6,7 +6,12 @@ import { compact, estateDisplayName, placeDisplayName } from "@/lib/estates";
 import { getEstatePage } from "@/lib/estate-pages";
 import { useI18n, usePageTitle } from "@/lib/i18n";
 import type { MessageKey } from "@/lib/messages";
-import { newIntakeCards, type NewIntakeCard } from "@/lib/new-intake-page";
+import {
+  intakeListDescription,
+  newIntakeCards,
+  publicIntakeAlsoLine,
+  type NewIntakeCard,
+} from "@/lib/new-intake-page";
 import { formatFee, type Housing } from "@/lib/plans";
 import { AppErrorInner } from "@/lib/error-component";
 import { cn } from "@/lib/utils";
@@ -122,7 +127,12 @@ function NewIntakePage() {
               "@type": "BreadcrumbList",
               itemListElement: [
                 { "@type": "ListItem", position: 1, name: "首頁", item: canonicalUrl("/") },
-                { "@type": "ListItem", position: 2, name: "屋苑索引", item: canonicalUrl("/estates") },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: "屋苑索引",
+                  item: canonicalUrl("/estates"),
+                },
                 { "@type": "ListItem", position: 3, name: "新入伙", item: url },
               ],
             },
@@ -138,15 +148,13 @@ function NewIntakePage() {
               "@type": "ItemList",
               name: "新入伙屋苑",
               itemListElement: CARDS.map((card, index) => {
-                const offer = card.offers[0];
+                const description = intakeListDescription(card);
                 return {
                   "@type": "ListItem",
                   position: index + 1,
                   name: card.name,
                   url: card.slug ? canonicalUrl(`/estates/${card.slug}`) : canonicalUrl("/estates"),
-                  ...(offer
-                    ? { description: `${offer.name} ${formatFee(offer.monthlyFee)}／月` }
-                    : {}),
+                  ...(description ? { description } : {}),
                 };
               }),
             },
@@ -174,7 +182,9 @@ function NewIntakePage() {
         {locale === "en" ? (
           <>
             {HEADING_EN.slice(0, HEADING_EN.indexOf(":") + 1)}{" "}
-            <span className="whitespace-nowrap">{HEADING_EN.slice(HEADING_EN.indexOf(":") + 2)}</span>
+            <span className="whitespace-nowrap">
+              {HEADING_EN.slice(HEADING_EN.indexOf(":") + 2)}
+            </span>
           </>
         ) : (
           <>
@@ -275,7 +285,11 @@ function NewIntakePage() {
         </div>
         <div className="flex flex-wrap gap-2">
           {fineDistricts.map((name) => (
-            <FilterChip key={name} on={district === name} onClick={() => setDistrict((current) => (current === name ? "" : name))}>
+            <FilterChip
+              key={name}
+              on={district === name}
+              onClick={() => setDistrict((current) => (current === name ? "" : name))}
+            >
               {placeDisplayName(name, locale)}
             </FilterChip>
           ))}
@@ -299,7 +313,11 @@ function NewIntakePage() {
         {showCoarse ? (
           <div className="flex flex-wrap gap-2">
             {coarseDistricts.map((name) => (
-              <FilterChip key={name} on={district === name} onClick={() => setDistrict((current) => (current === name ? "" : name))}>
+              <FilterChip
+                key={name}
+                on={district === name}
+                onClick={() => setDistrict((current) => (current === name ? "" : name))}
+              >
                 {placeDisplayName(name, locale)}
               </FilterChip>
             ))}
@@ -311,11 +329,15 @@ function NewIntakePage() {
         <p className="text-sm text-muted">{t("newIntakeShowing", { n: visible.length })}</p>
         <p className="inline-flex items-baseline gap-1.5 rounded-full bg-card px-2.5 py-1 text-sm shadow-[var(--shadow-border)]">
           <span className="font-display font-semibold tabular-nums">{CARDS.length}</span>
-          <span className="text-[11px] font-medium tracking-wider text-muted">{t("navNewIntake")}</span>
+          <span className="text-[11px] font-medium tracking-wider text-muted">
+            {t("navNewIntake")}
+          </span>
         </p>
         <p className="inline-flex items-baseline gap-1.5 rounded-full bg-intake px-2.5 py-1 text-sm text-intake-foreground shadow-none">
           <span className="font-display font-semibold tabular-nums text-white">{OFFER_COUNT}</span>
-          <span className="text-[11px] font-medium tracking-wider text-intake-foreground">{t("newIntakeOffer")}</span>
+          <span className="text-[11px] font-medium tracking-wider text-intake-foreground">
+            {t("newIntakeOffer")}
+          </span>
         </p>
       </div>
       <details className="group mt-[0.65rem] rounded-[12px] border border-border bg-surface sm:mt-[0.7rem]">
@@ -333,21 +355,30 @@ function NewIntakePage() {
         </summary>
         <div className="border-t border-border px-4 pb-[0.95rem]">
           {FAQ.map((item, index) => (
-            <div key={item.qKey} className={index === 0 ? "" : "mt-[0.7rem] border-t border-border pt-[0.7rem]"}>
+            <div
+              key={item.qKey}
+              className={index === 0 ? "" : "mt-[0.7rem] border-t border-border pt-[0.7rem]"}
+            >
               <p className="mt-[0.7rem] text-sm font-semibold leading-[1.45] text-fg">
                 {locale === "en" ? t(item.qKey) : item.q}
               </p>
-              <p className="mt-[0.3rem] text-sm leading-[1.7] text-muted">{locale === "en" ? t(item.aKey) : item.a}</p>
+              <p className="mt-[0.3rem] text-sm leading-[1.7] text-muted">
+                {locale === "en" ? t(item.aKey) : item.a}
+              </p>
             </div>
           ))}
         </div>
       </details>
       {visible.length === 0 ? (
-        <p className="mt-4 rounded-xl bg-card p-5 text-sm text-muted shadow-[var(--shadow-border)]">{t("estatesEmptyFilter")}</p>
+        <p className="mt-4 rounded-xl bg-card p-5 text-sm text-muted shadow-[var(--shadow-border)]">
+          {t("estatesEmptyFilter")}
+        </p>
       ) : (
         <ul className="mt-[0.65rem] grid gap-3 sm:mt-[0.9rem] sm:grid-cols-2">
           {visible.map((card) => {
             const offer = card.offers[0];
+            const face = card.publicFace;
+            const localeKey = locale === "en" ? "en" : "zh";
             const body = (
               <>
                 <p className="text-xs font-medium text-muted">
@@ -361,17 +392,37 @@ function NewIntakePage() {
                   <span className="mx-1.5">·</span>
                   {placeDisplayName(card.district, locale)}
                 </p>
-                <p className="mt-1 text-lg font-semibold leading-snug">{displayName(card, locale)}</p>
-                {offer ? (
+                <p className="mt-1 text-lg font-semibold leading-snug">
+                  {displayName(card, locale)}
+                </p>
+                {face ? (
                   <>
                     <p className="mt-3 text-sm font-medium text-[#1D4ED8]">
-                      <span className="text-intake">{locale === "en" ? "Named move-in offer" : "指定新入伙優惠"}</span>
+                      <span className="text-intake">
+                        {locale === "en" ? "Named move-in offer" : "指定新入伙優惠"}
+                      </span>
+                      {locale === "en"
+                        ? ` ${formatFee(face.monthlyFee)}/mo · ${face.leadNameEn}`
+                        : ` ${formatFee(face.monthlyFee)}／月 · ${face.leadName}`}
+                    </p>
+                    <p className="mt-1 text-xs text-muted">
+                      {publicIntakeAlsoLine(face, localeKey)}
+                    </p>
+                  </>
+                ) : offer ? (
+                  <>
+                    <p className="mt-3 text-sm font-medium text-[#1D4ED8]">
+                      <span className="text-intake">
+                        {locale === "en" ? "Named move-in offer" : "指定新入伙優惠"}
+                      </span>
                       {locale === "en"
                         ? ` ${formatFee(offer.monthlyFee)}/mo · ${offer.name}`
                         : ` ${formatFee(offer.monthlyFee)}／月 · ${offer.name}`}
                     </p>
                     {card.offers.length > 1 ? (
-                      <p className="mt-1 text-xs text-muted">{t("newIntakeMore", { n: card.offers.length - 1 })}</p>
+                      <p className="mt-1 text-xs text-muted">
+                        {t("newIntakeMore", { n: card.offers.length - 1 })}
+                      </p>
                     ) : null}
                   </>
                 ) : (
@@ -418,7 +469,6 @@ function NewIntakePage() {
           })}
         </ul>
       )}
-
     </div>
   );
 }
