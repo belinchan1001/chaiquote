@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { applySep30RegisterCopy } from "./restore-truncated-catalogues.mjs";
+import { applyRestoredMessagesCopy, applyVillageHubCite } from "./restore-truncated-catalogues.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const PIN = "b86773afe803c90cd34ea95d6c0720ed92c74bd3";
@@ -14,14 +14,23 @@ test("production catalogue restore rewrites the pinned HKBN flash window to 15 D
   const script = readFileSync(join(here, "restore-truncated-catalogues.mjs"), "utf8");
   assert.match(script, new RegExp(`${PIN}/src/lib/messages\\.ts`));
   assert.doesNotMatch(script, new RegExp(SUPERSEDED));
-  assert.match(script, /after: applySep30RegisterCopy/);
+  assert.match(script, /after: applyRestoredMessagesCopy/);
+  assert.match(script, /return applyVillageHubCite\(applySep30RegisterCopy\(text\)\)/);
 
   const pinned = execFileSync("git", ["show", `${PIN}:src/lib/messages.ts`], { encoding: "utf8" });
   assert.match(pinned, /須 2026-09-22 至 2026-11-30 成功預約安裝/);
   assert.match(pinned, /須於 11 月 30 日前成功預約安裝/);
   assert.match(pinned, /You can book installation before move-in/);
 
-  const patched = applySep30RegisterCopy(pinned);
+  const patched = applyRestoredMessagesCopy(pinned);
+  assert.match(pinned, /村屋由指定地址優惠 \{fee218\}／月起/);
+  assert.match(patched, /村屋有指定地址優惠 \{fee218\}／月（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK\$680）/);
+  assert.doesNotMatch(patched, /村屋由指定地址優惠 \{fee218\}／月起/);
+  assert.doesNotMatch(patched, /村屋由指定地址優惠 HK\$218／月起/);
+  assert.doesNotMatch(patched, /村屋由指定地址優惠／月起/);
+  assert.match(patched, /約 \{fee58\}／月（\{months58\} 個月）/);
+  const englishCite = "Village houses from a specified-address promo of {fee218}/month";
+  assert.equal(patched.includes(englishCite), pinned.includes(englishCite));
   assert.match(patched, /須 2026-09-22 至 2026-12-15 成功登記/);
   assert.match(patched, /須於 12 月 15 日前成功登記/);
   assert.match(patched, /must register successfully from 2026-09-22 to 2026-12-15/);
@@ -40,7 +49,19 @@ test("production catalogue restore rewrites the pinned HKBN flash window to 15 D
     )
     .replaceAll("Must book installation by 30 Nov", "Must book installation by 15 Dec");
   assert.match(stillBooking, /至 2026-12-15 成功預約安裝/);
-  assert.equal(applySep30RegisterCopy(stillBooking), patched);
+  assert.equal(applyRestoredMessagesCopy(stillBooking), patched);
+  assert.throws(
+    () => applyVillageHubCite("no village directory cite"),
+    /did not land 村屋有指定地址優惠 \{fee218\}／月/,
+  );
+  assert.throws(
+    () => applyVillageHubCite(`${patched}村屋由指定地址優惠 HK$218／月起`),
+    /old village directory cite/,
+  );
+  assert.throws(
+    () => applyVillageHubCite(`${patched}村屋由指定地址優惠／月起`),
+    /old village directory cite/,
+  );
 
   const source = readFileSync(join(here, "../src/lib/messages.ts"), "utf8");
   assert.equal(source, patched);

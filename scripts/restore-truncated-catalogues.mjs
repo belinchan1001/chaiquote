@@ -64,6 +64,35 @@ export function applySep30RegisterCopy(text) {
   return next;
 }
 
+/**
+ * The same pin still says 村屋由指定地址優惠 {fee218}／月起. Rewrite that
+ * directory sentence only. Do not bump the pin. Fail if the old phrase, or
+ * the same wording with the placeholder removed, is still present.
+ */
+const VILLAGE_HUB_CITE_OLD = "村屋由指定地址優惠 {fee218}／月起";
+const VILLAGE_HUB_CITE_NEW = "村屋有指定地址優惠 {fee218}／月";
+const VILLAGE_HUB_CITE_STALE = [
+  VILLAGE_HUB_CITE_OLD,
+  "村屋由指定地址優惠 HK$218／月起",
+  "村屋由指定地址優惠／月起",
+];
+
+export function applyVillageHubCite(text) {
+  const next = text.split(VILLAGE_HUB_CITE_OLD).join(VILLAGE_HUB_CITE_NEW);
+  if (!next.includes(VILLAGE_HUB_CITE_NEW)) {
+    throw new Error(`messages.ts restore did not land ${VILLAGE_HUB_CITE_NEW}`);
+  }
+  const left = VILLAGE_HUB_CITE_STALE.filter((phrase) => next.includes(phrase));
+  if (left.length > 0) {
+    throw new Error(`messages.ts restore still has the old village directory cite (${left.join("; ")})`);
+  }
+  return next;
+}
+
+export function applyRestoredMessagesCopy(text) {
+  return applyVillageHubCite(applySep30RegisterCopy(text));
+}
+
 function isDirectRun() {
   const entry = process.argv[1];
   if (!entry) return false;
@@ -82,11 +111,12 @@ const FILES = [
     // Must be a commit whose messages.ts already contains every key the app
     // renders, including the locked 齊Quote AI entry. Bump this hash whenever
     // src/lib/messages.ts changes, or the build will ship an older catalogue.
-    // The HKBN flash deadline is the exception: after() rewrites it to
-    // 15 Dec 2026 成功登記 because this pin still says 30 Nov 成功預約安裝.
+    // after() rewrites the HKBN flash deadline to 15 Dec 2026 成功登記 and the
+    // village directory cite to 村屋有指定地址優惠 {fee218}／月. This pin still
+    // has the older wording for both. Do not retarget the pin for either.
     url: "https://raw.githubusercontent.com/belinchan1001/chaiquote/b86773afe803c90cd34ea95d6c0720ed92c74bd3/src/lib/messages.ts",
     minBytes: 40000,
-    after: applySep30RegisterCopy,
+    after: applyRestoredMessagesCopy,
   },
   {
     dest: "src/lib/estate-extra-raw.ts",
