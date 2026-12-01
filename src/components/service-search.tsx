@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { Building2, Loader2, Signal, Smartphone, Wifi, X } from "lucide-react";
 import { AiFilterEntry } from "@/components/ai-filter-entry";
+import { PartialBoundary } from "@/lib/lazy-island";
 import { LazyEstateSuggest as EstateSuggest } from "@/components/lazy-estate-suggest";
 import { LazyIsland } from "@/lib/lazy-island";
 import { IntakeFields } from "@/components/intake-fields";
@@ -249,7 +250,9 @@ export function ServiceSearch() {
           </LazyIsland>
         ) : null}
         <p className="text-xs text-muted">{t("intakeAddressHint")}</p>
-        <AiFilterEntry className="pt-1" />
+        <PartialBoundary>
+          <AiFilterEntry className="pt-1" />
+        </PartialBoundary>
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-2">

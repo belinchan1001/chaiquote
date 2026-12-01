@@ -41,6 +41,20 @@ export class IslandErrorBoundary extends Component<BoundaryProps, BoundaryState>
  * Suspense plus a local boundary. `fallback` is the loading placeholder.
  * `errorFallback` replaces the section after a chunk failure (default: omit it).
  */
+/**
+ * Catches a render error in one widget. The rest of the page stays up.
+ * `fallback` defaults to nothing so a failed extra does not change the layout.
+ */
+export function PartialBoundary({
+  children,
+  fallback = null,
+}: {
+  children?: ReactNode;
+  fallback?: ReactNode;
+}) {
+  return createElement(IslandErrorBoundary, { fallback }, children);
+}
+
 export function LazyIsland({
   children,
   fallback = null,

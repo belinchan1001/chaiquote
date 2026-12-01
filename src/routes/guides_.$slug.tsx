@@ -38,6 +38,7 @@ import { useI18n, usePageTitle } from "@/lib/i18n";
 import { canonicalUrl, notFoundHead } from "@/lib/canonical";
 import { GUIDE_REDIRECTS } from "@/lib/guide-redirects";
 import { guideJsonLd } from "@/lib/seo";
+import { AppErrorInner } from "@/lib/error-component";
 import { SITE } from "@/lib/site";
 import { whatsappHref } from "@/lib/whatsapp";
 import { quoteWhatsAppActivateProps } from "@/lib/wa-quote-open";
@@ -49,6 +50,7 @@ export const Route = createFileRoute("/guides_/$slug")({
     return { guide };
   },
   component: GuidePage,
+  errorComponent: AppErrorInner,
   head: ({ loaderData }) => {
     if (!loaderData) return notFoundHead();
     const { guide } = loaderData;
@@ -573,11 +575,12 @@ function GuideToc({
           <li key={item.id}>
             <a
               href={`#${item.id}`}
-              className="flex min-h-11 items-center gap-3 text-sm text-fg hover:text-accent"
+              className="block min-h-11 py-2.5 text-sm text-fg hover:text-accent"
             >
-              <span className="w-6 shrink-0 tabular-nums text-subtle">
+              <span className="mr-3 inline-block w-6 tabular-nums text-subtle">
                 {String(index + 1).padStart(2, "0")}
               </span>
+              {" "}
               <span>{item.label}</span>
             </a>
           </li>
@@ -881,13 +884,7 @@ function GuidePage() {
           </li>
         </ol>
       </nav>
-      <div
-        className={
-          answerLed
-            ? "lg:grid lg:grid-cols-[minmax(0,36rem)_14rem] lg:items-start lg:gap-8"
-            : undefined
-        }
-      >
+      <div>
         <div>
           <p className="mt-6 text-xs text-subtle">
             <GuideDateLine guide={guide} minutes={guide.minutes} single={answerLed} />
@@ -934,7 +931,7 @@ function GuidePage() {
               <GuideAnswerTable table={copy.answer.table} article={article} />
               <GuideCite text={copy.answer.cite} part="later" />
               {toc.length > 2 ? (
-                <GuideToc items={toc} label={t("tocLabel")} className={`${tocClass} lg:hidden`} />
+                <GuideToc items={toc} label={t("tocLabel")} className={tocClass} />
               ) : null}
             </>
           ) : copy.opening?.length ? (
@@ -1162,11 +1159,6 @@ function GuidePage() {
             </section>
           ) : null}
         </div>
-        {answerLed && toc.length > 2 ? (
-          <div className="sticky top-24 hidden lg:block">
-            <GuideToc items={toc} label={t("tocLabel")} className={tocClass} />
-          </div>
-        ) : null}
       </div>
     </article>
   );

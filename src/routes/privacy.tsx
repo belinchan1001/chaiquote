@@ -6,10 +6,12 @@ import { WhatsAppTip } from "@/components/whatsapp-tip";
 import { useI18n, usePageTitle } from "@/lib/i18n";
 import { PRIVACY_SEO, canonicalUrl, shareHead } from "@/lib/canonical";
 import { PRIVACY_UPDATED, SITE } from "@/lib/site";
+import { AppErrorInner } from "@/lib/error-component";
 import type { MessageKey } from "@/lib/messages";
 
 export const Route = createFileRoute("/privacy")({
   component: PrivacyPage,
+  errorComponent: AppErrorInner,
   head: () => shareHead(PRIVACY_SEO, canonicalUrl("/privacy")),
 });
 

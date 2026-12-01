@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { QuoteLink } from "@/components/quote-link";
 import { WhatsAppTip } from "@/components/whatsapp-tip";
 import { CertifiedStaffNote } from "@/components/certified-staff-note";
+import { AppErrorInner } from "@/lib/error-component";
+import { PartialBoundary } from "@/lib/lazy-island";
 import { ProviderLogo, ProviderMark } from "@/components/provider-mark";
 import { useDesk, useHydrateDesk } from "@/lib/desk";
 import { useI18n, usePageTitle } from "@/lib/i18n";
@@ -28,6 +30,7 @@ function plansListSearch(plans: { category: Category }[]): PlansSearch {
 
 export const Route = createFileRoute("/compare")({
   component: ComparePage,
+  errorComponent: AppErrorInner,
   head: () => ({
     meta: [
       { title: `格價比較 · ${SITE.name}` },
@@ -120,7 +123,11 @@ function ComparePage() {
         </div>
       </div>
       <p className="mt-3 text-xs leading-relaxed text-muted">{t("referencePrice")}</p>
-      {plans.length ? <CertifiedStaffNote plans={plans} className="mt-2" /> : null}
+      {plans.length ? (
+        <PartialBoundary>
+          <CertifiedStaffNote plans={plans} className="mt-2" />
+        </PartialBoundary>
+      ) : null}
       <WhatsAppTip className="mt-2" />
 
       {showSwipe ? (

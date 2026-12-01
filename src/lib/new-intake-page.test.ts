@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ESTATES } from "./estates.ts";
 import { newIntakeCards } from "./new-intake-page.ts";
 import { NEW_INTAKE } from "./estate-new-intake-names.ts";
 import { MESSAGES } from "./messages.ts";
@@ -42,9 +43,20 @@ describe("new intake landing", () => {
     assert.equal(munTin.offers.some((offer) => offer.id === "netvigator-ftth-1000-36m-78-intake"), false);
     assert.equal(chunTung?.housing, "public");
     assert.equal(chunTung?.offers.some((offer) => offer.monthlyFee === 75), true);
+    for (const card of [munTin, chunTung, cards.find((item) => item.name === "鳳凰嶺邨")]) {
+      assert.ok(card);
+      assert.equal(card.offers.some((offer) => offer.name.includes("新居屋／簡約公屋")), false);
+    }
+    assert.equal(cards.some((card) => card.name === "海璇" || card.name === "晉環"), false);
+    const pisces = cards.find((card) => card.name === "路德會雙魚薈");
+    assert.ok(pisces);
+    assert.equal(pisces.transitional, true);
+    assert.equal(pisces.housing, undefined);
+    assert.equal(pisces.offers.length, 0);
     assert.ok(privateCard);
-    assert.equal(privateCard.housing, undefined);
+    assert.equal(privateCard.housing, ESTATES.find((estate) => estate.name === "朗日峰")?.housing);
     assert.equal(privateCard.offers.length, 0);
+    assert.equal(privateCard.offers.some((offer) => offer.name.includes("樓類通用")), false);
     assert.ok(cards.some((card) => card.simplePublic && card.housing === "public"));
     assert.ok(SITEMAP_PAGES.some((page) => page.path === "/new-intake"));
     const page = readFileSync(join(here, "../routes/new-intake.tsx"), "utf8");
@@ -56,9 +68,9 @@ describe("new intake landing", () => {
     assert.match(messages, /newIntakeGenericPrice: "樓類通用價"/);
     assert.match(messages, /newIntakeMoreAreas: "更多地區"/);
     assert.match(page, /newIntakeOfferOnly/);
-    assert.match(page, /newIntakeGenericPrice/);
+    assert.doesNotMatch(page, /newIntakeGenericPrice/);
+    assert.doesNotMatch(page, /樓類通用價/);
     assert.match(page, /offerOnly && card\.offers\.length === 0/);
-    assert.match(page, /card\.housing === "private"/);
     assert.doesNotMatch(messages, /未有指定新入伙/);
     const header = readFileSync(join(here, "../components/site-header.tsx"), "utf8");
     assert.match(header, /to: "\/new-intake"/);
@@ -87,7 +99,8 @@ describe("new intake landing", () => {
 
     const page = readFileSync(join(here, "../routes/new-intake.tsx"), "utf8");
     assert.match(page, /const HEADING = "新入伙屋苑寬頻：有冇指定優惠？"/);
-    assert.match(page, /const TITLE = "新入伙屋苑寬頻：有冇指定優惠？｜齊Quote"/);
+    assert.match(page, /const TITLE = "新入伙屋苑寬頻｜齊Quote"/);
+    assert.match(page, /"@type": "ItemList"/);
     assert.ok(page.includes(OPENING));
     assert.match(page, /new-estate-intake-broadband-timeline/);
     assert.ok(page.indexOf(OPENING) < page.indexOf("new-estate-intake-broadband-timeline"));

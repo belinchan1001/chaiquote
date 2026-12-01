@@ -5,9 +5,11 @@ import { isListedTechNews, TECH_NEWS_ARTICLES, TECH_NEWS_CATEGORIES, TECH_NEWS_S
 import { loadPublishedNews } from "@/lib/tech-news-live";
 import { useI18n, usePageTitle } from "@/lib/i18n";
 import { canonicalUrl, shareHead } from "@/lib/canonical";
+import { AppErrorInner } from "@/lib/error-component";
 
 export const Route = createFileRoute("/tech-news")({
   component: TechNewsIndex,
+  errorComponent: AppErrorInner,
   loader: async () => {
     try {
       return { extra: await loadPublishedNews() };

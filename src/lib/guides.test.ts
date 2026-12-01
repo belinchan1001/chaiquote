@@ -1848,3 +1848,19 @@ describe("2027 pin and approved guide redirects", () => {
     assert.match(vercel, /"destination": "\/guides\/village"/);
   });
 });
+
+describe("guide table of contents", () => {
+  it("puts a real space between the number and the heading, and renders one nav", () => {
+    const page = readFileSync(join(here, "../routes/guides_.$slug.tsx"), "utf8");
+    assert.match(
+      page,
+      /\{String\(index \+ 1\)\.padStart\(2, "0"\)\}\s*<\/span>\s*\{" "\}\s*<span>\{item\.label\}<\/span>/,
+    );
+    assert.equal((page.match(/<GuideToc /g) ?? []).length, 2);
+    assert.doesNotMatch(page, /lg:hidden/);
+    assert.doesNotMatch(page, /sticky top-24/);
+    const answerToc = page.indexOf("copy.answer ?");
+    const plainToc = page.indexOf("!answerLed && toc.length > 2");
+    assert.ok(answerToc > 0 && plainToc > answerToc);
+  });
+});

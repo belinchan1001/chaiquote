@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { JsonLd } from "@/components/json-ld";
 import { usePageTitle } from "@/lib/i18n";
 import { ABOUT_SEO, aboutJsonLd, canonicalUrl, shareHead } from "@/lib/canonical";
+import { AppErrorInner } from "@/lib/error-component";
 import { SITE } from "@/lib/site";
 import { trackWaClick } from "@/lib/track-client";
 
@@ -14,6 +15,7 @@ const linkClass = "text-accent underline-offset-4 hover:underline";
 
 export const Route = createFileRoute("/about")({
   component: AboutPage,
+  errorComponent: AppErrorInner,
   head: () => shareHead(ABOUT_SEO, canonicalUrl("/about")),
 });
 

@@ -14,6 +14,7 @@ import {
 } from "./plans.ts";
 import { filterPlans } from "./plan-filter.ts";
 import { DISTRICTS, ESTATE_PAGE_CONTENT_DATE } from "./site.ts";
+import { isTransitionalHousingEstate } from "./transitional-housing.ts";
 
 /** First-batch SEO estate pages. Their slugs stay stable. */
 export const ESTATE_PAGE_NAMES = [
@@ -435,6 +436,13 @@ export function estateHousingLabel(housing: Housing, locale: Locale = "zh"): str
   return ESTATE_HOUSING_LABEL[housing];
 }
 
+function spokenHousing(estate: Estate, locale: Locale = "zh"): string {
+  if (isTransitionalHousingEstate(estate)) {
+    return locale === "en" ? "transitional housing" : "過渡性房屋";
+  }
+  return estateHousingLabel(estate.housing, locale);
+}
+
 /** Search-facing short names. The catalogue name stays on the slug and the page. */
 const ESTATE_SEO_SHORT_NAME: Record<string, string> = {
   天水圍嘉湖山莊: "嘉湖山莊",
@@ -444,7 +452,7 @@ const ESTATE_SEO_SHORT_NAME: Record<string, string> = {
 export function estateSeoTitle(estate: Estate): string {
   const name = ESTATE_SEO_SHORT_NAME[estate.name] ?? estate.name;
   const place = estatePlacePhrase(estate, "zh");
-  return `${name}寬頻｜${place}${estateHousingLabel(estate.housing)}適用計劃月費｜齊Quote`;
+  return `${name}寬頻｜${place}${spokenHousing(estate)}適用計劃月費｜齊Quote`;
 }
 
 export function estateSeoDescription(estate: Estate): string {
@@ -536,7 +544,7 @@ export function estatePageTitle(estate: Estate, locale: Locale = "zh"): string {
   if (locale === "zh") return estateSeoTitle(estate);
   return fillMessage(locale, "estateTitle", {
     name: estateDisplayName(estate, locale),
-    housing: estateHousingLabel(estate.housing, locale),
+    housing: spokenHousing(estate, locale),
   });
 }
 
@@ -551,12 +559,13 @@ export function estateIntro(estate: Estate, locale: Locale = "zh"): string {
     name,
     street,
     place,
-    housing: estateHousingLabel(estate.housing, locale),
+    housing: spokenHousing(estate, locale),
     check,
   }).replace(/\s+/g, " ");
 }
 
 export function estatePlans(estate: Estate): { broadband: Plan[]; home5g: Plan[] } {
+  if (isTransitionalHousingEstate(estate)) return { broadband: [], home5g: [] };
   const options = { estatePage: true as const };
   return {
     broadband: filterPlans({ cat: "broadband", housing: estate.housing, estate: estate.name }, [], options),
@@ -783,8 +792,10 @@ export function fibreOpeningAddon(plan: Plan, housing: Housing): string {
 export function estateOpeningParagraphs(estate: Estate): string[] {
   const name = estate.name;
   const district = estate.district;
-  const housing = ESTATE_HOUSING_LABEL[estate.housing];
-  const lead = `${name}喺${district}，屬${housing}。呢頁只列出適用於呢個樓類嘅參考計劃，唔好用其他樓類嘅月費去估；覆蓋同裝唔裝到，以電訊商確認為準。`;
+  const housing = spokenHousing(estate);
+  const lead = isTransitionalHousingEstate(estate)
+    ? `${name}喺${district}，屬過渡性房屋，唔係公屋。呢頁唔用公屋或居屋月費去估；覆蓋同裝唔裝到，以電訊商確認為準。`
+    : `${name}喺${district}，屬${housing}。呢頁只列出適用於呢個樓類嘅參考計劃，唔好用其他樓類嘅月費去估；覆蓋同裝唔裝到，以電訊商確認為準。`;
   const first = estatePlans(estate).broadband[0];
   if (!first) {
     return [lead, `以站內篩選，而家未有列出適用於${name}（${housing}）嘅光纖參考計劃。`];
@@ -799,13 +810,16 @@ export type EstateFaqItem = { q: string; a: string };
 /** Visible FAQ and FAQPage JSON-LD both read this list. Zh only; English is not in this round. */
 export function estateFaq(estate: Estate): EstateFaqItem[] {
   const name = estate.name;
-  const housing = ESTATE_HOUSING_LABEL[estate.housing];
-  const priceQ =
-    estate.housing === "public"
+  const housing = spokenHousing(estate);
+  const transitional = isTransitionalHousingEstate(estate);
+  const priceQ = transitional
+    ? `${name}寬頻係咪用公屋價？`
+    : estate.housing === "public"
       ? `${name}寬頻係咪一律同一個價，或者同其他公屋同一個價？`
       : `${name}寬頻係咪同公屋同一個價？`;
-  const priceA =
-    estate.housing === "village"
+  const priceA = transitional
+    ? `唔係。${name}屬過渡性房屋，唔係公屋。公屋、居屋、私樓、村屋要分開報，呢啲月費唔可以搬去過渡性房屋。實際覆蓋同月費以電訊商確認為準。`
+    : estate.housing === "village"
       ? `唔係。${name}屬村屋。公屋、居屋、私樓、村屋要分開報。有線寬頻嘅指定屋苑計劃適用於公屋、居屋同私樓，不適用於村屋。其他供應商仍然要地址在名單內嘅指定屋苑或指定地址計劃，唔等於呢條村一律係呢個價。實際覆蓋同月費以電訊商確認為準。`
       : `唔係。${name}屬${housing}。公屋、居屋、私樓、村屋要分開報。有線寬頻嘅指定屋苑計劃適用於公屋、居屋同私樓，不適用於村屋；在適用樓類入面唔使再限指定屋苑名單，但仍唔等於呢個屋苑一律係呢個價。其他供應商仍然要地址在名單內嘅指定屋苑計劃，亦唔等於呢個屋苑一律係呢個價。實際覆蓋同月費以電訊商確認為準。`;
   const opening = estateOpeningParagraphs(estate).join("");
@@ -819,7 +833,10 @@ export function estateFaq(estate: Estate): EstateFaqItem[] {
 export function estateSurroundingCopy(estate: Estate): string {
   const name = estate.name;
   const district = estate.district;
-  const housing = ESTATE_HOUSING_LABEL[estate.housing];
+  const housing = spokenHousing(estate);
+  if (isTransitionalHousingEstate(estate)) {
+    return `${name}屬過渡性房屋，唔係公屋。公屋、居屋、私樓同村屋嘅月費唔可以搬去呢個地址。覆蓋同安裝以電訊商確認為準。`;
+  }
   if (estate.housing === "village") {
     return `${name}寬頻用${district}村屋計劃，唔好用其他樓類嘅價。有線寬頻嘅指定屋苑計劃適用於公屋、居屋同私樓，不適用於村屋。其他供應商仍然要地址在名單內嘅指定屋苑或指定地址計劃，只有地址在名單內先會出現。覆蓋同安裝以電訊商確認為準。`;
   }
@@ -831,7 +848,7 @@ export function estateCite(estate: Estate, locale: Locale = "zh"): EstateCite {
   const en = locale === "en";
   const name = en ? estateDisplayName(estate, "en") : estate.name;
   const place = estatePlacePhrase(estate, locale);
-  const housing = estateHousingLabel(estate.housing, locale);
+  const housing = spokenHousing(estate, locale);
   const { broadband, home5g } = estatePlans(estate);
   const preview = broadband.slice(0, 4);
   const first = preview[0];
@@ -839,7 +856,7 @@ export function estateCite(estate: Estate, locale: Locale = "zh"): EstateCite {
   const sentences = en
     ? [
         `${name} is in ${place}. Housing type: ${housing}.`,
-        `On ${ESTATE_PAGE_CONTENT_DATE} the ${housing} filter lists ${broadband.length} fibre reference plans and ${home5g.length} 5G home reference plans.`,
+        `The ${housing} filter lists ${broadband.length} fibre reference plans and ${home5g.length} 5G home reference plans.`,
         ...(first
           ? [
               `The first listed row is ${provider} ${first.name} at ${formatFee(first.monthlyFee)} per month for ${first.contractMonths} months.`,
@@ -870,7 +887,7 @@ export function estateCite(estate: Estate, locale: Locale = "zh"): EstateCite {
 export function estatePageFacts(estate: Estate, locale: Locale = "zh"): EstatePageFacts {
   const en = locale === "en";
   const name = en ? estateDisplayName(estate, "en") : estate.name;
-  const housing = estateHousingLabel(estate.housing, locale);
+  const housing = spokenHousing(estate, locale);
   const place = estatePlacePhrase(estate, locale);
   const street = estate.street ? (en ? `${estate.street}, ` : `${estate.street}，`) : "";
   const check = estate.coverageCheck
