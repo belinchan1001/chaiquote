@@ -80,6 +80,18 @@ const EXACT: Record<string, string> = {
     "For homes without fibre, village houses or tong lau that want a lower monthly fee",
   "所示月費為平均月費，已包租借路由器。須以信用卡自動轉賬，否則按金 HK$1,500。沒有 5G 覆蓋的位置會以 4G 繼續提供服務。公平使用政策適用。合約期滿後按當時同等計劃收費。可加租 Mesh 路由器每月 HK$28，或固定 IP 每月 HK$100。個人名義可於商業地址登記；公司名義登記須另報價。實際覆蓋及月費以電訊商確認為準。":
     "The fee shown is the average monthly fee and includes the router rental. Credit-card autopay is required, otherwise a HK$1,500 deposit applies. Locations without 5G continue on 4G. Fair-use policy applies. After the contract, the then-current equivalent plan rate applies. Optional mesh router HK$28/month, or a fixed IP HK$100/month. A personal name can be used at a commercial address; a company name needs a separate quote. Coverage and fees are confirmed by the carrier.",
+  "商業 2000M 光纖（24 個月）": "Business 2000M fibre (24 months)",
+  "商業 1000M 光纖（24 個月）": "Business 1000M fibre (24 months)",
+  "商業 500M 光纖（24 個月）": "Business 500M fibre (24 months)",
+  "商業 300M 光纖（24 個月）": "Business 300M fibre (24 months)",
+  "商業 100M 光纖（24 個月）": "Business 100M fibre (24 months)",
+  "豁免 HK$8,000 內安裝費": "Installation waived up to HK$8,000",
+  "可加購電話線每月 HK$60（24 個月）": "Optional phone line HK$60/month (24 months)",
+  "可加購電話線連座機每月 HK$80（24 個月）": "Optional phone line with handset HK$80/month (24 months)",
+  "可加購固定 IP 每月 HK$30（1000M 或以下）": "Optional fixed IP HK$30/month (1000M or below)",
+  "可加購固定 IP 每月 HK$40（2000M 或以上）": "Optional fixed IP HK$40/month (2000M or above)",
+  "商業寬頻安裝地址需另行查核覆蓋及報價。所示月費為參考價。電話線及固定 IP 為可加購項目，未計入以上月費。":
+    "Business fibre coverage and the quote must be checked for the installation address. The fee shown is a reference price. The phone line and fixed IP are optional add-ons and are not included in the monthly fee above.",
   "實際速度介乎 100M 至 1000M，視乎訊號覆蓋、裝置數量及現場環境而定。本計劃為自動續約。P2P 及 Thunder 下載期間限速至 128kbps。":
     "Typical speed 100M–1000M, depending on coverage, devices and site conditions. This plan auto-renews. P2P and Thunder downloads capped at 128kbps.",
   "任用社交組合 15 個應用程式（Facebook、Instagram、WhatsApp、LINE、WeChat、Signal、Zoom、YouTube、Netflix、Apple TV、myTV SUPER、Disney+、hmvod、Douyin 及 Teams；不包括下載）":

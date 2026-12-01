@@ -52,8 +52,8 @@ describe("plan category hub", () => {
     assert.equal(categoryEntryPlan("home5g")?.id, "cmhk-home5g-350-48-88");
     assert.equal(categoryEntryPlan("home5g")?.monthlyFee, 88);
     assert.equal(categoryEntryPlan("mobile")?.monthlyFee, 38);
-    assert.equal(categoryEntryPlan("business")?.id, "hkbn-biz-1000");
-    assert.equal(categoryEntryPlan("business")?.monthlyFee, 248);
+    assert.equal(categoryEntryPlan("business")?.id, "hgc-biz-100-24m-128");
+    assert.equal(categoryEntryPlan("business")?.monthlyFee, 128);
   });
 
   it("keeps broadband, 5G home, mobile, and business facts as crawlable bullets", () => {
@@ -87,7 +87,7 @@ describe("plan category hub", () => {
     const home98 = getPlan(HOME5G_SUMMARY_IDS[1]);
     const home108 = getPlan(HOME5G_SUMMARY_IDS[2]);
     assert.ok(home88 && home98 && home108);
-    assert.equal(filterPlans({ cat: "home5g" }).length, 16);
+    assert.equal(filterPlans({ cat: "home5g" }).length, 25);
     assert.equal(home88.monthlyFee, 88);
     assert.equal(home98.monthlyFee, 98);
     assert.equal(home108.monthlyFee, 108);
@@ -140,7 +140,7 @@ describe("plan category hub", () => {
     const biz1000b = getPlan(BUSINESS_SUMMARY_IDS[1]);
     const biz10000 = getPlan(BUSINESS_SUMMARY_IDS[2]);
     assert.ok(biz1000 && biz1000b && biz10000);
-    assert.equal(filterPlans({ cat: "business" }).length, 6);
+    assert.equal(filterPlans({ cat: "business" }).length, 11);
     assert.equal(biz1000.monthlyFee, 248);
     assert.equal(biz1000b.monthlyFee, 268);
     assert.equal(biz10000.monthlyFee, 798);

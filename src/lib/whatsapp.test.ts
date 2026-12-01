@@ -170,9 +170,13 @@ describe("HKT plan-card WhatsApp routing", () => {
 
   it("keeps other plan cards and generic quotes on the desk number", () => {
     const three = plan("three-45g-10-58");
+    const hgcBiz = plan("hgc-biz-1000-24m-218");
     const mixed = [plan("netvigator-ftth-1000-private-36m"), plan("hkbn-ftth-1000-36m-98")];
     assert.equal(quoteWhatsappE164([]), SITE.whatsappE164);
     assert.equal(quoteWhatsappE164([three]), SITE.whatsappE164);
+    assert.equal(quoteWhatsappE164([hgcBiz]), SITE.whatsappE164);
+    assert.equal(quoteVisitDesk(`/plans/${hgcBiz.id}`).e164, SITE.whatsappE164);
+    assert.match(whatsappHref("你好", quoteWhatsappE164([hgcBiz])), /phone=85263099966/);
     assert.equal(quoteWhatsappE164(mixed), SITE.whatsappE164);
     assert.match(whatsappHref("你好"), /phone=85263099966/);
     assert.doesNotMatch(whatsappHref("你好"), /54363004|55883226|67491503|96642675|61118499/);
