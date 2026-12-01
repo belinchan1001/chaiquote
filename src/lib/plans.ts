@@ -884,7 +884,7 @@ export const PLANS: Plan[] = [
     hot: true,
     quotePick: true,
     newIntakeOffer: true,
-    onlyEstates: [...HKBN_INTAKE_OFFER_ESTATES],
+    onlyEstates: HKBN_INTAKE_OFFER_ESTATES.filter((name) => !name.endsWith("邨")),
     bestFor: "適合指定新入伙居屋或簡約公屋住戶",
   },
   {

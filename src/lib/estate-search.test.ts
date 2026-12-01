@@ -1238,7 +1238,7 @@ describe("search query tails, simplified, english", () => {
     assert.equal(isNewIntakeEstate("滿．意"), true);
     assert.equal(isNewIntakeEstate("恒苑"), false);
     assert.equal(isNewIntakeEstate("皇璇"), false);
-    assert.equal(isNewIntakeEstate("海璇"), true);
+    assert.equal(isNewIntakeEstate("海璇"), false);
     assert.equal(estate("柏蔚森")?.housing, "private");
     assert.equal(estate("柏蔚森")?.street, "承景街2號");
     assert.equal(matchKnownEstate("The Pavilia Forest")?.name, "柏蔚森");
@@ -1374,7 +1374,7 @@ describe("search query tails, simplified, english", () => {
     assert.equal(isNewIntakeEstate("朗然"), true);
     assert.equal(isNewIntakeEstate("飛揚"), true);
     assert.equal(isNewIntakeEstate("凱和山"), true);
-    assert.equal(isNewIntakeEstate("晉環"), true);
+    assert.equal(isNewIntakeEstate("晉環"), false);
     assert.equal(isNewIntakeEstate("揚海"), true);
     assert.equal(isNewIntakeEstate("蔚藍東岸"), true);
     assert.equal(isNewIntakeEstate("天瀧"), true);

@@ -3,6 +3,7 @@ import { HKBN_INTAKE_OFFER_ESTATES, NEW_INTAKE } from "./estate-new-intake-names
 import { compact, ESTATES } from "./estates.ts";
 import { filterPlans } from "./plan-filter.ts";
 import type { Housing, Plan } from "./plans.ts";
+import { isTransitionalHousingEstate } from "./transitional-housing.ts";
 
 export type NewIntakeOffer = {
   id: string;
@@ -16,6 +17,7 @@ export type NewIntakeCard = {
   slug?: string;
   district: string;
   housing?: Housing;
+  transitional: boolean;
   simplePublic: boolean;
   offers: NewIntakeOffer[];
 };
@@ -47,6 +49,8 @@ function childBlocks(name: string) {
 
 function housingFor(name: string): Housing | undefined {
   const exact = ESTATES.find((estate) => estate.name === name);
+  if (exact && isTransitionalHousingEstate(exact)) return undefined;
+  if (isTransitionalHousingEstate({ name })) return undefined;
   if (exact) return exact.housing;
   const kids = childBlocks(name);
   const kinds = [...new Set(kids.map((item) => item.housing))];
@@ -60,6 +64,8 @@ function housingFor(name: string): Housing | undefined {
 export function newIntakeCards(): NewIntakeCard[] {
   const pageByName = new Map(ESTATE_PAGES.map((page) => [page.estate.name, page]));
   return NEW_INTAKE.map((item) => {
+    const record = ESTATES.find((estate) => estate.name === item.name);
+    const transitional = isTransitionalHousingEstate(record ?? { name: item.name });
     const housing = housingFor(item.name);
     const offers = housing
       ? filterPlans({ cat: "broadband", estate: item.name, housing, intake: true })
@@ -71,6 +77,7 @@ export function newIntakeCards(): NewIntakeCard[] {
       slug: pageByName.get(item.name)?.slug,
       district: item.group,
       housing,
+      transitional,
       simplePublic: item.name.includes("簡約公屋"),
       offers,
     };

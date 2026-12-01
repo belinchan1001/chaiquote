@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 
 const HEADING = "新入伙屋苑寬頻：有冇指定優惠？";
 const HEADING_EN = "New move-in estate broadband: is there a named offer?";
-const TITLE = "新入伙屋苑寬頻：有冇指定優惠？｜齊Quote";
+const TITLE = "新入伙屋苑寬頻｜齊Quote";
 const DESCRIPTION =
   "呢頁幫你對近年入伙或者即將入伙嘅屋苑，有冇指定新入伙優惠。指定新入伙計劃只適用於電訊商名單內嘅新入伙屋苑，其他普通屋苑唔可以用呢啲指定計劃。";
 const FAQ_HEADING = "指定新入伙屋苑優惠常見問題";
@@ -133,6 +133,22 @@ function NewIntakePage() {
                 name: item.q,
                 acceptedAnswer: { "@type": "Answer", text: item.a },
               })),
+            },
+            {
+              "@type": "ItemList",
+              name: "新入伙屋苑",
+              itemListElement: CARDS.map((card, index) => {
+                const offer = card.offers[0];
+                return {
+                  "@type": "ListItem",
+                  position: index + 1,
+                  name: card.name,
+                  url: card.slug ? canonicalUrl(`/estates/${card.slug}`) : canonicalUrl("/estates"),
+                  ...(offer
+                    ? { description: `${offer.name} ${formatFee(offer.monthlyFee)}／月` }
+                    : {}),
+                };
+              }),
             },
           ],
         }}
@@ -335,7 +351,13 @@ function NewIntakePage() {
             const body = (
               <>
                 <p className="text-xs font-medium text-muted">
-                  {card.housing ? housingLabel(card.housing) : t("newIntakeHousingUnknown")}
+                  {card.transitional
+                    ? locale === "en"
+                      ? "Transitional housing"
+                      : "過渡性房屋"
+                    : card.housing
+                      ? housingLabel(card.housing)
+                      : t("newIntakeHousingUnknown")}
                   <span className="mx-1.5">·</span>
                   {placeDisplayName(card.district, locale)}
                 </p>
@@ -355,13 +377,14 @@ function NewIntakePage() {
                 ) : (
                   <>
                     <p className="mt-3 text-sm font-medium text-fg">
-                      {card.housing
-                        ? t("newIntakeNoOffer", { housing: housingLabel(card.housing) })
-                        : t("newIntakeFindLead")}
+                      {card.transitional
+                        ? locale === "en"
+                          ? "No named transitional-housing offer is listed. Compare only after the carrier confirms the address."
+                          : "未有列出過渡性房屋指定優惠。要電訊商確認地址，先至比較。"
+                        : card.housing
+                          ? t("newIntakeNoOffer", { housing: housingLabel(card.housing) })
+                          : t("newIntakeFindLead")}
                     </p>
-                    {card.housing === "private" ? (
-                      <p className="mt-1 text-xs font-medium text-muted">{t("newIntakeGenericPrice")}</p>
-                    ) : null}
                   </>
                 )}
                 <p className="mt-4 text-sm font-medium text-accent">

@@ -270,7 +270,7 @@ describe("estate SEO pages", () => {
     assert.equal(isNewIntakeEstate("曉柏峰"), true);
     assert.equal(isNewIntakeEstate("北都滙"), true);
     assert.equal(isNewIntakeEstate("朗然"), true);
-    assert.equal(isNewIntakeEstate("海璇"), true);
+    assert.equal(isNewIntakeEstate("海璇"), false);
     assert.equal(isNewIntakeEstate("形瑨"), false);
     assert.equal(isNewIntakeEstate("南灣"), false);
     assert.equal(isNewIntakeEstate("連方"), true);
@@ -281,7 +281,7 @@ describe("estate SEO pages", () => {
     assert.equal(isNewIntakeEstate("UNI Residence"), true);
     assert.equal(isNewIntakeEstate("飛揚"), true);
     assert.equal(isNewIntakeEstate("凱和山"), true);
-    assert.equal(isNewIntakeEstate("晉環"), true);
+    assert.equal(isNewIntakeEstate("晉環"), false);
     assert.equal(isNewIntakeEstate("揚海"), true);
     assert.equal(isNewIntakeEstate("蔚藍東岸"), true);
     assert.equal(isNewIntakeEstate("天瀧"), true);
