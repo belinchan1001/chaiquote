@@ -12,6 +12,7 @@ import { isNewIntakeEstate, NEW_INTAKE_NAMES, newIntakeGroups } from "@/lib/esta
 import { useI18n, usePageTitle } from "@/lib/i18n";
 import { canonicalUrl } from "@/lib/canonical";
 import type { Housing } from "@/lib/plans";
+import { AppErrorInner } from "@/lib/error-component";
 import { cn } from "@/lib/utils";
 
 const TITLE = "香港屋苑寬頻比較｜齊Quote";
@@ -44,6 +45,7 @@ function popularLabel(slug: string, fallback: string, locale: "zh" | "en") {
 
 export const Route = createFileRoute("/estates")({
   component: EstatesIndexPage,
+  errorComponent: AppErrorInner,
   head: () => {
     const url = canonicalUrl("/estates");
     return {

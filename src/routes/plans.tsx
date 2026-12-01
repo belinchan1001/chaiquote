@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { PlanCard } from "@/components/plan-card";
 import { PageBackButton } from "@/components/page-back";
 import { AiFilterEntry } from "@/components/ai-filter-entry";
+import { PartialBoundary } from "@/lib/lazy-island";
 import { LazyEstateSuggest as EstateSuggest } from "@/components/lazy-estate-suggest";
 import { HousingGuessNote, resolvedHousing } from "@/components/housing-guess";
 import { Chip, IntakeFields } from "@/components/intake-fields";
@@ -642,7 +643,9 @@ function PlansPage() {
             ))}
           </div>
         </fieldset>
-        <AiFilterEntry className="pt-1" />
+        <PartialBoundary>
+          <AiFilterEntry className="pt-1" />
+        </PartialBoundary>
         <details
           className="group"
           data-plan-more

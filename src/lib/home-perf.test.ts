@@ -98,9 +98,8 @@ describe("homepage first-load images", () => {
     assert.match(vercel, /max-age=2592000/);
     assert.match(vercel, /X-Content-Type-Options/);
     assert.match(vercel, /Strict-Transport-Security/);
-    assert.match(cache, /s-maxage=3600/);
-    assert.match(cache, /const HTML_BROWSER_CACHE = "public, max-age=0, must-revalidate"/);
-    assert.match(cache, /const HTML_CDN_CACHE = "public, s-maxage=3600"/);
+    assert.match(cache, /const HTML_NO_CACHE = "no-cache"/);
+    assert.doesNotMatch(cache, /s-maxage=/);
     assert.doesNotMatch(cache, /stale-while-revalidate=/);
     assert.match(cache, /CDN-Cache-Control/);
     assert.match(cache, /Vercel-CDN-Cache-Control/);

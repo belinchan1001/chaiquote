@@ -5,8 +5,7 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import htmlCacheMiddleware from "../../server/middleware/html-cache.ts";
 
-const BROWSER_CACHE = "public, max-age=0, must-revalidate";
-const CDN_CACHE = "public, s-maxage=3600";
+const HTML_NO_CACHE = "no-cache";
 const CACHE_HEADERS = ["cache-control", "cdn-cache-control", "vercel-cdn-cache-control"] as const;
 
 function page(pathname: string, init?: { method?: string; search?: string }) {
@@ -26,12 +25,12 @@ function html(status = 200, extra?: Record<string, string>) {
 }
 
 describe("HTML CDN cache", () => {
-  it("keeps a one-hour CDN copy and does not serve stale HTML after it expires", async () => {
+  it("sends no-cache for HTML and does not keep a CDN copy", async () => {
     const response = await htmlCacheMiddleware(page("/plans"), async () => html());
     assert.ok(response instanceof Response);
-    assert.equal(response.headers.get("cache-control"), BROWSER_CACHE);
-    assert.equal(response.headers.get("cdn-cache-control"), CDN_CACHE);
-    assert.equal(response.headers.get("vercel-cdn-cache-control"), CDN_CACHE);
+    assert.equal(response.headers.get("cache-control"), HTML_NO_CACHE);
+    assert.equal(response.headers.get("cdn-cache-control"), HTML_NO_CACHE);
+    assert.equal(response.headers.get("vercel-cdn-cache-control"), HTML_NO_CACHE);
     for (const header of CACHE_HEADERS) {
       const value: string = response.headers.get(header) ?? "";
       assert.equal(value.includes("stale-while-revalidate"), false, header);
@@ -44,8 +43,8 @@ describe("HTML CDN cache", () => {
       html(),
     );
     assert.ok(response instanceof Response);
-    assert.equal(response.headers.get("cdn-cache-control"), CDN_CACHE);
-    assert.equal(response.headers.get("cache-control"), BROWSER_CACHE);
+    assert.equal(response.headers.get("cdn-cache-control"), HTML_NO_CACHE);
+    assert.equal(response.headers.get("cache-control"), HTML_NO_CACHE);
   });
 
   it("does not cache missing documents, private desks, offers, or cookie responses", async () => {

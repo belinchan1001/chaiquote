@@ -28,6 +28,7 @@ import { estateFaqJsonLd, estateJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 import { isNetvigatorOnlyEstate } from "@/lib/estate-new-intake";
 import { confirmedFibreProviders } from "@/lib/estate-fibre-coverage";
+import { AppErrorInner } from "@/lib/error-component";
 
 export const Route = createFileRoute("/estates_/$slug")({
   loader: ({ params }) => {
@@ -36,6 +37,7 @@ export const Route = createFileRoute("/estates_/$slug")({
     return { page };
   },
   component: EstatePage,
+  errorComponent: AppErrorInner,
   head: ({ loaderData }) => {
     if (!loaderData) return notFoundHead();
     const { page } = loaderData;

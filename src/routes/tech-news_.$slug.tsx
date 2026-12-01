@@ -3,6 +3,8 @@ import { ArrowRight } from "lucide-react";
 import { JsonLd } from "@/components/json-ld";
 import { NewsDeskChips, NewsStoryList } from "@/components/news-feed";
 import { NewsShareBar } from "@/components/news-share-bar";
+import { AppErrorInner } from "@/lib/error-component";
+import { PartialBoundary } from "@/lib/lazy-island";
 import {
   articlesInCategory,
   EDITOR_TAKE_DISCLAIMER,
@@ -68,6 +70,7 @@ export const Route = createFileRoute("/tech-news_/$slug")({
     throw notFound();
   },
   component: TechNewsSlugPage,
+  errorComponent: AppErrorInner,
   head: ({ loaderData }) => {
     if (!loaderData) return notFoundHead();
     if (loaderData.kind === "hub") {
@@ -236,7 +239,9 @@ function ArticlePage({ article }: { article: TechNewsArticle }) {
       <h1 className="mt-2 text-title font-semibold">{copy.h1}</h1>
       <p className="mt-3 text-base leading-relaxed text-muted">{copy.excerpt}</p>
       <div className="mt-5">
-        <NewsShareBar title={copy.h1} url={url} />
+        <PartialBoundary>
+          <NewsShareBar title={copy.h1} url={url} />
+        </PartialBoundary>
       </div>
       {article.image ? (
         <figure className="mt-6 overflow-hidden rounded-xl bg-card shadow-[var(--shadow-border)]">
@@ -307,7 +312,9 @@ function ArticlePage({ article }: { article: TechNewsArticle }) {
         </p>
       ) : null}
       <div className="mt-8">
-        <NewsShareBar title={copy.h1} url={url} />
+        <PartialBoundary>
+          <NewsShareBar title={copy.h1} url={url} />
+        </PartialBoundary>
       </div>
       {related.length ? (
         <section className="mt-10">

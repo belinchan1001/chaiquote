@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { QuoteLink } from "@/components/quote-link";
 import { WhatsAppTip } from "@/components/whatsapp-tip";
 import { CertifiedStaffNote } from "@/components/certified-staff-note";
+import { AppErrorInner } from "@/lib/error-component";
+import { PartialBoundary } from "@/lib/lazy-island";
 import { EstateSuggest } from "@/components/estate-suggest";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -41,6 +43,7 @@ export const Route = createFileRoute("/quote")({
     ...(search.lang === "en" ? { lang: "en" as const } : {}),
   }),
   component: QuotePage,
+  errorComponent: AppErrorInner,
   head: () => ({
     meta: [
       { title: `留低電話 · ${SITE.name}` },
@@ -174,7 +177,11 @@ function QuotePage() {
           >
             {t("waHeader")}
           </QuoteLink>
-          {preselected.length ? <CertifiedStaffNote plans={preselected} /> : null}
+          {preselected.length ? (
+            <PartialBoundary>
+              <CertifiedStaffNote plans={preselected} />
+            </PartialBoundary>
+          ) : null}
           <Button asChild variant="outline">
             <a href={`mailto:${SITE.leadEmail}`}>
               <Mail className="size-4" />
@@ -337,7 +344,11 @@ function QuotePage() {
             <QuoteLink plans={preselected} inquiry={{ estate, housing, district }}>
               {t("waHeader")}
             </QuoteLink>
-            {preselected.length ? <CertifiedStaffNote plans={preselected} /> : null}
+            {preselected.length ? (
+            <PartialBoundary>
+              <CertifiedStaffNote plans={preselected} />
+            </PartialBoundary>
+          ) : null}
             <Button asChild variant="outline">
               <a href={`tel:+${SITE.whatsappE164}`}>
                 <Phone className="size-4" />
