@@ -53,12 +53,12 @@ export const GUIDE_ARTICLES: Guide[] = [
           [
             "[公屋／居屋](/guides/public-hos-fees)",
             "約 HK$58–98／月",
-            "有線指定屋苑列出 $58（48 個月）；HKBN 約 $98（36 個月）",
+            "有線指定屋苑例子 HK$58／月（48 個月）；HKBN 約 $98（36 個月）",
           ],
           [
             "[私樓](/guides/private-1000-fees)",
             "約 HK$88–109／月",
-            "有線私人樓宇列出 $88；HKBN 約 $109（24 個月）",
+            "有線私人樓宇例子 HK$88／月；HKBN 約 $109（24 個月）",
           ],
           [
             "[村屋](/guides/village)",
@@ -80,12 +80,12 @@ export const GUIDE_ARTICLES: Guide[] = [
           [
             "[Public / HOS](/guides/public-hos-fees)",
             "about HK$58–98/month",
-            "i-Cable designated estates list $58 (48 months); HKBN about $98 (36 months)",
+            "Example: HK$58/month (i-Cable designated estate, 48 months); HKBN about $98 (36 months)",
           ],
           [
             "[Private](/guides/private-1000-fees)",
             "about HK$88–109/month",
-            "i-Cable private buildings list $88; HKBN about $109 (24 months)",
+            "Example: HK$88/month (i-Cable private buildings); HKBN about $109 (24 months)",
           ],
           [
             "[Village](/guides/village)",
@@ -142,7 +142,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           "多數會唔同價，唔好當同一張表。批量合約同計劃代碼可以分開，所以篩選時要揀啱「公屋」或「居屋」。",
           "站內列出嘅 1000M 例子，公居屋有一條有線指定屋苑 48 個月計劃 **HK$58／月**，亦有約 **HK$98／月** 一類（例如香港寬頻 36 個月）。呢啲係站內列出參考，唔保證你個邨一定有。",
           "想知點解要分開報，可以睇 [公屋同居屋寬頻有咩分別](/guides/public-vs-hos)。屋苑例子例如 [天耀邨](/estates/tin-yiu)：用公屋表，唔好用嘉湖私樓價去估。",
-          "選擇通常多啲。站內列出嘅私樓 1000M 例子大約 **HK$88–109／月**（例如有線私人樓宇 36 個月列出 HK$88；香港寬頻 24 個月 HK$109）。部分計劃卡會標明同時適用公屋／居屋——以計劃卡為準，唔好反過來用公居屋最低價估所有私樓。",
+          "選擇通常多啲。站內列出嘅私樓 1000M 例子大約 **HK$88–109／月**（例如有一條有線私人樓宇 36 個月例子 HK$88／月；香港寬頻 24 個月 HK$109）。部分計劃卡會標明同時適用公屋／居屋——以計劃卡為準，唔好反過來用公居屋最低價估所有私樓。",
           "屋苑例子例如 [太古城](/estates/taikoo-shing)：先確認樓類係私樓，再對計劃。",
           `${VILLAGE_SPECIFIED_ADDRESS_CITE}香港寬頻特選村屋 2000M 約 **HK$229／月**係另一個例子，表上可以去到約 **HK$376／月**；供應商同覆蓋要因應地址再問。`,
           "你如果住新界村屋，應該先睇 [中國移動香港村屋 1000M](/guides/village)、[村屋光纖點算](/guides/village) 同 [村屋光纖月費表](/guides/village)。拉唔到線，或者想同無線方案一齊比較，可以再睇 [光纖定 5G 家居](/guides/fiber-vs-5g)。",
@@ -164,7 +164,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           { kind: "h3", text: "私樓" },
           {
             kind: "p",
-            text: "選擇通常多啲。站內列出嘅私樓 1000M 例子大約 **HK$88–109／月**（例如有線私人樓宇 36 個月列出 HK$88；香港寬頻 24 個月 HK$109）。部分計劃卡會標明同時適用公屋／居屋——以計劃卡為準，唔好反過來用公居屋最低價估所有私樓。",
+            text: "選擇通常多啲。站內列出嘅私樓 1000M 例子大約 **HK$88–109／月**（例如有一條有線私人樓宇 36 個月例子 HK$88／月；香港寬頻 24 個月 HK$109）。部分計劃卡會標明同時適用公屋／居屋——以計劃卡為準，唔好反過來用公居屋最低價估所有私樓。",
           },
           {
             kind: "p",
@@ -284,7 +284,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           "They are often different prices. Do not treat them as one table. Bulk contracts and plan codes can be separate, so filter “public” or “HOS” on purpose.",
           "Listed 1000M examples for public / HOS include an i-Cable designated-estate 48-month plan at **HK$58/month** and also around **HK$98/month** (for example HKBN, 36 months). These are listed references. They do not mean your estate has them.",
           "Why the quotes are separate: [public vs HOS broadband](/guides/public-vs-hos). Example estate: [Tin Yiu Estate](/estates/tin-yiu). Use the public-housing table. Do not estimate it with a Kingswood Villas private-estate price.",
-          "There are usually more choices. Listed private 1000M examples are about **HK$88–109/month** (i-Cable private buildings, 36 months, listed at HK$88; HKBN, 24 months, HK$109). Some plan cards say they also apply to public housing or HOS — follow the plan card. Do not use the lowest public / HOS price for every private flat.",
+          "There are usually more choices. Listed private 1000M examples are about **HK$88–109/month** (for example, one i-Cable private-building example is HK$88/month for 36 months; HKBN, 24 months, HK$109). Some plan cards say they also apply to public housing or HOS — follow the plan card. Do not use the lowest public / HOS price for every private flat.",
           "Example estate: [Taikoo Shing](/estates/taikoo-shing). Confirm it is private, then compare plans.",
           `${VILLAGE_SPECIFIED_ADDRESS_CITE_EN} HKBN selected village 2000M at about **HK$229/month** is another example, and the table goes up to about **HK$376/month**. The provider and coverage still depend on the address.`,
           "If you live in a New Territories village house, start with [CMHK village 1000M](/guides/village), [village fibre](/guides/village) and the [village fibre fee table](/guides/village). If a line cannot be pulled, or you want a wireless option beside it, see [fibre or 5G home](/guides/fiber-vs-5g).",
@@ -306,7 +306,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           { kind: "h3", text: "Private" },
           {
             kind: "p",
-            text: "There are usually more choices. Listed private 1000M examples are about **HK$88–109/month** (i-Cable private buildings, 36 months, listed at HK$88; HKBN, 24 months, HK$109). Some plan cards say they also apply to public housing or HOS — follow the plan card. Do not use the lowest public / HOS price for every private flat.",
+            text: "There are usually more choices. Listed private 1000M examples are about **HK$88–109/month** (for example, one i-Cable private-building example is HK$88/month for 36 months; HKBN, 24 months, HK$109). Some plan cards say they also apply to public housing or HOS — follow the plan card. Do not use the lowest public / HOS price for every private flat.",
           },
           {
             kind: "p",
@@ -7224,12 +7224,12 @@ export const GUIDE_ARTICLES: Guide[] = [
         rows: [
           [
             "公居屋 1000M",
-            "列出約 HK$98／月（36 個月連 Wi-Fi 7，或 24 個月快閃）",
+            "例子：約 HK$98／月（36 個月連 Wi-Fi 7，或 24 個月快閃）",
             "約 HK$108／月（36 個月＋路由器）；HK$128／月（36 個月＋Wi-Fi 6）",
           ],
           [
             "私樓 1000M",
-            "列出約 HK$98／月（同上；另有 HK$109／24 個月）",
+            "例子：約 HK$98／月（同上；另有 HK$109／24 個月）",
             "約 HK$108／月（36 個月＋路由器）；綑綁方案約 HK$186–198／月",
           ],
           [
@@ -7239,7 +7239,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           ],
           [
             "私樓 2500M",
-            "列出約 HK$148–149／月；影視會籍例子 HK$178／36 個月",
+            "例子：約 HK$148–149／月；影視會籍例子 HK$178／36 個月",
             "約 HK$178／月（36 個月＋Wi-Fi 7）；綑綁方案約 HK$244／月",
           ],
           [
@@ -7265,12 +7265,12 @@ export const GUIDE_ARTICLES: Guide[] = [
         rows: [
           [
             "Public / HOS 1000M",
-            "lists about HK$98/month (36 months with Wi-Fi 7, or a 24-month flash offer)",
+            "Example: about HK$98/month (36 months with Wi-Fi 7, or a 24-month flash offer)",
             "about HK$108/month (36 months + router); HK$128/month (36 months + Wi-Fi 6)",
           ],
           [
             "Private 1000M",
-            "lists about HK$98/month (same as above; also HK$109 for 24 months)",
+            "Example: about HK$98/month (same as above; also HK$109 for 24 months)",
             "about HK$108/month (36 months + router); bundled plans about HK$186–198/month",
           ],
           [
@@ -7280,7 +7280,7 @@ export const GUIDE_ARTICLES: Guide[] = [
           ],
           [
             "Private 2500M",
-            "lists about HK$148–149/month; a TV-membership example is HK$178 for 36 months",
+            "Example: about HK$148–149/month; a TV-membership example is HK$178 for 36 months",
             "about HK$178/month (36 months + Wi-Fi 7); a bundled plan about HK$244/month",
           ],
           [

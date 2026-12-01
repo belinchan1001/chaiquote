@@ -461,7 +461,8 @@ describe("homepage FAQ matches FAQPage JSON-LD", () => {
     assert.doesNotMatch(independent?.a ?? "", /最終月費、覆蓋同安裝以電訊商確認為準/);
     assert.match(independent?.a ?? "", /公屋、居屋、私樓同村屋分開列。$/);
     const publicHos = FAQ.find((item) => item.q === "公屋同埋居屋價錢會唔會唔同？");
-    assert.match(publicHos?.a ?? "", /列出約 HK\$58／月/);
+    assert.match(publicHos?.a ?? "", /有一條有線指定屋苑例子「指定屋苑 1000M 光纖入屋（48 個月）」HK\$58／月/);
+    assert.doesNotMatch(publicHos?.a ?? "", /列出約/);
     assert.doesNotMatch(publicHos?.a ?? "", /／月起/);
     assert.match(publicHos?.a ?? "", /問價填齊屋苑名稱。$/);
     assert.doesNotMatch(publicHos?.a ?? "", /實際以電訊商確認為準/);

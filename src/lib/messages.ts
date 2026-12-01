@@ -70,7 +70,7 @@ export const MESSAGES = {
     statProvidersUnit: "間電訊商",
     statPlansUnit: "個參考計劃",
     statEstatesUnit: "個屋苑",
-    fromFee: "{fee}／月",
+    fromFee: "例子 {fee}／月",
     villageFibre: "村屋光纖",
     bestPicksTitle: "齊Quote 精選計劃",
     bestPicksLead: "每個服務類型，由本站現有參考計劃入面揀月費較低嘅一條；唔代表全港最平，實際以電訊商確認為準。",
@@ -635,7 +635,7 @@ export const MESSAGES = {
     statProvidersUnit: "providers",
     statPlansUnit: "reference plans",
     statEstatesUnit: "estates",
-    fromFee: "{fee}/month",
+    fromFee: "Example {fee}/month",
     villageFibre: "Village fibre",
     bestPicksTitle: "ChaiQuote featured reference plans",
     bestPicksLead:
