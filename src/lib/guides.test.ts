@@ -2265,8 +2265,9 @@ describe("CMHK, HGC and i-CABLE evergreen plan guides", () => {
     assert.match(cmhk, new RegExp(VILLAGE_SPECIFIED_ADDRESS_CITE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
     assert.match(cmhk, /以信用卡自動轉賬可豁免按金 HK\$1,500/);
     assert.match(cmhk, /128kbps/);
-    assert.doesNotMatch(cmhk.replace(/\([^)]*\)/g, ""), /cmhk-ftth-2500|cmhk-ftth-1000-36m-98-1111/);
-    assert.doesNotMatch(cmhk, /2500M/);
+    assert.match(cmhk, /1000M 光纖入屋（36 個月）/);
+    assert.doesNotMatch(cmhk.replace(/\([^)]*\)/g, ""), /cmhk-ftth-2500|cmhk-ftth-1000-36m-98-1111|網址|slug/);
+    assert.doesNotMatch(cmhk, /2500M|stored name|速度欄/);
     assert.match(hgc, /只限38個指定新入伙屋苑/);
     assert.match(hgc, /HK\$75 × 36 = HK\$2,700/);
     assert.match(hgc, /HK\$89 × 39 = HK\$3,471/);

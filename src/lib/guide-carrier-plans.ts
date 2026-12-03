@@ -1131,7 +1131,7 @@ export const CMHK_VISIBLE_TITLE = CMHK_GUIDE_TITLE.replace(/｜齊Quote$/, "");
 export const HGC_VISIBLE_TITLE = HGC_GUIDE_TITLE.replace(/｜齊Quote$/, "");
 export const ICABLE_VISIBLE_TITLE = ICABLE_GUIDE_TITLE.replace(/｜齊Quote$/, "");
 
-const cmhkFaqLead = "中國移動香港下面嘅答案只用目錄卡上嘅牌面月費、合約月數同速度欄。";
+const cmhkFaqLead = "中國移動香港下面嘅答案只用目錄卡上嘅牌面月費、合約月數同卡名。";
 const hgcFaqLead = "HGC下面嘅答案只用目錄卡上嘅牌面月費、合約月數同適用樓類。";
 const icFaqLead = "有線寬頻下面嘅答案只用目錄卡上嘅牌面月費、合約月數同適用樓類。";
 
@@ -1182,11 +1182,11 @@ function cmhkBody(): GuideSection[] {
       },
       {
         kind: "p",
-        text: `${cardLine(cmhk88)}卡名寫 1000M，速度係 1000M。禮遇寫「${cmhk88.perks[0] ?? ""}」，安裝費欄同樣寫豁免安裝費。豁免月數係 ${cmhk88.freeMonths}，所以目錄平均月費等於牌面 HK$${cmhk88.monthlyFee}。適用公屋、居屋及私人樓宇。`,
+        text: `${cardLine(cmhk88)}卡名係「1000M 光纖入屋（36 個月）」。禮遇寫「${cmhk88.perks[0] ?? ""}」，安裝費欄同樣寫豁免安裝費。豁免月數係 ${cmhk88.freeMonths}，所以目錄平均月費等於牌面 HK$${cmhk88.monthlyFee}。適用公屋、居屋及私人樓宇。`,
       },
       {
         kind: "p",
-        text: `${cardLine(cmhk98)}卡名同樣寫 1000M，速度同樣係 1000M。禮遇寫「${cmhk98.perks[0] ?? ""}」，即 3 個月，同豁免月數 ${cmhk98.freeMonths} 一致。未四捨五入係 ${rawAverage(cmhk98)}，目錄平均月費係 ${formatFee(averageFee(cmhk98))}。`,
+        text: `${cardLine(cmhk98)}卡名同樣係「1000M 光纖入屋（36 個月）」。禮遇寫「${cmhk98.perks[0] ?? ""}」，即 3 個月，同豁免月數 ${cmhk98.freeMonths} 一致。未四捨五入係 ${rawAverage(cmhk98)}，目錄平均月費係 ${formatFee(averageFee(cmhk98))}。`,
       },
       { kind: "formula", text: averageFormula(cmhk98) },
       { kind: "formula", text: totalFormula(cmhk98) },
@@ -1341,7 +1341,7 @@ function cmhkBodyEn(): GuideSection[] {
       },
       {
         kind: "p",
-        text: `${cardLineEn(cmhk88)} The stored name and the speed are both 1000M. Waived months are ${cmhk88.freeMonths}, so the catalogue average equals the labelled fee. ${cardLineEn(cmhk98)} The perk waives months 2, 5 and 7. The catalogue average is ${formatFee(averageFee(cmhk98))}.`,
+        text: `${cardLineEn(cmhk88)} The card is labelled 1000M fibre for 36 months. Waived months are ${cmhk88.freeMonths}, so the catalogue average equals the labelled fee. ${cardLineEn(cmhk98)} It has the same label. The perk waives months 2, 5 and 7. The catalogue average is ${formatFee(averageFee(cmhk98))}.`,
       },
       { kind: "formula", text: averageFormula(cmhk98) },
       { kind: "formula", text: totalFormula(cmhk98) },
@@ -1889,7 +1889,7 @@ function icableBodyEn(): GuideSection[] {
 const cmhkFaq = [
   {
     q: "中國移動香港兩張 1000M、36 個月卡有咩分別？",
-    a: `兩張卡名都寫 1000M 光纖入屋（36 個月），速度都係 1000M，適用公屋、居屋及私人樓宇。一張牌面 HK$${cmhk88.monthlyFee}、豁免 ${cmhk88.freeMonths} 個月，禮遇寫豁免安裝費，目錄平均月費等於牌面。另一張牌面 HK$${cmhk98.monthlyFee}、豁免 ${cmhk98.freeMonths} 個月，禮遇寫第 2、第 5 及第 7 個月免月費。算式係 HK$${cmhk98.monthlyFee} × ${paidMonths(cmhk98)} ÷ ${cmhk98.contractMonths}，目錄平均月費係 ${formatFee(averageFee(cmhk98))}。`,
+    a: `兩張卡名都係「1000M 光纖入屋（36 個月）」，適用公屋、居屋及私人樓宇。一張牌面 HK$${cmhk88.monthlyFee}、豁免 ${cmhk88.freeMonths} 個月，禮遇寫豁免安裝費，目錄平均月費等於牌面。另一張牌面 HK$${cmhk98.monthlyFee}、豁免 ${cmhk98.freeMonths} 個月，禮遇寫第 2、第 5 及第 7 個月免月費。算式係 HK$${cmhk98.monthlyFee} × ${paidMonths(cmhk98)} ÷ ${cmhk98.contractMonths}，目錄平均月費係 ${formatFee(averageFee(cmhk98))}。`,
   },
   {
     q: "中國移動香港村屋 HK$218 係咪所有村屋？",
@@ -1916,7 +1916,7 @@ const cmhkFaq = [
 const cmhkFaqEn = [
   {
     q: "What is the difference between the two CMHK 1000M, 36-month cards?",
-    a: `Both names say 1000M FTTH for 36 months, and both speeds are 1000M, for public housing, HOS and private buildings. One is labelled HK$${cmhk88.monthlyFee} with ${cmhk88.freeMonths} waived months. The other is HK$${cmhk98.monthlyFee} with ${cmhk98.freeMonths} waived months, in months 2, 5 and 7. Its catalogue average is ${formatFee(averageFee(cmhk98))}.`,
+    a: `Both cards are labelled 1000M fibre for 36 months, for public housing, HOS and private buildings. One is labelled HK$${cmhk88.monthlyFee} with ${cmhk88.freeMonths} waived months. The other is HK$${cmhk98.monthlyFee} with ${cmhk98.freeMonths} waived months, in months 2, 5 and 7. Its catalogue average is ${formatFee(averageFee(cmhk98))}.`,
   },
   {
     q: "Is CMHK village HK$218 every village house?",
