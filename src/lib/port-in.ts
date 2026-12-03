@@ -137,6 +137,15 @@ export function targetOptions(cat: Category) {
   return FIBRE_TARGETS;
 }
 
+/** Keep 「不限」 and only carriers that actually have a card in this result set. */
+export function targetOptionsForPlans(
+  cat: Category,
+  plans: readonly { providerId: ProviderId }[],
+) {
+  const present = new Set<string>(plans.map((plan) => plan.providerId));
+  return targetOptions(cat).filter((item) => item.id === "all" || present.has(item.id));
+}
+
 export type CurrentId = ProviderId | "none" | "other";
 export type ExpiryId = (typeof EXPIRY_OPTIONS)[number]["id"];
 export type FibreSpeedId = (typeof FIBRE_SPEEDS)[number]["id"];

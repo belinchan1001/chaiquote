@@ -1,4 +1,4 @@
-import { lazy, useEffect, useId, useRef, useState } from "react";
+import { lazy, useEffect, useId, useRef, useState, type ComponentType } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { Building2, Loader2, Signal, Smartphone, Wifi, X } from "lucide-react";
@@ -29,7 +29,9 @@ import { compactSearch } from "@/lib/search";
 import type { MessageKey } from "@/lib/messages";
 
 const HousingGuessNote = lazy(() =>
-  import("@/components/housing-guess").then((mod) => ({ default: mod.HousingGuessNote })),
+  import("@/components/housing-guess")
+    .then((mod) => ({ default: mod.HousingGuessNote }))
+    .catch(() => ({ default: () => null })) as Promise<{ default: ComponentType<any> }>,
 );
 
 type PickedHit = {
@@ -95,9 +97,11 @@ export function ServiceSearch() {
       return;
     }
     let cancel = false;
-    void import("@/components/housing-guess").then((mod) => {
-      if (!cancel) setGuessedHousing(mod.resolvedHousing(estate.trim()) ?? "");
-    });
+    void import("@/components/housing-guess")
+      .then((mod) => {
+        if (!cancel) setGuessedHousing(mod.resolvedHousing(estate.trim()) ?? "");
+      })
+      .catch(() => {});
     return () => {
       cancel = true;
     };
@@ -157,17 +161,19 @@ export function ServiceSearch() {
     setEstate(nextEstate);
     if (nextHousing) setHousing(nextHousing);
     else {
-      void import("@/components/housing-guess").then((mod) => {
-        const guessed = mod.resolvedHousing(hit.name);
-        if (!guessed) return;
-        setHousing(guessed);
-        setInquiry({
-          estate: nextEstate,
-          housing: guessed,
-          district: hit.district,
-          block,
-        });
-      });
+      void import("@/components/housing-guess")
+        .then((mod) => {
+          const guessed = mod.resolvedHousing(hit.name);
+          if (!guessed) return;
+          setHousing(guessed);
+          setInquiry({
+            estate: nextEstate,
+            housing: guessed,
+            district: hit.district,
+            block,
+          });
+        })
+        .catch(() => {});
     }
     if (hit.district) setDistrict(hit.district);
     rememberAddress({

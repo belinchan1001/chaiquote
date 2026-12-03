@@ -1,5 +1,5 @@
 import { createRootRoute, HeadContent, Link, Outlet, Scripts, useRouterState } from "@tanstack/react-router";
-import { lazy } from "react";
+import { lazy, type ComponentType } from "react";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { CatalogLive } from "@/components/catalog-live";
@@ -26,13 +26,27 @@ import {
 } from "@/lib/canonical";
 import appCss from "../styles.css?url";
 
-const CompareBar = lazy(() => import("@/components/compare-bar").then((mod) => ({ default: mod.CompareBar })));
-const PwaInstallTip = lazy(() =>
-  import("@/components/pwa-install-tip").then((mod) => ({ default: mod.PwaInstallTip })),
+// A 404 chunk must resolve to nothing. The island boundary does not stop React
+// from reporting a rejected dynamic import, which replaces /plans for crawlers.
+const CompareBar = lazy(() =>
+  import("@/components/compare-bar")
+    .then((mod) => ({ default: mod.CompareBar }))
+    .catch(() => ({ default: () => null })) as Promise<{ default: ComponentType<any> }>,
 );
-const AiStaffPanel = lazy(() => import("@/components/ai-staff").then((mod) => ({ default: mod.AiStaffPanel })));
+const PwaInstallTip = lazy(() =>
+  import("@/components/pwa-install-tip")
+    .then((mod) => ({ default: mod.PwaInstallTip }))
+    .catch(() => ({ default: () => null })) as Promise<{ default: ComponentType<any> }>,
+);
+const AiStaffPanel = lazy(() =>
+  import("@/components/ai-staff")
+    .then((mod) => ({ default: mod.AiStaffPanel }))
+    .catch(() => ({ default: () => null })) as Promise<{ default: ComponentType<any> }>,
+);
 const FirstVisitTour = lazy(() =>
-  import("@/components/first-visit-tour").then((mod) => ({ default: mod.FirstVisitTour })),
+  import("@/components/first-visit-tour")
+    .then((mod) => ({ default: mod.FirstVisitTour }))
+    .catch(() => ({ default: () => null })) as Promise<{ default: ComponentType<any> }>,
 );
 
 export const Route = createRootRoute({

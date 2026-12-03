@@ -5,8 +5,9 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
-import { createElement, type ReactElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { PassThrough } from "node:stream";
+import { createElement, lazy, type ReactElement } from "react";
+import { renderToPipeableStream, renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
 import { MESSAGES } from "./messages.ts";
 import { LazyIsland } from "./lazy-island.ts";
@@ -48,12 +49,55 @@ function quiet<T>(run: () => T): T {
   }
 }
 
+async function quietAsync<T>(run: () => Promise<T>): Promise<T> {
+  const original = console.error;
+  console.error = () => {};
+  try {
+    return await run();
+  } finally {
+    console.error = original;
+  }
+}
+
 function ChunkBomb(): never {
   throw new Error(CHUNK_ERROR);
 }
 
 function CompareBomb(): never {
   throw new Error(COMPARE_ERROR);
+}
+
+function assertSilentChunk(source: string, specifier: string) {
+  const marker = `import("${specifier}")`;
+  const at = source.indexOf(marker);
+  assert.ok(at >= 0, specifier);
+  assert.match(
+    source.slice(at, at + 280),
+    /\.catch\(\(\) => \(\{ default: \(\) => null \}\)\)/,
+    specifier,
+  );
+}
+
+function renderStream(node: ReactElement) {
+  return new Promise<{ html: string; errors: string[] }>((resolve, reject) => {
+    const errors: string[] = [];
+    const stream = renderToPipeableStream(node, {
+      onError(error: unknown) {
+        errors.push(error instanceof Error ? error.message : String(error));
+      },
+      onAllReady() {
+        const body = new PassThrough();
+        let html = "";
+        body.on("data", (chunk: Buffer | string) => {
+          html += String(chunk);
+        });
+        body.on("end", () => resolve({ html, errors }));
+        body.on("error", reject);
+        stream.pipe(body);
+      },
+      onShellError: reject,
+    });
+  });
 }
 
 function assertInsideLazyIsland(source: string, name: string) {
@@ -299,6 +343,66 @@ describe("lazy island failures", () => {
     assert.match(guides, /errorComponent: AppErrorInner/);
     assert.match(island, /createElement\(Suspense/);
     assert.match(estate, /errorFallback=\{fallback\}/);
+    assertSilentChunk(root, "@/components/compare-bar");
+    assertSilentChunk(root, "@/components/pwa-install-tip");
+    assertSilentChunk(root, "@/components/ai-staff");
+    assertSilentChunk(root, "@/components/first-visit-tour");
+    assertSilentChunk(home, "@/components/search-panel");
+    assertSilentChunk(home, "@/components/home-best-picks");
+    assertSilentChunk(home, "@/components/home-featured");
+    assertSilentChunk(home, "@/components/home-news-rail");
+    assertSilentChunk(service, "@/components/housing-guess");
+    assert.match(estate, /import\("@\/components\/estate-suggest"\)/);
+    assert.match(estate, /\.catch\(\(\) => \(\{ default: EstateSuggestFallback \}\)\)/);
+    let guessImports = 0;
+    let guessFrom = 0;
+    while (guessFrom < service.length) {
+      const at = service.indexOf('import("@/components/housing-guess")', guessFrom);
+      if (at < 0) break;
+      assert.match(service.slice(at, at + 500), /\.catch\(/);
+      guessImports += 1;
+      guessFrom = at + 1;
+    }
+    assert.equal(guessImports, 3);
+  });
+
+  it("keeps /plans?cat=mobile up when the first-visit-tour chunk 404s", async () => {
+    const tourUrl = "https://www.chaiquote.hk/assets/first-visit-tour-BfvIObOm.js";
+    const tourError = `Failed to fetch dynamically imported module: ${tourUrl}`;
+    const SafeTour = lazy(() =>
+      Promise.reject(new Error(tourError)).catch(() => ({ default: () => null })),
+    );
+    const BareTour = lazy(() => Promise.reject(new Error(tourError)));
+    const heading = MESSAGES.zh.catMobile;
+
+    const safe = await quietAsync(() =>
+      renderStream(
+        createElement(
+          "main",
+          null,
+          createElement("h1", null, heading),
+          createElement(LazyIsland, null, createElement(SafeTour)),
+        ),
+      ),
+    );
+    assert.equal(safe.html.includes(heading), true);
+    assert.equal(safe.html.includes(tourUrl), false);
+    assert.equal(safe.html.includes("Failed to fetch dynamically imported module"), false);
+    assert.equal(safe.html.includes(MESSAGES.zh.errorTitle), false);
+    assert.deepEqual(safe.errors, []);
+
+    const bare = await quietAsync(() =>
+      renderStream(
+        createElement(
+          "main",
+          null,
+          createElement("h1", null, heading),
+          createElement(LazyIsland, null, createElement(BareTour)),
+        ),
+      ),
+    );
+    assert.equal(bare.html.includes(heading), true);
+    assert.equal(bare.errors.some((message) => message.includes(tourUrl)), true);
   });
 });
 
@@ -326,7 +430,14 @@ describe("chunk reload guard", () => {
     assert.equal(isNonCoreWidgetChunk(new Error(COMPARE_ERROR)), true);
     assert.equal(isNonCoreWidgetChunk(new Error(CHUNK_ERROR)), true);
     assert.equal(isNonCoreWidgetChunk(new Error(CORE_ERROR)), false);
-    for (const stem of ["pwa-install-tip", "ai-staff", "first-visit-tour", "home-news-rail"]) {
+    for (const stem of [
+      "pwa-install-tip",
+      "ai-staff",
+      "first-visit-tour",
+      "home-news-rail",
+      "housing-guess",
+      "estate-suggest",
+    ]) {
       assert.equal(
         isNonCoreWidgetChunk(
           new Error(

@@ -2,8 +2,29 @@ import { lazy, useState, type ComponentProps } from "react";
 import { Input } from "@/components/ui/input";
 import { LazyIsland } from "@/lib/lazy-island";
 
+function EstateSuggestFallback(props: {
+  id?: string;
+  name?: string;
+  value: string;
+  placeholder?: string;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <Input
+      id={props.id}
+      name={props.name}
+      value={props.value}
+      placeholder={props.placeholder}
+      autoComplete="street-address"
+      onChange={(event) => props.onChange(event.target.value)}
+    />
+  );
+}
+
 const EstateSuggestAsync = lazy(() =>
-  import("@/components/estate-suggest").then((mod) => ({ default: mod.EstateSuggest })),
+  import("@/components/estate-suggest")
+    .then((mod) => ({ default: mod.EstateSuggest }))
+    .catch(() => ({ default: EstateSuggestFallback })),
 );
 
 type Props = ComponentProps<typeof EstateSuggestAsync> & { eager?: boolean };
