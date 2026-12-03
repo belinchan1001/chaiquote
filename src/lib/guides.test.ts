@@ -2004,7 +2004,7 @@ describe("HKBN and Netvigator evergreen plan guides", () => {
     const copy = `${publicText(hkbn.slug)}\n${publicText(nv.slug)}`;
     assert.doesNotMatch(copy, /包括兩張 HK\$98 快閃卡|including both HK\$98 flash cards|兩張卡嘅限制欄都寫「本計劃為自動續約」/);
     assert.match(copy, /\/plans\/hkbn-ftth-1000-36m-98/);
-    assert.match(copy, /\/plans\/hkbn-ftth-1000-36m-63-flash/);
+    assert.doesNotMatch(copy, /hkbn-ftth-1000-24m-0-flash|hkbn-ftth-1000-36m-63-flash/);
     assert.equal((getPlan("hkbn-ftth-1000-36m-98-sep30")?.limits ?? "").includes("本計劃為自動續約"), false);
     assert.equal((getPlan("hkbn-ftth-1000-24m-98-sep30")?.limits ?? "").includes("本計劃為自動續約"), false);
     assert.match(publicText(nv.slug), /見\[轉台寬頻\]\(\/guides\/switch-broadband\)/);
@@ -2027,15 +2027,19 @@ describe("HKBN and Netvigator evergreen plan guides", () => {
     assert.equal(nvPlans.length, 18);
     assert.equal(filterPlans({ cat: "broadband", provider: "hkbn" }).length, 29);
     assert.equal(filterPlans({ cat: "broadband", provider: "netvigator" }).length, 18);
-    assert.equal(hkbn.body[0]?.matrix?.rows.length, hkbnPlans.length);
+    assert.equal(hkbn.body[0]?.matrix?.rows.length, 34);
     assert.equal(nv.body[0]?.matrix?.rows.length, nvPlans.length);
+    assert.equal(
+      hkbn.opening?.[0]?.text,
+      "指定新入伙公居屋 HK$75／月起、一般公居屋及私樓 HK$98／月起、特選村屋 HK$229／月起",
+    );
+    assert.match(hkbn.description, /本頁引用 34 個參考計劃/);
+    assert.doesNotMatch(publicText(hkbn.slug), /HK\$0|HK\$63|(?<![\d])\$0(?!\d)|(?<![\d])\$63(?!\d)/);
 
     const hkbnOpen = hkbn.opening?.[0]?.text ?? "";
     const nvOpen = nv.opening?.[0]?.text ?? "";
     assert.ok([...hkbnOpen].length <= 100);
     assert.ok([...nvOpen].length <= 100);
-    assert.match(hkbnOpen, /36個香港寬頻家居光纖參考計劃/);
-    assert.match(hkbnOpen, /公屋HK\$0至998、居屋HK\$0至998、私樓HK\$63至998、村屋HK\$229至378/);
     assert.match(nvOpen, /18個網上行家居光纖參考計劃/);
     assert.match(nvOpen, /公屋HK\$108至998、居屋HK\$108至998、私樓HK\$108至998、村屋HK\$278至376/);
 
@@ -2070,7 +2074,12 @@ describe("HKBN and Netvigator evergreen plan guides", () => {
       assert.match(joined, new RegExp(`/plans/${id}`), id);
       assert.match(joined, new RegExp(`HK\\$${fee}`), id);
     }
+    const omitted = new Set(["hkbn-ftth-1000-24m-0-flash", "hkbn-ftth-1000-36m-63-flash"]);
     for (const plan of [...hkbnPlans, ...nvPlans]) {
+      if (omitted.has(plan.id)) {
+        assert.doesNotMatch(joined, new RegExp(`/plans/${plan.id}`));
+        continue;
+      }
       assert.match(joined, new RegExp(`/plans/${plan.id}`));
       assert.match(joined, new RegExp(`HK\\$${plan.monthlyFee}`));
     }

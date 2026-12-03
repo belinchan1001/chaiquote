@@ -208,7 +208,12 @@ function overviewEn(plans: Plan[], caption: string, note: string): GuideMatrix {
   };
 }
 
-const hkbnPlans = carrierBroadbandReferencePlans("hkbn");
+/** Guide copy only. These cards stay on pricing pages; this article does not cite them. */
+const HKBN_GUIDE_OMIT = new Set([
+  "hkbn-ftth-1000-24m-0-flash",
+  "hkbn-ftth-1000-36m-63-flash",
+]);
+const hkbnCited = carrierBroadbandReferencePlans("hkbn").filter((plan) => !HKBN_GUIDE_OMIT.has(plan.id));
 const nvPlans = carrierBroadbandReferencePlans("netvigator");
 const hkbnListed = filterPlans({ cat: "broadband", provider: "hkbn" }).length;
 const nvListed = filterPlans({ cat: "broadband", provider: "netvigator" }).length;
@@ -229,8 +234,6 @@ const village275 = must("hkbn-village-2000-be230");
 const dual98 = must("hkbn-ftth-1000-36m-98");
 const single149 = must("hkbn-ftth-2500-24m-149");
 const single218 = must("hkbn-ftth-2500-12m-218");
-const zeroFlash = must("hkbn-ftth-1000-24m-0-flash");
-const flash63 = must("hkbn-ftth-1000-36m-63-flash");
 const mesh128 = must("hkbn-ftth-1000-36m-128");
 const choice168 = must("hkbn-ftth-1000-12m-168");
 const borrow169 = must("hkbn-ftth-2500-24m-169-eb610v");
@@ -253,9 +256,9 @@ const nvVillage2500a = must("netvigator-ftth-2500-village-24m");
 const nvVillage2500b = must("netvigator-ftth-2500-village-36m");
 const nv10000 = must("netvigator-ftth-10000");
 
-const hkbnCount = hkbnPlans.length;
+const hkbnCount = hkbnCited.length;
 const nvCount = nvPlans.length;
-const hkbnOpen = catalogueSentence(hkbnPlans, "香港寬頻");
+const HKBN_START_LINE = `指定新入伙公居屋 HK$${intake75.monthlyFee}／月起、一般公居屋及私樓 HK$${dual98.monthlyFee}／月起、特選村屋 HK$${village229.monthlyFee}／月起`;
 const nvOpen = catalogueSentence(nvPlans, "網上行");
 
 const DISCLAIMER_ZH =
@@ -263,7 +266,7 @@ const DISCLAIMER_ZH =
 const DISCLAIMER_EN =
   "For reference only. This is not a ranking. The carrier confirms coverage, install timing, fees, the contract and router terms.";
 
-const hkbnDescription = `香港寬頻家居光纖要分公屋、居屋、私樓同村屋。2026年12月目錄收錄 ${hkbnCount} 個參考計劃，牌面月費因速度、合約同係咪指定屋苑而不同。限時快閃牌面 HK$${flash36.monthlyFee} 要喺 2026-12-15 前成功登記。以計劃卡為準。`;
+const hkbnDescription = `香港寬頻家居光纖要分公屋、居屋、私樓同村屋。本頁引用 ${hkbnCount} 個參考計劃。${HKBN_START_LINE}。限時快閃牌面 HK$${flash36.monthlyFee} 要喺 2026-12-15 前成功登記。以計劃卡為準。`;
 const nvDescription = `網上行家居光纖要分公屋、居屋、私樓同村屋。2026年12月目錄收錄 ${nvCount} 個參考計劃。公屋、居屋同私樓 1000M 連電話及 Wi-Fi 7 例子係 HK$${nv108.monthlyFee}、${nv108.contractMonths} 個月；村屋 1000M 係 HK$${nvVillage1000b.monthlyFee}，村屋 2500M 係 HK$${nvVillage2500b.monthlyFee}，24 個月同 36 個月都有。以計劃卡為準。`;
 
 const hkbnFaqLead = "香港寬頻下面嘅答案只用目錄卡上嘅牌面月費、合約月數同豁免月數。";
@@ -280,13 +283,13 @@ function hkbnBody(): GuideSection[] {
         },
         {
           kind: "p",
-          text: `公開格價頁唔揀屋苑時篩到 ${hkbnListed} 個。其餘 ${hkbnCount - hkbnListed} 個要指定屋苑或新入伙先顯示，但仍係上面 ${hkbnCount} 個入面。公居屋要分開撳公屋同居屋，因為篩選一次只揀一個樓類。`,
+          text: `本頁引用 ${hkbnCount} 個。公開格價頁唔揀屋苑時篩到 ${hkbnListed} 個；其餘 ${hkbnCount - hkbnListed} 個要指定屋苑或新入伙先顯示。公居屋要分開撳公屋同居屋，因為篩選一次只揀一個樓類。`,
         },
       ],
       {
         matrix: overview(
-          hkbnPlans,
-          `香港寬頻家居光纖參考計劃（2026年12月目錄，共 ${hkbnCount} 張，牌面月費）`,
+          hkbnCited,
+          `香港寬頻家居光纖參考計劃（本頁引用 ${hkbnCount} 張，牌面月費）`,
           "豁免月數用卡上計平均月費用嘅欄。禮遇句子如果同呢欄唔同，正文會分開寫，唔會另造一個平均數。",
           "卡上未列路由器型號",
         ),
@@ -312,10 +315,6 @@ function hkbnBody(): GuideSection[] {
       },
       { kind: "formula", text: `HK$${flash36.monthlyFee} × ${paidMonths(flash36)} ÷ ${flash36.contractMonths}` },
       { kind: "formula", text: `HK$${flash24.monthlyFee} × ${paidMonths(flash24)} ÷ ${flash24.contractMonths}` },
-      {
-        kind: "p",
-        text: `公屋同居屋牌面最低嘅 HK$${zeroFlash.monthlyFee} 係 ${link(zeroFlash)}，24 個月，只限指定屋苑，適用公屋同居屋，送 myTV SUPER 智能電視版 12 個月，限制欄寫不須預繳 HK$780。私樓牌面最低嘅 HK$${flash63.monthlyFee} 係 ${link(flash63)}，適用公屋、居屋同私樓，同樣只限指定屋苑。呢張卡禮遇寫「${flash63.perks[0] ?? ""}」，但用來計平均月費嘅豁免月數係 ${flash63.freeMonths}，所以本頁唔另計一個平均數。兩張都唔係一般登記嘅 HK$${flash36.monthlyFee} 快閃。`,
-      },
     ]),
     section("指定新入伙名單", [
       {
@@ -342,7 +341,7 @@ function hkbnBody(): GuideSection[] {
       },
       {
         kind: "p",
-        text: `呢個跨度只係下面呢幾張卡嘅牌面，唔係成個目錄嘅最低同最高。目錄仲有 HK$${zeroFlash.monthlyFee}、HK$${intake75.monthlyFee}、HK$${flash36.monthlyFee}、HK$${village229.monthlyFee} 同 10000M 嘅 HK$998。`,
+        text: `呢個跨度只係下面呢幾張卡嘅牌面。本頁起步係：${HKBN_START_LINE}。`,
       },
       {
         kind: "ul",
@@ -388,12 +387,12 @@ function hkbnBody(): GuideSection[] {
       },
       {
         kind: "p",
-        text: `${link(flash36)} 嘅預繳欄寫「${flash36.prepaid ?? ""}」。HK$50 乘 4 個月等於預繳 HK$200，呢筆預繳回贈淨額係 HK$0。目錄平均月費只減卡上嘅回贈金額；呢張卡冇填回贈金額，所以 ${formatFee(averageFee(flash36))} 冇再減呢 HK$200。`,
+        text: `${link(flash36)} 嘅預繳欄寫「${flash36.prepaid ?? ""}」。HK$50 乘 4 個月等於預繳 HK$200，呢筆預繳回贈淨額係零。目錄平均月費只減卡上嘅回贈金額；呢張卡冇填回贈金額，所以 ${formatFee(averageFee(flash36))} 冇再減呢 HK$200。`,
       },
       { kind: "formula", text: "HK$50 × 4 = HK$200" },
       {
         kind: "p",
-        text: `${link(dual98)} 同 ${link(flash63)} 嘅限制欄寫「本計劃為自動續約」。寫有呢句先當會自動續；冇寫就唔好套落其他卡。${link(zeroFlash)} 嘅限制欄冇寫自動續約。續約價以電訊商確認為準。`,
+        text: `${link(dual98)} 嘅限制欄寫「本計劃為自動續約」。寫有呢句先當會自動續；冇寫就唔好套落其他卡。續約價以電訊商確認為準。`,
       },
     ]),
     section(
@@ -467,17 +466,17 @@ function hkbnBodyEn(): GuideSection[] {
       [
         {
           kind: "p",
-          text: `HKBN has ${hkbnCount} home-fibre reference plans in this catalogue. The table lists the labelled fee, term and housing on each card.`,
+          text: `This page cites ${hkbnCount} HKBN home-fibre reference plans. The table lists the labelled fee, term and housing on each cited card.`,
         },
         {
           kind: "p",
-          text: `The public filter with no estate selected shows ${hkbnListed}. The other ${hkbnCount - hkbnListed} appear only for a named estate or new-intake list.`,
+          text: `The public filter with no estate selected shows ${hkbnListed}. The other ${hkbnCount - hkbnListed} cited plans appear only for a named estate or new-intake list.`,
         },
       ],
       {
         matrix: overviewEn(
-          hkbnPlans,
-          `HKBN home-fibre reference plans (December 2026 catalogue, ${hkbnCount} cards, labelled fees)`,
+          hkbnCited,
+          `HKBN home-fibre reference plans cited on this page (${hkbnCount} cards, labelled fees)`,
           "Waived months are the card field used for the catalogue average. A perk sentence that disagrees with that field is explained in the article and is not turned into a second average.",
         ),
         jumps: filterJumps("hkbn", true),
@@ -502,10 +501,6 @@ function hkbnBodyEn(): GuideSection[] {
       },
       { kind: "formula", text: `HK$${flash36.monthlyFee} × ${paidMonths(flash36)} ÷ ${flash36.contractMonths}` },
       { kind: "formula", text: `HK$${flash24.monthlyFee} × ${paidMonths(flash24)} ÷ ${flash24.contractMonths}` },
-      {
-        kind: "p",
-        text: `${cardLineEn(zeroFlash)} is a named-estate card, not the general HK$${flash36.monthlyFee} registration price. ${cardLineEn(flash63)} has a perk that says three months are waived, while the waived-month field is ${flash63.freeMonths}, so this page does not invent an average for it.`,
-      },
     ]),
     section("Named new-intake list", [
       {
@@ -562,12 +557,12 @@ function hkbnBodyEn(): GuideSection[] {
       },
       {
         kind: "p",
-        text: `The prepaid line on the HK$${flash36.monthlyFee} flash card says: ${flash36.prepaid ?? ""}. HK$50 times 4 equals the HK$200 prepaid, so the net of that line is HK$0. The catalogue average does not subtract it again.`,
+        text: `The prepaid line on the HK$${flash36.monthlyFee} flash card says: ${flash36.prepaid ?? ""}. HK$50 times 4 equals the HK$200 prepaid, so the net of that line is zero. The catalogue average does not subtract it again.`,
       },
       { kind: "formula", text: "HK$50 × 4 = HK$200" },
       {
         kind: "p",
-        text: `${link(dual98)} and ${link(flash63)} say 「本計劃為自動續約」 in their limits. Only a card whose limits contain that sentence should be read that way. The named-estate HK$${zeroFlash.monthlyFee} card does not use that sentence. The renewal fee is whatever the carrier charges then.`,
+        text: `${link(dual98)} says 「本計劃為自動續約」 in its limits. Only a card whose limits contain that sentence should be read that way. The renewal fee is whatever the carrier charges then.`,
       },
     ]),
     section(
@@ -922,7 +917,7 @@ const hkbnFaq = [
   },
   {
     q: "香港寬頻預繳 HK$200 點計？",
-    a: "卡寫須預繳 HK$200，服務開始計起第 1 至第 4 個月每月回贈 HK$50。HK$50 × 4 等於 HK$200，呢筆預繳回贈淨額係 HK$0。目錄平均月費冇再減呢筆。",
+    a: "卡寫須預繳 HK$200，服務開始計起第 1 至第 4 個月每月回贈 HK$50。HK$50 × 4 等於 HK$200，呢筆預繳回贈淨額係零。目錄平均月費冇再減呢筆。",
   },
   {
     q: "香港寬頻 2×1000M 同 2500M 有咩分別？",
@@ -934,7 +929,7 @@ const hkbnFaq = [
   },
   {
     q: "香港寬頻呢啲計劃完約會點？",
-    a: `常規卡「${dual98.name}」牌面 HK$${dual98.monthlyFee}、${dual98.contractMonths} 個月，同指定屋苑卡「${flash63.name}」牌面 HK$${flash63.monthlyFee}，限制欄寫本計劃為自動續約。寫有呢句先當會自動續；冇寫就唔好套落其他卡。指定屋苑 HK$${zeroFlash.monthlyFee}、${zeroFlash.contractMonths} 個月嗰張卡嘅限制欄冇寫自動續約。完約後月費以電訊商當時條款為準。`,
+    a: `常規卡「${dual98.name}」牌面 HK$${dual98.monthlyFee}、${dual98.contractMonths} 個月，限制欄寫本計劃為自動續約。寫有呢句先當會自動續；冇寫就唔好套落其他卡。完約後月費以電訊商當時條款為準。`,
   },
 ];
 
@@ -949,7 +944,7 @@ const hkbnFaqEn = [
   },
   {
     q: "How does the HK$200 HKBN prepayment work?",
-    a: "The card says prepay HK$200, then receive HK$50 back in each of the first four months. HK$50 × 4 equals HK$200, so the net of that line is HK$0. The catalogue average does not subtract it again.",
+    a: "The card says prepay HK$200, then receive HK$50 back in each of the first four months. HK$50 × 4 equals HK$200, so the net of that line is zero. The catalogue average does not subtract it again.",
   },
   {
     q: "How is HKBN 2×1000M different from 2500M?",
@@ -961,7 +956,7 @@ const hkbnFaqEn = [
   },
   {
     q: "What happens when these HKBN plans end?",
-    a: `The regular card “${dual98.name}”, labelled HK$${dual98.monthlyFee} for ${dual98.contractMonths} months, and the named-estate card “${flash63.name}”, labelled HK$${flash63.monthlyFee}, say the plan auto-renews. Only a card whose limits contain that sentence should be read that way. The named-estate HK$${zeroFlash.monthlyFee} card does not. The renewal fee is whatever the carrier charges then.`,
+    a: `The regular card “${dual98.name}”, labelled HK$${dual98.monthlyFee} for ${dual98.contractMonths} months, says the plan auto-renews. Only a card whose limits contain that sentence should be read that way. The renewal fee is whatever the carrier charges then.`,
   },
 ];
 
@@ -1031,8 +1026,8 @@ export const CARRIER_PLAN_GUIDES: Guide[] = [
     excerpt: hkbnDescription,
     titleEn: "2027 HKBN monthly fees: 1000M, dual 1000M and 2500M terms",
     h1En: "2027 HKBN monthly fees: 1000M, dual 1000M and 2500M terms",
-    excerptEn: `HKBN home fibre is split by public housing, HOS, private buildings and village houses. The December 2026 catalogue lists ${hkbnCount} reference plans. The HK$${flash36.monthlyFee} flash price requires successful registration by 15 December 2026. Use the plan card.`,
-    descriptionEn: `HKBN home fibre is split by public housing, HOS, private buildings and village houses. The December 2026 catalogue lists ${hkbnCount} reference plans. The HK$${flash36.monthlyFee} flash price requires successful registration by 15 December 2026. Use the plan card.`,
+    excerptEn: `HKBN home fibre is split by public housing, HOS, private buildings and village houses. This page cites ${hkbnCount} reference plans. New-intake public housing and HOS from HK$${intake75.monthlyFee}/month, general public housing, HOS and private from HK$${dual98.monthlyFee}/month, selected village from HK$${village229.monthlyFee}/month. The HK$${flash36.monthlyFee} flash price requires successful registration by 15 December 2026. Use the plan card.`,
+    descriptionEn: `HKBN home fibre is split by public housing, HOS, private buildings and village houses. This page cites ${hkbnCount} reference plans. New-intake public housing and HOS from HK$${intake75.monthlyFee}/month, general public housing, HOS and private from HK$${dual98.monthlyFee}/month, selected village from HK$${village229.monthlyFee}/month. The HK$${flash36.monthlyFee} flash price requires successful registration by 15 December 2026. Use the plan card.`,
     published: UPDATED,
     modified: UPDATED,
     plansOnlyCta: true,
@@ -1049,9 +1044,9 @@ export const CARRIER_PLAN_GUIDES: Guide[] = [
       remuneration: REMUN_EN,
     },
     opening: [
-      { text: hkbnOpen },
+      { text: HKBN_START_LINE },
       {
-        text: `上面係各樓類全部家居光纖卡由最低一張計到最高一張，速度由 1000M 去到 10000M，唔係 1000M 單一價。公屋同居屋嘅 HK$${zeroFlash.monthlyFee}、私樓嘅 HK$${flash63.monthlyFee}，都係指定屋苑卡。公開格價頁唔揀屋苑時篩到 ${hkbnListed} 個；其餘 ${hkbnCount - hkbnListed} 個要指定屋苑或新入伙先顯示。`,
+        text: `本頁引用 ${hkbnCount} 個香港寬頻家居光纖參考計劃。公開格價頁唔揀屋苑時篩到 ${hkbnListed} 個；其餘 ${hkbnCount - hkbnListed} 個要指定屋苑或新入伙先顯示。速度由 1000M 去到 10000M，唔係 1000M 單一價。`,
       },
       {
         text: `限時快閃兩張牌面 HK$${flash36.monthlyFee} 嘅 1000M 卡，要喺 2026-09-22 至 2026-12-15 成功登記。36 個月豁免 ${flash36.freeMonths} 個月，24 個月豁免 ${flash24.freeMonths} 個月，目錄平均月費都係 ${formatFee(averageFee(flash36))}。36 個月卡附 BE220；24 個月卡禮遇未寫路由器型號，合約較短。`,
@@ -1061,9 +1056,11 @@ export const CARRIER_PLAN_GUIDES: Guide[] = [
       },
     ],
     openingEn: [
-      { text: catalogueSentenceEn(hkbnPlans, "HKBN") },
       {
-        text: `Those spans mix speeds from 1000M to 10000M. HK$${zeroFlash.monthlyFee} on public housing and HOS, and HK$${flash63.monthlyFee} on private buildings, are named-estate cards. The public filter with no estate shows ${hkbnListed}; the other ${hkbnCount - hkbnListed} need a named estate or the new-intake list.`,
+        text: `New-intake public housing and HOS from HK$${intake75.monthlyFee}/month, general public housing, HOS and private from HK$${dual98.monthlyFee}/month, selected village from HK$${village229.monthlyFee}/month.`,
+      },
+      {
+        text: `This page cites ${hkbnCount} HKBN home-fibre reference plans. The public filter with no estate shows ${hkbnListed}; the other ${hkbnCount - hkbnListed} need a named estate or the new-intake list. Speeds run from 1000M to 10000M, so this is not one 1000M price.`,
       },
       {
         text: `The two HK$${flash36.monthlyFee} 1000M flash cards must be registered from 22 September to 15 December 2026. Waived months are ${flash36.freeMonths} on the 36-month card and ${flash24.freeMonths} on the 24-month card. The catalogue average is ${formatFee(averageFee(flash36))} for both. Only the 36-month card names the BE220.`,
