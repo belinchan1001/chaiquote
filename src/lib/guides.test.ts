@@ -4,7 +4,9 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { hongKongCalendarDate } from "./catalogue-date.ts";
-import { getPlan } from "./plans.ts";
+import { averageFee, getPlan } from "./plans.ts";
+import { filterPlans } from "./plan-filter.ts";
+import { carrierBroadbandReferencePlans } from "./guide-carrier-plans.ts";
 import {
   CATALOGUE_CONTENT_STAMP,
   SITE,
@@ -1904,5 +1906,209 @@ describe("guide table of contents", () => {
     const answerToc = page.indexOf("copy.answer ?");
     const plainToc = page.indexOf("!answerLed && toc.length > 2");
     assert.ok(answerToc > 0 && plainToc > answerToc);
+  });
+});
+
+describe("HKBN and Netvigator evergreen plan guides", () => {
+  const HKBN_TITLE = "2027 香港寬頻 (HKBN) 月費比較：1000M、雙1000M 及 2500M 計劃條款拆解｜齊Quote";
+  const NV_TITLE = "2027 網上行 (Netvigator) 月費比較：1000M、2500M 及村屋光纖計劃拆解｜齊Quote";
+  const BANNED = [
+    "無佣金",
+    "無收佣金",
+    "無收廣告費",
+    "零佣金",
+    "無向電訊商收取佣金",
+    "撲落去",
+    "待核實",
+    "發佈前再核",
+    "本頁唔寫死",
+    "長稿待補",
+    "兩頁唔合併",
+    "全港最平",
+    "全港唯一",
+    "保證最低",
+    "最平",
+    "最抵",
+    "低至",
+  ];
+
+  function units(text: string) {
+    return [...guidePlainText(text).replace(/\s+/g, "")].length;
+  }
+
+  function publicText(slug: string) {
+    const guide = getGuide(slug);
+    assert.ok(guide);
+    const chunks = [
+      guide.seoTitle,
+      guide.h1,
+      guide.title,
+      guide.description,
+      guide.excerpt,
+      guide.descriptionEn ?? "",
+      guide.excerptEn,
+      guide.disclaimer ?? "",
+      guide.disclaimerEn ?? "",
+      guide.faqLead ?? "",
+      guide.faqLeadEn ?? "",
+      guide.compliance?.position ?? "",
+      guide.compliance?.sales ?? "",
+      guide.compliance?.remuneration ?? "",
+      guide.complianceEn?.position ?? "",
+      guide.complianceEn?.sales ?? "",
+      guide.complianceEn?.remuneration ?? "",
+      ...(guide.opening ?? []).map((line) => line.text),
+      ...(guide.openingEn ?? []).map((line) => line.text),
+      ...(guide.faq ?? []).flatMap((item) => [item.q, item.a]),
+      ...(guide.faqEn ?? []).flatMap((item) => [item.q, item.a]),
+    ];
+    for (const section of [...guide.body, ...guide.bodyEn]) {
+      chunks.push(section.heading, ...section.paragraphs);
+      if (section.matrix) {
+        chunks.push(
+          section.matrix.caption,
+          ...section.matrix.headers,
+          ...section.matrix.rows.flat(),
+          ...(section.matrix.notes ?? []),
+        );
+      }
+    }
+    return chunks.join("\n");
+  }
+
+  function faqAnswer(slug: string, question: string) {
+    const guide = getGuide(slug);
+    assert.ok(guide);
+    const faq = guideJsonLd(guide)["@graph"].find((node) => node["@type"] === "FAQPage") as {
+      mainEntity: { name: string; acceptedAnswer: { text: string } }[];
+    };
+    return faq.mainEntity.find((item) => item.name === question)?.acceptedAnswer.text;
+  }
+
+  it("locks titles, catalogue counts, card fees, and FAQ JSON-LD", () => {
+    const hkbn = getGuide("hkbn-broadband-plans");
+    const nv = getGuide("netvigator-broadband-plans");
+    assert.ok(hkbn && nv);
+    assert.equal(hkbn.seoTitle, HKBN_TITLE);
+    assert.equal(hkbn.h1, HKBN_TITLE);
+    assert.equal(hkbn.title, HKBN_TITLE);
+    assert.equal(nv.seoTitle, NV_TITLE);
+    assert.equal(nv.h1, NV_TITLE);
+    assert.equal(nv.title, NV_TITLE);
+    assert.equal(hkbn.excerpt, hkbn.description);
+    assert.equal(nv.excerpt, nv.description);
+    assert.equal(hkbn.slug.includes("2027"), false);
+    assert.equal(nv.slug.includes("2027"), false);
+
+    const hkbnPlans = carrierBroadbandReferencePlans("hkbn");
+    const nvPlans = carrierBroadbandReferencePlans("netvigator");
+    assert.equal(hkbnPlans.length, 36);
+    assert.equal(nvPlans.length, 18);
+    assert.equal(filterPlans({ cat: "broadband", provider: "hkbn" }).length, 29);
+    assert.equal(filterPlans({ cat: "broadband", provider: "netvigator" }).length, 18);
+    assert.equal(hkbn.body[0]?.matrix?.rows.length, hkbnPlans.length);
+    assert.equal(nv.body[0]?.matrix?.rows.length, nvPlans.length);
+
+    const hkbnOpen = hkbn.opening?.[0]?.text ?? "";
+    const nvOpen = nv.opening?.[0]?.text ?? "";
+    assert.ok([...hkbnOpen].length <= 100);
+    assert.ok([...nvOpen].length <= 100);
+    assert.match(hkbnOpen, /36個香港寬頻家居光纖參考計劃/);
+    assert.match(hkbnOpen, /公屋HK\$0至998、居屋HK\$0至998、私樓HK\$63至998、村屋HK\$229至378/);
+    assert.match(nvOpen, /18個網上行家居光纖參考計劃/);
+    assert.match(nvOpen, /公屋HK\$108至998、居屋HK\$108至998、私樓HK\$108至998、村屋HK\$278至376/);
+
+    const cited = [
+      ["hkbn-ftth-1000-36m-98-sep30", 98, 36, 3],
+      ["hkbn-ftth-1000-24m-98-sep30", 98, 24, 2],
+      ["hkbn-ftth-2x1000-36m-75-intake", 75, 36, 0],
+      ["hkbn-ftth-1000-36m-99-intake", 99, 36, 0],
+      ["hkbn-ftth-2500-24m-149-intake", 149, 24, 0],
+      ["hkbn-ftth-2500-36m-149-intake", 149, 36, 0],
+      ["hkbn-ftth-1000-24m-109", 109, 24, 0],
+      ["hkbn-ftth-2500-36m-178-sep30", 178, 36, 3],
+      ["hkbn-village-2000-24m", 229, 24, 0],
+      ["hkbn-ftth-1000-36m-98", 98, 36, 0],
+      ["hkbn-ftth-2500-24m-149", 149, 24, 0],
+      ["netvigator-ftth-1000-36m-108-wifi7", 108, 36, 0],
+      ["netvigator-ftth-1000-private-36m-118", 108, 36, 0],
+      ["netvigator-ftth-2500-public-36m-158", 158, 36, 0],
+      ["netvigator-ftth-2500-private-36m-176", 178, 36, 0],
+      ["netvigator-ftth-1000-village-24m", 278, 24, 0],
+      ["netvigator-ftth-1000-village-36m", 278, 36, 0],
+      ["netvigator-ftth-2500-village-24m", 376, 24, 0],
+      ["netvigator-ftth-2500-village-36m", 376, 36, 0],
+    ] as const;
+    const joined = `${publicText(hkbn.slug)}\n${publicText(nv.slug)}`;
+    for (const [id, fee, term, waived] of cited) {
+      const plan = getPlan(id);
+      assert.ok(plan, id);
+      assert.equal(plan.monthlyFee, fee, id);
+      assert.equal(plan.contractMonths, term, id);
+      assert.equal(plan.freeMonths, waived, id);
+      assert.match(joined, new RegExp(`/plans/${id}`), id);
+      assert.match(joined, new RegExp(`HK\\$${fee}`), id);
+    }
+    for (const plan of [...hkbnPlans, ...nvPlans]) {
+      assert.match(joined, new RegExp(`/plans/${plan.id}`));
+      assert.match(joined, new RegExp(`HK\\$${plan.monthlyFee}`));
+    }
+
+    const flash36 = getPlan("hkbn-ftth-1000-36m-98-sep30");
+    const flash24 = getPlan("hkbn-ftth-1000-24m-98-sep30");
+    assert.ok(flash36 && flash24);
+    assert.equal(averageFee(flash36), 89.8);
+    assert.equal(averageFee(flash24), 89.8);
+    assert.match(joined, /HK\$98 × 33 ÷ 36/);
+    assert.match(joined, /HK\$98 × 22 ÷ 24/);
+    assert.match(joined, /HK\$89\.8/);
+    assert.match(joined, /89\.833/);
+    assert.equal(joined.includes("89.83"), true);
+    assert.equal(joined.includes("89.83/"), false);
+    assert.match(joined, /HK\$50 × 4 = HK\$200/);
+    assert.equal(flash36.prepaid, "須預繳 HK$200，服務開始計起第 1 至第 4 個月每月回贈 HK$50");
+
+    for (const slug of [hkbn.slug, nv.slug]) {
+      const guide = getGuide(slug);
+      assert.ok(guide);
+      assert.equal(guide.faq?.length, guide.faqEn?.length);
+      for (const item of guide.faq ?? []) {
+        assert.equal(faqAnswer(slug, item.q), item.a, item.q);
+      }
+      const article = guideJsonLd(guide)["@graph"].find((node) => node["@type"] === "Article") as {
+        name: string;
+        headline: string;
+        description: string;
+      };
+      assert.equal(article.name, guide.seoTitle);
+      assert.equal(article.headline, guide.h1);
+      assert.equal(article.description, guide.description);
+      for (const section of guide.body) {
+        const first = section.flow?.find((block) => block.kind === "p");
+        assert.equal(first?.kind, "p");
+        if (first?.kind === "p") {
+          const count = units(first.text);
+          assert.ok(count >= 30 && count <= 60, `${section.heading} ${count}`);
+        }
+      }
+      const lead = units(guide.faqLead ?? "");
+      assert.ok(lead >= 30 && lead <= 60, guide.faqLead);
+      assert.ok(SITEMAP_PAGES.some((page) => page.path === `/guides/${slug}`));
+      assert.equal(guide.plans?.some((item) => item.href.startsWith("/go/")), false);
+      assert.equal(guide.body.some((section) => section.jumps?.some((item) => item.href.startsWith("/go/"))), false);
+    }
+
+    const llms = readFileSync(join(here, "../../public/llms.txt"), "utf8");
+    assert.match(llms, /\/guides\/hkbn-broadband-plans/);
+    assert.match(llms, /\/guides\/netvigator-broadband-plans/);
+    assert.doesNotMatch(llms, /\/guides\/cmhk-broadband-plans|\/guides\/hgc-broadband-plans|\/guides\/icable-broadband-plans/);
+    assert.equal(getGuide("cmhk-broadband-plans"), undefined);
+    assert.equal(getGuide("hgc-broadband-plans"), undefined);
+    assert.equal(getGuide("icable-broadband-plans"), undefined);
+
+    const meta = `${publicText(hkbn.slug)}\n${publicText(nv.slug)}\n${JSON.stringify(guideJsonLd(hkbn))}\n${JSON.stringify(guideJsonLd(nv))}\n${llms}`;
+    for (const phrase of BANNED) {
+      assert.equal(meta.includes(phrase), false, phrase);
+    }
   });
 });

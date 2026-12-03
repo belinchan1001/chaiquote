@@ -1,4 +1,5 @@
 import type { Guide } from "./guides.ts";
+import { CARRIER_PLAN_GUIDES } from "./guide-carrier-plans.ts";
 import {
   FEE_RANGE_ANSWER,
   FEE_RANGE_ANSWER_EN,
@@ -7693,6 +7694,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       },
     ],
   },
+  ...CARRIER_PLAN_GUIDES,
 ];
 
 export const GUIDE_CATEGORY_META = [

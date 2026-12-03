@@ -39,3 +39,5 @@
 - [5G 家居數據上限同公平使用](https://www.chaiquote.hk/guides/home5g-data-cap)
 - [寬頻合約總成本點計](https://www.chaiquote.hk/guides/broadband-total-cost)
 - [香港寬頻同網上行點比](https://www.chaiquote.hk/guides/hkbn-vs-netvigator)
+- [2027 香港寬頻月費比較](https://www.chaiquote.hk/guides/hkbn-broadband-plans)
+- [2027 網上行月費比較](https://www.chaiquote.hk/guides/netvigator-broadband-plans)
