@@ -9,6 +9,7 @@ import {
   estateSeoTitle,
   type EstatePage,
 } from "./estate-pages.ts";
+import { GUIDE_REDIRECTS } from "./guide-redirects.ts";
 import { GUIDES, type Guide } from "./guides.ts";
 import { TECH_NEWS_ARTICLES, TECH_NEWS_CATEGORIES } from "./tech-news.ts";
 import { guideTopicImage } from "./guide-media.ts";
@@ -174,7 +175,8 @@ export const GUIDE_ARTICLE_KEYWORDS: Record<string, string> = {
 
 export const SITEMAP_PAGES: readonly SitemapPage[] = [
   ...STATIC_SITEMAP_PAGES,
-  ...GUIDES.map((guide) => ({
+  // GUIDE_REDIRECTS stay routable and 301. They are not sitemap URLs.
+  ...GUIDES.filter((guide) => !GUIDE_REDIRECTS[guide.slug]).map((guide) => ({
     path: `/guides/${guide.slug}`,
     changefreq: "monthly" as const,
     priority: HUB_GUIDE_SLUGS.has(guide.slug) ? "0.8" : "0.6",
