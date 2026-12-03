@@ -16,6 +16,7 @@ import {
   type AddressHit,
 } from "@/lib/address-search";
 import { useI18n } from "@/lib/i18n";
+import type { Locale } from "@/lib/messages";
 import { cn } from "@/lib/utils";
 
 function highlightName(name: string, query: string): ReactNode {
@@ -63,6 +64,8 @@ export function EstateSuggest({
   placeholder,
   name,
   skipBlockStep = false,
+  presentHits,
+  subtitleFor,
 }: {
   id: string;
   value: string;
@@ -72,6 +75,9 @@ export function EstateSuggest({
   name?: string;
   /** Estate-name and street picks call onSelect immediately. A building row still selects that building. */
   skipBlockStep?: boolean;
+  /** Optional display pass. The estate index uses it to show a parent estate for a hidden block. */
+  presentHits?: (hits: AddressHit[]) => AddressHit[];
+  subtitleFor?: (hit: AddressHit, locale: Locale) => string;
 }) {
   const listId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -88,7 +94,8 @@ export function EstateSuggest({
   const local = localAddressHits(value);
   const query = value.trim();
   const remoteFresh = remoteFor === query;
-  const results = query.length >= 2 && remoteFresh && remote.length ? remote : local;
+  const rawResults = query.length >= 2 && remoteFresh && remote.length ? remote : local;
+  const results = presentHits ? presentHits(rawResults) : rawResults;
   const busy = loading || awaiting || (query.length >= 2 && !remoteFresh);
   const { t, locale } = useI18n();
   const stepBlocks = blockStep ? blockStepHits(blockStep.catalogue, blockStep.gov) : [];
@@ -365,7 +372,10 @@ export function EstateSuggest({
           ) : results.length ? (
             <>
               {results.map((hit, i) => {
-                const subtitle = [addressHitSubtitle(hit, locale) || t("hk"), hit.coverageCheck ? t("coverageCheck") : ""]
+                const subtitle = [
+                  subtitleFor ? subtitleFor(hit, locale) : addressHitSubtitle(hit, locale) || t("hk"),
+                  hit.coverageCheck ? t("coverageCheck") : "",
+                ]
                   .filter(Boolean)
                   .join(" · ");
                 return (
