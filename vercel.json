@@ -80,6 +80,11 @@
       "statusCode": 301
     },
     {
+      "source": "/guides/shop-broadband",
+      "destination": "/guides/business",
+      "statusCode": 301
+    },
+    {
       "source": "/estates/mei-tung-house",
       "destination": "/estates/tung-tau",
       "statusCode": 301
@@ -287,6 +292,16 @@
     {
       "source": "/estates/mun-yan-house",
       "destination": "/estates/hiu-yan-estate",
+      "statusCode": 301
+    },
+    {
+      "source": "/estates/lok-ling-house",
+      "destination": "/estates/lok-ling-hub",
+      "statusCode": 301
+    },
+    {
+      "source": "/estates/shing-yee-residence",
+      "destination": "/estates/lok-ling-hub",
       "statusCode": 301
     },
     {

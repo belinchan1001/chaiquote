@@ -26,11 +26,13 @@ import { ESTATE_COUNT } from "./estate-count.ts";
 import { toTraditional } from "./zh-s2t.ts";
 import {
   HKBN_FLASH_OFFER_ESTATES,
+  HKBN_INTAKE_OFFER_ESTATES,
   HKBN_LPR_FLASH_ESTATES,
   estateUnlocksPlan,
   isHkbnFlashEstate,
   isNewIntakeEstate,
 } from "./estate-new-intake.ts";
+import { estateSelectTarget, getEstatePage, publicHousingBlockRedirects } from "./estate-pages.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -1693,6 +1695,39 @@ describe("HA PRH bulk catalogue blocks", () => {
     assert.equal(relatedBlocks("彩明苑").every((item) => item.housing === "hos"), true);
     assert.equal(estate("彩富閣"), undefined);
     assert.equal(searchEstates("嘉湖山莊1期", 8)[0]?.name, "天水圍嘉湖山莊");
+  });
+});
+
+describe("樂嶺都匯 approved block search", () => {
+  it("keeps 樂嶺樓 and 盛頤居 searchable and opens 樂嶺都匯", () => {
+    for (const name of ["樂嶺樓", "盛頤居"] as const) {
+      assert.equal(searchEstates(name, 8)[0]?.name, name);
+      assert.equal(matchKnownEstate(name)?.name, name);
+      assert.equal(parentEstate(name)?.name, "樂嶺都匯");
+      const row = estate(name);
+      assert.ok(row);
+      assert.deepEqual(estateSelectTarget(row), { kind: "page", slug: "lok-ling-hub" });
+    }
+    assert.equal(getEstatePage("lok-ling-hub")?.estate.name, "樂嶺都匯");
+    assert.equal(getEstatePage("lok-ling-house")?.estate.name, "樂嶺樓");
+    assert.equal(getEstatePage("shing-yee-residence")?.estate.name, "盛頤居");
+    const redirects = new Map(publicHousingBlockRedirects().map((row) => [row.name, row]));
+    assert.equal(redirects.get("樂嶺樓")?.source, "/estates/lok-ling-house");
+    assert.equal(redirects.get("樂嶺樓")?.destination, "/estates/lok-ling-hub");
+    assert.equal(redirects.get("盛頤居")?.source, "/estates/shing-yee-residence");
+    assert.equal(redirects.get("盛頤居")?.destination, "/estates/lok-ling-hub");
+    for (const name of ["樂嶺軒", "樂啟樓", "樂真樓", "漁映樓", "觀龍樓", "康達閣", "康智閣", "善樓"]) {
+      assert.equal(parentEstate(name)?.name, undefined, name);
+      assert.equal(redirects.has(name), false, name);
+    }
+    assert.equal(relatedBlocks("樂嶺都匯").some((item) => item.name === "樂嶺樓"), false);
+    assert.equal(relatedBlocks("樂嶺都匯").some((item) => item.name === "盛頤居"), false);
+    assert.equal(estateUnlocksPlan("樂嶺樓", HKBN_INTAKE_OFFER_ESTATES), true);
+    assert.equal(getEstatePage("the-good-house")?.estate.name, "善樓");
+    assert.equal(getEstatePage("delight-tower")?.estate.name, "樂啟樓");
+    assert.equal(getEstatePage("lok-chun-lau")?.estate.name, "樂真樓");
+    assert.equal(getEstatePage("yue-ying-lau")?.estate.name, "漁映樓");
+    assert.equal(getEstatePage("kwun-lung-lau")?.estate.name, "觀龍樓");
   });
 });
 

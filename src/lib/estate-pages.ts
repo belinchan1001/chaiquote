@@ -1087,12 +1087,17 @@ export type PublicHousingBlockRedirect = {
  * that parent's page. The block name is not used to choose a 邨. The route
  * stays registered, so a missed edge redirect is not a 404. `vercel.json`
  * lists the same paths with status 301.
+ * 盛頤居 is the same kind of block, but the catalogue name ends in 居.
  */
+function isPublicHousingRedirectBlock(name: string): boolean {
+  return /[樓閣]$/.test(name) || name === "盛頤居";
+}
+
 export function publicHousingBlockRedirects(): PublicHousingBlockRedirect[] {
   const rows: PublicHousingBlockRedirect[] = [];
   for (const page of ESTATE_PAGES) {
     if (page.estate.housing !== "public") continue;
-    if (!/[樓閣]$/.test(page.estate.name)) continue;
+    if (!isPublicHousingRedirectBlock(page.estate.name)) continue;
     const parent = parentEstate(page.estate);
     if (!parent) continue;
     if (isIndexableEstatePage(page)) continue;
@@ -1121,6 +1126,11 @@ export function estateCanonicalPath(page: EstatePage): string {
 }
 
 export function estateSelectTarget(estate: Estate): { kind: "page"; slug: string } | { kind: "plans"; estate: string; housing: Housing } {
+  const parent = parentEstate(estate);
+  const parentPage = parent ? PAGE_BY_NAME.get(parent.name) : undefined;
+  if (parentPage && (estate.name === "樂嶺樓" || estate.name === "盛頤居")) {
+    return { kind: "page", slug: parentPage.slug };
+  }
   const page = PAGE_BY_NAME.get(estate.name);
   if (page) return { kind: "page", slug: page.slug };
   return { kind: "plans", estate: estate.name, housing: estate.housing };

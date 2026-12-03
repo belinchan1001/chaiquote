@@ -621,12 +621,33 @@ for (const child of ESTATES) {
   if (firstParent) PARENT_OF_BLOCK.set(child.name, firstParent.estate);
 }
 
+/**
+ * Hub blocks Bill approved on 2026-12-03. Their parent is 樂嶺都匯, which is
+ * not a 邨／苑 name, so the prefix pass above does not attach them.
+ * Only these two names. 樂嶺軒 stays its own 居屋 page. 樂啟樓、樂真樓、
+ * 漁映樓、觀龍樓、康達閣、康智閣 and 善樓 stay unattached.
+ * Not added to RELATED_BLOCKS, so plan unlock still uses each block's own name.
+ */
+const APPROVED_HUB_PARENT_NAME: Record<string, string> = {
+  樂嶺樓: "樂嶺都匯",
+  盛頤居: "樂嶺都匯",
+};
+{
+  const byName = new Map(ESTATES.map((estate) => [estate.name, estate]));
+  for (const [childName, parentName] of Object.entries(APPROVED_HUB_PARENT_NAME)) {
+    const child = byName.get(childName);
+    const parent = byName.get(parentName);
+    if (!child || !parent || PARENT_OF_BLOCK.has(child.name)) continue;
+    PARENT_OF_BLOCK.set(child.name, parent);
+  }
+}
+
 export function relatedBlocks(parent: Estate | string): Estate[] {
   const name = typeof parent === "string" ? parent : parent.name;
   return RELATED_BLOCKS.get(name) ?? [];
 }
 
-/** Parent 邨／苑 for a 樓／閣 row. Undefined when the row is itself a catalogue parent. */
+/** Parent 邨／苑 for a 樓／閣 row, plus the two approved 樂嶺都匯 blocks. Undefined when the row is itself a catalogue parent. */
 export function parentEstate(child: Estate | string): Estate | undefined {
   const name = typeof child === "string" ? child : child.name;
   return PARENT_OF_BLOCK.get(name);

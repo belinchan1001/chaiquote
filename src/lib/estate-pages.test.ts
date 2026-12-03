@@ -784,7 +784,7 @@ describe("public housing block 301s", () => {
   const byName = new Map(redirects.map((row) => [row.name, row]));
 
   it("301s each noindex public 樓／閣 to the parentEstate() page and keeps the route", () => {
-    assert.equal(redirects.length, 1563);
+    assert.equal(redirects.length, 1565);
     const sources = new Set<string>();
     const sourcePaths = new Set(redirects.map((row) => row.source));
     for (const row of redirects) {
@@ -846,6 +846,8 @@ describe("public housing block 301s", () => {
         ["海裕閣", "海富苑", "/estates/hoi-fu-court"],
         ["海韻閣", "海富苑", "/estates/hoi-fu-court"],
         ["海欣閣", "海富苑", "/estates/hoi-fu-court"],
+        ["樂嶺樓", "樂嶺都匯", "/estates/lok-ling-hub"],
+        ["盛頤居", "樂嶺都匯", "/estates/lok-ling-hub"],
       ],
     );
     assert.equal(byName.has("彩楊閣"), false);
@@ -879,6 +881,7 @@ describe("public housing block 301s", () => {
         "/guides/village-cmhk",
         "/guides/village-onsite",
         "/guides/village-5g-test",
+        "/guides/shop-broadband",
         "/((?!.well-known/assetlinks.json$|manifest.webmanifest$).*)",
         "/(.*)",
         "/(.*)",
