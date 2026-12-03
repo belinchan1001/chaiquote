@@ -26,9 +26,9 @@ export type NewIntakeCard = {
 
 /** Owner wording for a private card that has no named project price. */
 export const PRIVATE_NO_PROJECT_PRICE_ZH =
-  "私樓 1000M 參考 HK$88–$109／月起・可預查機房開通及延遲生效期";
+  "私樓 1000M 參考 HK$88–109／月。可預查機房開通及延遲生效期";
 export const PRIVATE_NO_PROJECT_PRICE_EN =
-  "Private 1000M reference from HK$88–$109/month. Ask about equipment-room activation and a deferred start date.";
+  "Private 1000M reference HK$88–109/month. Equipment-room activation and a delayed start can be pre-checked.";
 
 export function isPrivateNoProjectPrice(card: NewIntakeCard): boolean {
   return card.housing === "private" && card.offers.length === 0 && !card.transitional;

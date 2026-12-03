@@ -308,7 +308,7 @@ export const GUIDE_2027: Guide[] = [
         flow: [
           {
             kind: "p",
-            text: "唔想逐間電訊商官網翻細字嘅話，可以先喺齊Quote 按樓類篩選。現網首頁顯示，站內可以一次過睇 **8 間電訊商、204 個參考計劃同 3,732 個屋苑**。目錄有兩種讀法：首頁計數同公開可篩選數未必相同。經本站查詢或轉介申請唔會另收費；營運方或會就部分轉介獲得報酬，細節見頁尾。你亦可撳下面 WhatsApp，話我哋知住址樓類同到期或入伙月份，幫你核對而家目錄入面嘅參考計劃。",
+            text: "唔想逐間電訊商官網翻細字嘅話，可以先喺齊Quote 按樓類篩選。現網首頁顯示，站內可以一次過睇 **8 間電訊商、209 個參考計劃同 3,732 個屋苑**。目錄有兩種讀法：209 係計劃表總數，196 個可公開篩選。經本站查詢或轉介申請唔會另收費；營運方或會就部分轉介獲得報酬，細節見頁尾。你亦可撳下面 WhatsApp，話我哋知住址樓類同到期或入伙月份，幫你核對而家目錄入面嘅參考計劃。",
           },
           {
             kind: "ul",
@@ -589,7 +589,7 @@ export const GUIDE_2027: Guide[] = [
       {
         heading: "Check coverage and the listed plans",
         paragraphs: [
-          "On 29 November 2026 the homepage showed **8 carriers, 204 reference plans and 3,732 estates**. The catalogue can be counted more than one way (the homepage count and the number of plans you can filter are not always the same). Recount before you cite it. That sentence records what the homepage showed. It is not a full-table verification. Enquiries and referred applications through this site are not charged an extra fee; the operator may receive remuneration for some referrals. Details are in the footer.",
+          "On 29 November 2026 the homepage showed **8 carriers, 204 reference plans and 3,732 estates**. The catalogue now lists 209 reference plans, of which 196 are publicly listable, and 3,732 estates. The catalogue can be counted more than one way: 209 is the plan-table total, and 196 is the publicly listable count. That 29 November sentence records what the homepage showed then. It is not a full-table verification. Enquiries and referred applications through this site are not charged an extra fee; the operator may receive remuneration for some referrals. Details are in the footer.",
           "Home or village: send the estate or village, the housing type, and the month the contract ends or you move in. 5G home or mobile: send the district, whether you need a router, and the term you want to compare. Admin fees apply only where the mobile plan says so.",
           "[Open WhatsApp 6309 9966](https://wa.me/85263099966?text=%E4%BD%A0%E5%A5%BD%E9%BD%8AQuote%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A22027%E9%9B%BB%E8%A8%8A%E6%9C%88%E8%B2%BB%E6%AF%94%E8%BC%83%EF%BC%9A%E3%80%90%E5%B1%8B%E8%8B%91%EF%BC%8F%E5%9C%B0%E5%8D%80%EF%BC%8B%E6%A8%93%E9%A1%9E%E3%80%91%EF%BC%8C%E9%A0%90%E8%A8%88%E3%80%90%E6%9C%88%E4%BB%BD%E3%80%91%E6%9C%8D%E5%8B%99%E5%88%B0%E6%9C%9F%EF%BC%8F%E5%85%A5%E4%BC%99%E3%80%82) (email: info@chaiquote.hk).",
         ],

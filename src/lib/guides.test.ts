@@ -1701,8 +1701,12 @@ describe("internal editorial notes stay off cleaned Chinese guide copy", () => {
     const early = getGuide("early-termination");
     assert.ok(hub && intake && home5g && year && early);
     const hubText = chinesePublicText(hub.slug);
-    assert.match(hubText, /現網首頁顯示，站內可以一次過睇 \*\*8 間電訊商、204 個參考計劃同 3,732 個屋苑\*\*/);
-    assert.match(hubText, /目錄有兩種讀法：首頁計數同公開可篩選數未必相同/);
+    assert.match(hubText, /現網首頁顯示，站內可以一次過睇 \*\*8 間電訊商、209 個參考計劃同 3,732 個屋苑\*\*/);
+    assert.match(hubText, /目錄有兩種讀法：209 係計劃表總數，196 個可公開篩選/);
+    assert.doesNotMatch(hubText, /204 個參考計劃/);
+    const hubEn = JSON.stringify(hub.bodyEn);
+    assert.match(hubEn, /On 29 November 2026 the homepage showed \*\*8 carriers, 204 reference plans and 3,732 estates\*\*/);
+    assert.match(hubEn, /The catalogue now lists 209 reference plans, of which 196 are publicly listable/);
     assert.match(hubText, /現網首頁顯示 3,732 個屋苑/);
     assert.doesNotMatch(hubText, /2026-11-30/);
     assert.doesNotMatch(hubText, /195 個公開參考計劃/);
@@ -1737,7 +1741,7 @@ describe("internal editorial notes stay off cleaned Chinese guide copy", () => {
       home5g.body.find((section) => section.heading === "2027 格價時要分清嘅幾件事")?.paragraphs.includes(method),
       false,
     );
-    assert.match(chinesePublicText(home5g.slug), /見\[村屋光纖點算\]\(\/guides\/village\)/);
+    assert.match(chinesePublicText(home5g.slug), /見 \[村屋光纖點算\]\(\/guides\/village\)/);
     assert.match(chinesePublicText(home5g.slug), /系列總樞紐見 \[2027 香港電訊及寬頻月費比較\]/);
     assert.equal(
       home5g.body.at(-1)?.paragraphs.at(-1),

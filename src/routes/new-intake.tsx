@@ -22,7 +22,7 @@ import { cn } from "@/lib/utils";
 const HEADING = "新入伙屋苑寬頻：有冇指定優惠？";
 const HEADING_EN = "New move-in estate broadband: is there a named offer?";
 const TITLE =
-  "2026–2027 新入伙屋苑寬頻優惠｜公屋居屋$75起・私樓及簡約公屋覆蓋查詢｜齊Quote";
+  "2026–2027 新入伙屋苑寬頻優惠｜公屋、居屋、私樓及簡約公屋覆蓋查詢｜齊Quote";
 const DESCRIPTION =
   "呢頁幫你對近年入伙或者即將入伙嘅屋苑，有冇指定新入伙優惠。指定新入伙計劃只適用於電訊商名單內嘅新入伙屋苑，其他普通屋苑唔可以用呢啲指定計劃。";
 const FAQ_HEADING = "指定新入伙屋苑優惠常見問題";

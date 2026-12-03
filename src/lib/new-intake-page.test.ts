@@ -248,7 +248,7 @@ describe("new intake landing", () => {
     assert.match(page, /const HEADING = "新入伙屋苑寬頻：有冇指定優惠？"/);
     assert.match(
       page,
-      /const TITLE =\n  "2026–2027 新入伙屋苑寬頻優惠｜公屋居屋\$75起・私樓及簡約公屋覆蓋查詢｜齊Quote";/,
+      /const TITLE =\n  "2026–2027 新入伙屋苑寬頻優惠｜公屋、居屋、私樓及簡約公屋覆蓋查詢｜齊Quote";/,
     );
     assert.match(page, /簡約公屋／過渡屋/);
     assert.match(page, /card\.simplePublic \|\| card\.transitional/);
@@ -311,7 +311,7 @@ describe("new intake landing", () => {
     assert.match(intakePage, /本頁列 145 個新入伙屋苑，其中 44 個有指定新入伙計劃。/);
     assert.equal(
       PRIVATE_NO_PROJECT_PRICE_ZH,
-      "私樓 1000M 參考 HK$88–$109／月起・可預查機房開通及延遲生效期",
+      "私樓 1000M 參考 HK$88–109／月。可預查機房開通及延遲生效期",
     );
     for (const card of privateCards) {
       assert.equal(card.offers.length, 0, card.name);
