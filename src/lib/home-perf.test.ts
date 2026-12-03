@@ -110,12 +110,10 @@ describe("homepage first-load images", () => {
     assert.match(estatePage, /isIndexableEstatePage/);
     assert.match(estatePage, /noindex,follow/);
     assert.doesNotMatch(dir, /showCards|openDistricts/);
-    assert.match(dir, /LINKED_INDEXABLE_ESTATE_PAGES/);
-    assert.match(dir, /指定屋苑計劃/);
-    assert.match(dir, /const collapseGroups = !compact\(estate\) && !activeDistrict && !newIntakeFilter/);
-    assert.match(dir, /return collapseGroups \? \(/);
+    assert.match(dir, /DedicatedEstateAnchors/);
     assert.match(dir, /<details/);
     assert.match(dir, /href=\{\`\/estates\/\$\{page\.slug\}\`\}/);
+    assert.doesNotMatch(dir, /2026-10-27|3730/);
   });
 
   it("keeps the trial-period paper tokens and unclamped category blurbs", () => {
