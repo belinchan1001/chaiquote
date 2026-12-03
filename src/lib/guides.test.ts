@@ -2031,9 +2031,11 @@ describe("HKBN and Netvigator evergreen plan guides", () => {
     assert.equal(nv.body[0]?.matrix?.rows.length, nvPlans.length);
     assert.equal(
       hkbn.opening?.[0]?.text,
-      "指定新入伙公居屋 HK$75／月起、一般公居屋及私樓 HK$98／月起、特選村屋 HK$229／月起",
+      "指定新入伙公居屋牌面 HK$75／月，一般公居屋及私樓牌面 HK$98／月，特選村屋牌面 HK$229／月",
     );
     assert.match(hkbn.description, /本頁引用 34 個參考計劃/);
+    assert.match(hkbn.description, /指定新入伙公居屋牌面 HK\$75／月，一般公居屋及私樓牌面 HK\$98／月，特選村屋牌面 HK\$229／月/);
+    assert.doesNotMatch(publicText(hkbn.slug), /／月起|本頁起步|from HK\$\d+\/month/);
     assert.doesNotMatch(publicText(hkbn.slug), /HK\$0|HK\$63|(?<![\d])\$0(?!\d)|(?<![\d])\$63(?!\d)/);
 
     const hkbnOpen = hkbn.opening?.[0]?.text ?? "";

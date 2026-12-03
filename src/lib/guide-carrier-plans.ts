@@ -258,7 +258,7 @@ const nv10000 = must("netvigator-ftth-10000");
 
 const hkbnCount = hkbnCited.length;
 const nvCount = nvPlans.length;
-const HKBN_START_LINE = `指定新入伙公居屋 HK$${intake75.monthlyFee}／月起、一般公居屋及私樓 HK$${dual98.monthlyFee}／月起、特選村屋 HK$${village229.monthlyFee}／月起`;
+const HKBN_START_LINE = `指定新入伙公居屋牌面 HK$${intake75.monthlyFee}／月，一般公居屋及私樓牌面 HK$${dual98.monthlyFee}／月，特選村屋牌面 HK$${village229.monthlyFee}／月`;
 const nvOpen = catalogueSentence(nvPlans, "網上行");
 
 const DISCLAIMER_ZH =
@@ -341,7 +341,7 @@ function hkbnBody(): GuideSection[] {
       },
       {
         kind: "p",
-        text: `呢個跨度只係下面呢幾張卡嘅牌面。本頁起步係：${HKBN_START_LINE}。`,
+        text: `呢個跨度只係下面呢幾張卡嘅牌面。${HKBN_START_LINE}。`,
       },
       {
         kind: "ul",
@@ -1026,8 +1026,8 @@ export const CARRIER_PLAN_GUIDES: Guide[] = [
     excerpt: hkbnDescription,
     titleEn: "2027 HKBN monthly fees: 1000M, dual 1000M and 2500M terms",
     h1En: "2027 HKBN monthly fees: 1000M, dual 1000M and 2500M terms",
-    excerptEn: `HKBN home fibre is split by public housing, HOS, private buildings and village houses. This page cites ${hkbnCount} reference plans. New-intake public housing and HOS from HK$${intake75.monthlyFee}/month, general public housing, HOS and private from HK$${dual98.monthlyFee}/month, selected village from HK$${village229.monthlyFee}/month. The HK$${flash36.monthlyFee} flash price requires successful registration by 15 December 2026. Use the plan card.`,
-    descriptionEn: `HKBN home fibre is split by public housing, HOS, private buildings and village houses. This page cites ${hkbnCount} reference plans. New-intake public housing and HOS from HK$${intake75.monthlyFee}/month, general public housing, HOS and private from HK$${dual98.monthlyFee}/month, selected village from HK$${village229.monthlyFee}/month. The HK$${flash36.monthlyFee} flash price requires successful registration by 15 December 2026. Use the plan card.`,
+    excerptEn: `HKBN home fibre is split by public housing, HOS, private buildings and village houses. This page cites ${hkbnCount} reference plans. New-intake public housing and HOS are labelled HK$${intake75.monthlyFee}/month, general public housing, HOS and private are labelled HK$${dual98.monthlyFee}/month, and selected village is labelled HK$${village229.monthlyFee}/month. The HK$${flash36.monthlyFee} flash price requires successful registration by 15 December 2026. Use the plan card.`,
+    descriptionEn: `HKBN home fibre is split by public housing, HOS, private buildings and village houses. This page cites ${hkbnCount} reference plans. New-intake public housing and HOS are labelled HK$${intake75.monthlyFee}/month, general public housing, HOS and private are labelled HK$${dual98.monthlyFee}/month, and selected village is labelled HK$${village229.monthlyFee}/month. The HK$${flash36.monthlyFee} flash price requires successful registration by 15 December 2026. Use the plan card.`,
     published: UPDATED,
     modified: UPDATED,
     plansOnlyCta: true,
@@ -1057,7 +1057,7 @@ export const CARRIER_PLAN_GUIDES: Guide[] = [
     ],
     openingEn: [
       {
-        text: `New-intake public housing and HOS from HK$${intake75.monthlyFee}/month, general public housing, HOS and private from HK$${dual98.monthlyFee}/month, selected village from HK$${village229.monthlyFee}/month.`,
+        text: `New-intake public housing and HOS are labelled HK$${intake75.monthlyFee}/month. General public housing, HOS and private are labelled HK$${dual98.monthlyFee}/month. Selected village is labelled HK$${village229.monthlyFee}/month.`,
       },
       {
         text: `This page cites ${hkbnCount} HKBN home-fibre reference plans. The public filter with no estate shows ${hkbnListed}; the other ${hkbnCount - hkbnListed} need a named estate or the new-intake list. Speeds run from 1000M to 10000M, so this is not one 1000M price.`,
