@@ -52,6 +52,7 @@ import {
   serviceTypeLabel,
   targetLabel,
   targetOptions,
+  targetOptionsForPlans,
 } from "@/lib/port-in";
 import type { MessageKey } from "@/lib/messages";
 
@@ -136,8 +137,6 @@ function PlansPage() {
       search.exclude ||
       preferred.length > 0 ||
       search.expiry ||
-      search.intake ||
-      search.housing === "hos" ||
       search.q ||
       search.saved ||
       (search.sort && search.sort !== "fee") ||
@@ -415,6 +414,9 @@ function PlansPage() {
       { id: "private", label: "housingPrivate" },
       { id: "village", label: "housingVillage" },
     ];
+    if (search.cat === "broadband") {
+      housingIds.splice(1, 0, { id: "hos", label: "housingHos" });
+    }
     for (const item of housingIds) {
       const selected = search.housing === item.id;
       scenarioChips.push({
@@ -425,6 +427,13 @@ function PlansPage() {
       });
     }
     if (search.cat === "broadband") {
+      const intakeOn = Boolean(search.intake);
+      scenarioChips.push({
+        key: "intake",
+        label: t("navNewIntake"),
+        selected: intakeOn,
+        search: scenarioSearch({ intake: intakeOn ? undefined : true }),
+      });
       const selected = Boolean(search.esports);
       scenarioChips.push({
         key: "esports",
@@ -666,6 +675,10 @@ function PlansPage() {
           <div className="mt-3 space-y-4">
             <IntakeFields
               cat={search.cat}
+              targetChoices={targetOptionsForPlans(
+                search.cat,
+                filterPlans({ ...search, provider: undefined, providers: undefined }, saved),
+              )}
               housing={search.housing ?? ""}
               onHousing={(id) => applyIntake({ housing: id })}
               current={intake.current}

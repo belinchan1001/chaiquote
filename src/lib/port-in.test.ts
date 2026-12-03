@@ -1,5 +1,8 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { filterPlans } from "./plan-filter.ts";
 import {
   addressRequired,
@@ -15,10 +18,13 @@ import {
   resolveTargetProvider,
   resolveTargetProviders,
   targetOptions,
+  targetOptionsForPlans,
   togglePreferredTarget,
   toPortInSearch,
 } from "./port-in.ts";
 import { compactSearch, parsePlansSearch, readPlansSearch, rememberPlansSearch } from "./search.ts";
+
+const here = dirname(fileURLToPath(import.meta.url));
 
 describe("port-in intake", () => {
   it("requires an address only for fibre", () => {
@@ -154,6 +160,39 @@ describe("port-in intake", () => {
     assert.equal(parsed.expiry, "1m");
     assert.equal(parsed.esports, true);
     assert.equal(parsed.exclude, "hkbn");
+  });
+
+  it("lists only carriers that have a visible card in the current result set", () => {
+    const business = filterPlans({ cat: "business" });
+    const shown = targetOptionsForPlans("business", business).map((item) => item.id);
+    const present = new Set(business.map((plan) => plan.providerId));
+    assert.equal(shown[0], "all");
+    assert.equal(shown.includes("smartone"), false);
+    assert.equal(shown.includes("cmhk"), false);
+    assert.equal(present.has("hkbn"), true);
+    assert.equal(present.has("netvigator"), true);
+    for (const id of shown) {
+      if (id === "all") continue;
+      assert.equal(present.has(id), true, id);
+    }
+    assert.equal(shown.includes("hkbn"), true);
+    assert.equal(shown.includes("netvigator"), true);
+
+    const tenGig = filterPlans({ cat: "business", speed: 10000 });
+    const fast = targetOptionsForPlans("business", tenGig).map((item) => item.id);
+    assert.equal(fast.includes("hgc"), false);
+    assert.equal(fast.includes("hkbn"), tenGig.some((plan) => plan.providerId === "hkbn"));
+    assert.equal(fast.includes("smartone"), false);
+
+    const page = readFileSync(join(here, "../routes/plans.tsx"), "utf8");
+    assert.match(page, /id: "hos", label: "housingHos"/);
+    assert.match(page, /label: t\("navNewIntake"\)/);
+    assert.match(page, /intake: intakeOn \? undefined : true/);
+    assert.match(page, /targetOptionsForPlans\(\s*search\.cat,/);
+    assert.match(page, /provider: undefined, providers: undefined/);
+    assert.doesNotMatch(page, /最平|最抵|月起/);
+    const fields = readFileSync(join(here, "../components/intake-fields.tsx"), "utf8");
+    assert.match(fields, /targetChoicesOverride \?\? targetOptions\(cat\)/);
   });
 
   it("uses category-specific current-provider lists and business dedicated speed", () => {

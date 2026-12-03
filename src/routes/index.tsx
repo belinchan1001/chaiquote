@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { lazy } from "react";
+import { lazy, type ComponentType } from "react";
 import { ArrowRight } from "lucide-react";
 import { ServiceSearch } from "@/components/service-search";
 import { ESTATE_COUNT } from "@/lib/estate-count";
@@ -17,16 +17,24 @@ import { LazyIsland } from "@/lib/lazy-island";
 const HOME_PROVIDER_COUNT = 8;
 
 const SearchPanel = lazy(() =>
-  import("@/components/search-panel").then((mod) => ({ default: mod.SearchPanel })),
+  import("@/components/search-panel")
+    .then((mod) => ({ default: mod.SearchPanel }))
+    .catch(() => ({ default: () => null })) as Promise<{ default: ComponentType<any> }>,
 );
 const HomeBestPicks = lazy(() =>
-  import("@/components/home-best-picks").then((mod) => ({ default: mod.HomeBestPicks })),
+  import("@/components/home-best-picks")
+    .then((mod) => ({ default: mod.HomeBestPicks }))
+    .catch(() => ({ default: () => null })) as Promise<{ default: ComponentType<any> }>,
 );
 const HomeFeatured = lazy(() =>
-  import("@/components/home-featured").then((mod) => ({ default: mod.HomeFeatured })),
+  import("@/components/home-featured")
+    .then((mod) => ({ default: mod.HomeFeatured }))
+    .catch(() => ({ default: () => null })) as Promise<{ default: ComponentType<any> }>,
 );
 const HomeNewsRail = lazy(() =>
-  import("@/components/home-news-rail").then((mod) => ({ default: mod.HomeNewsRail })),
+  import("@/components/home-news-rail")
+    .then((mod) => ({ default: mod.HomeNewsRail }))
+    .catch(() => ({ default: () => null })) as Promise<{ default: ComponentType<any> }>,
 );
 
 export const Route = createFileRoute("/")({

@@ -12,6 +12,7 @@ import {
   excludeProvider,
   isTargetConflict,
   targetOptions,
+  targetOptionsForPlans,
   togglePreferredTarget,
   type BusinessSpeedId,
   type CurrentId,
@@ -102,6 +103,7 @@ export function IntakeFields({
   currentError,
   extraHousing,
   jelly = false,
+  targetChoices: targetChoicesOverride,
 }: {
   cat: Category;
   housing: string;
@@ -123,13 +125,15 @@ export function IntakeFields({
   currentError?: string;
   extraHousing?: ReactNode;
   jelly?: boolean;
+  /** Carriers to show. When omitted, the full category list is used. */
+  targetChoices?: ReturnType<typeof targetOptionsForPlans>;
 }) {
   const { t, tx, locale, providerName } = useI18n();
   const chip = (id: string, label: string) => filterChipText(id, label, locale, providerName, tx);
   const showHousing = cat === "broadband" || cat === "home5g";
   const providerChoices = currentOptions(cat);
-  const targetChoices = targetOptions(cat);
-  const targetOrder = targetChoices.map((option) => option.id);
+  const targetChoices = targetChoicesOverride ?? targetOptions(cat);
+  const targetOrder = targetOptions(cat).map((option) => option.id);
 
   return (
     <>

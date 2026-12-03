@@ -40,6 +40,12 @@ export function isChunkLoadError(error: unknown): boolean {
 /**
  * Optional widgets. A missing chunk hides that widget. It must not reload the
  * document: a reload is what replaces the page and can surface the error title.
+ *
+ * The island boundary is not enough on its own. React.lazy rethrows a rejected
+ * dynamic import, React reports that from SSR `onError`, and a crawler waiting
+ * on the full stream can be left with the raw "Failed to fetch dynamically
+ * imported module" text. Each of these imports must `.catch` to an empty
+ * component so the rejection never becomes that error.
  */
 const NON_CORE_WIDGET_CHUNKS = [
   "compare-bar",
@@ -47,6 +53,8 @@ const NON_CORE_WIDGET_CHUNKS = [
   "ai-staff",
   "first-visit-tour",
   "home-news-rail",
+  "housing-guess",
+  "estate-suggest",
 ] as const;
 
 export function isNonCoreWidgetChunk(error: unknown): boolean {
