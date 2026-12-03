@@ -533,10 +533,13 @@ describe("estate SEO pages", () => {
     assert.equal(zero.install, "豁免安裝費");
     assert.equal(zero.prepaid, undefined);
     assert.match(zero.limits ?? "", /不須預繳 HK\$780/);
+    assert.ok(zero.perks.includes("送 myTV SUPER 智能電視版 12 個月"));
     assert.ok(zero.perks.includes("名額有限"));
     assert.ok(zero.onlyEstates?.includes("長沙灣邨"));
     assert.ok(zero.onlyEstates?.includes("白田邨"));
     assert.ok(zero.onlyEstates?.includes("彩頤居"));
+    assert.ok(zero.onlyEstates?.includes("天恩邨"));
+    assert.ok(zero.onlyEstates?.includes("榮昌邨"));
     assert.equal(giga.onlyEstates?.includes("白田邨"), false);
     assert.equal(giga.onlyEstates?.includes("彩頤居"), true);
     assert.equal(giga.monthlyFee, 148);
@@ -567,6 +570,11 @@ describe("estate SEO pages", () => {
     assert.equal(kamFai.includes(zero.id), true);
     const cheerful = filterPlans({ cat: "broadband", housing: "hos", estate: "彩頤居" }).map((plan) => plan.id);
     assert.equal(cheerful.includes(zero.id), true);
+    const tinYan = filterPlans({ cat: "broadband", housing: "public", estate: "天恩邨" }).map((plan) => plan.id);
+    assert.equal(tinYan.includes(zero.id), true);
+    assert.equal(tinYan.includes(giga.id), false);
+    const wingCheong = filterPlans({ cat: "broadband", housing: "public", estate: "榮昌邨" }).map((plan) => plan.id);
+    assert.equal(wingCheong.includes(zero.id), true);
     const elsewhere = filterPlans({ cat: "broadband", housing: "public", estate: "天耀邨" }).map((plan) => plan.id);
     assert.equal(elsewhere.includes(zero.id), false);
     const cheung = estatePlans(ESTATES.find((item) => item.name === "長沙灣邨")!);

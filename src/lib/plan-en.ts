@@ -13,8 +13,11 @@ const EXACT: Record<string, string> = {
     "Selected new-move-in estates only. Install first, activate later (up to 365 days). Coverage and install dates are confirmed by the carrier.",
   "僅適用於指定屋苑。須繳付安裝費。實際覆蓋同安裝期以電訊商確認為準。":
     "Selected estates only. Installation fee applies. Coverage and install dates are confirmed by the carrier.",
-  "僅適用於指定屋苑。24 個月月費 HK$0，豁免安裝費，不須預繳 HK$780。名額有限。實際覆蓋同安裝期以電訊商確認為準。":
-    "Selected estates only. HK$0 for 24 months, installation waived, and no HK$780 prepayment. Quota is limited. Coverage and install dates are confirmed by the carrier.",
+  "僅適用於指定屋苑。24 個月月費 HK$0，豁免安裝費，不須預繳 HK$780。送 myTV SUPER 智能電視版 12 個月。名額有限。實際覆蓋同安裝期以電訊商確認為準。":
+    "Selected estates only. HK$0 for 24 months, installation waived, and no HK$780 prepayment. Includes 12 months of myTV SUPER smart-TV pack. Quota is limited. Coverage and install dates are confirmed by the carrier.",
+  "1000M 獨立光纖（24 個月）送 myTV SUPER 智能電視版一年":
+    "1000M dedicated fibre (24 months) with 12 months of myTV SUPER smart-TV pack",
+  "送 myTV SUPER 智能電視版 12 個月": "12 months of myTV SUPER smart-TV pack",
   "僅適用於指定屋苑。本計劃為自動續約。可選擇延遲服務生效日（最長 365 日）。實際覆蓋同安裝期以電訊商確認為準。":
     "Selected estates only. This plan auto-renews. Service start can be deferred up to 365 days. Coverage and install dates are confirmed by the carrier.",
   "僅適用於指定屋苑。本計劃為自動續約。免 3 個月月費。實際覆蓋同安裝期以電訊商確認為準。":

@@ -107,7 +107,7 @@ const LIMITS_HGC_VILLAGE =
   "僅適用於指定村屋地址。馬灣或若干指定村落未必享有額外特別優惠，詳情請向當值銷售員查詢。不適用於公屋、居屋及私人樓宇。實際覆蓋須核對門牌。";
 const LIMITS_ICABLE_FTTH_NO_VILLAGE = "適用於公屋、居屋及私人樓宇。不適用於村屋。";
 const LIMITS_HKBN_FLASH =
-  "僅適用於指定屋苑。24 個月月費 HK$0，豁免安裝費，不須預繳 HK$780。名額有限。實際覆蓋同安裝期以電訊商確認為準。";
+  "僅適用於指定屋苑。24 個月月費 HK$0，豁免安裝費，不須預繳 HK$780。送 myTV SUPER 智能電視版 12 個月。名額有限。實際覆蓋同安裝期以電訊商確認為準。";
 const LIMITS_HKBN_FLASH_2500 =
   "僅適用於指定屋苑。本計劃為自動續約。可選擇延遲服務生效日（最長 365 日）。實際覆蓋同安裝期以電訊商確認為準。";
 const LIMITS_HKBN_FLASH_63 =
@@ -1749,7 +1749,7 @@ export const PLANS: Plan[] = [
     id: "hkbn-ftth-1000-24m-0-flash",
     providerId: "hkbn",
     category: "broadband",
-    name: "1000M 光纖（24 個月）",
+    name: "1000M 獨立光纖（24 個月）送 myTV SUPER 智能電視版一年",
     monthlyFee: 0,
     freeMonths: 0,
     contractMonths: 24,
@@ -1757,7 +1757,7 @@ export const PLANS: Plan[] = [
     install: "豁免安裝費",
     housing: ["public", "hos"],
     network: "光纖入屋",
-    perks: ["名額有限", "指定屋苑專享"],
+    perks: ["送 myTV SUPER 智能電視版 12 個月", "名額有限", "指定屋苑專享"],
     limits: LIMITS_HKBN_FLASH,
     quotePick: true,
     latestOffer: true,

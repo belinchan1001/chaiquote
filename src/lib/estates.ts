@@ -46,6 +46,7 @@ const RAW = `
 順安邨|順安,Shun On,Shun On Estate|觀塘|public
 牛頭角上邨|牛頭角上,Upper Ngau Tau Kok,Upper Ngau Tau Kok Estate|觀塘|public
 牛頭角下邨|牛頭角下,Lower Ngau Tau Kok,Lower Ngau Tau Kok Estate|觀塘|public
+雲漢邨|雲漢,Wan Hon,Wan Hon Estate|觀塘|public
 彩霞邨|彩霞,Choi Ha,Choi Ha Estate|觀塘|public
 啟業邨|啟業,Kai Yip,Kai Yip Estate|觀塘|public
 坪石邨|坪石,Ping Shek,Ping Shek Estate|觀塘|public
@@ -98,6 +99,7 @@ const RAW = `
 樂泰樓|Lok Tai House,樂富邨樂泰樓|黃大仙|public
 彩雲邨|彩雲,彩雲一邨,彩雲二邨,Choi Wan,Choi Wan Estate|黃大仙|public
 橫頭磡邨|橫頭磡,Wang Tau Hom,Wang Tau Hom Estate|黃大仙|public
+慈正邨|慈正,Tsz Ching,Tsz Ching Estate|黃大仙|public
 石硤尾邨|石硤尾,Shek Kip Mei,Shek Kip Mei Estate|深水埗|public
 白田邨|白田,Pak Tin,Pak Tin Estate|深水埗|public
 李鄭屋邨|李鄭屋,Lei Cheng Uk,Lei Cheng Uk Estate|深水埗|public
@@ -108,6 +110,8 @@ const RAW = `
 海麗邨|海麗,Hoi Lai,Hoi Lai Estate|深水埗|public
 海達邨|海達,Hoi Tat,Hoi Tat Estate|深水埗|public
 富昌邨|富昌,Fu Cheong,Fu Cheong Estate|深水埗|public
+榮昌邨|榮昌,Wing Cheong,Wing Cheong Estate|深水埗|public
+幸福邨|幸福,Fortune,Fortune Estate|深水埗|public
 元州邨|元州,Un Chau,Un Chau Estate|深水埗|public
 紅磡邨|紅磡,Hung Hom Estate|九龍城|public
 何文田邨|何文田,Ho Man Tin Estate|九龍城|public
@@ -267,6 +271,7 @@ const RAW = `
 粉嶺中心|粉嶺中心,Fanling Centre|北區|private
 華明邨|華明,Wah Ming,Wah Ming Estate|北區|public
 祥華邨|祥華,Cheung Wah,Cheung Wah Estate|北區|public
+祥龍圍邨|祥龍圍,Cheung Lung Wai,Cheung Lung Wai Estate|北區|public
 嘉福邨|嘉福,Ka Fuk,Ka Fuk Estate|北區|public
 清河邨|清河,Ching Ho,Ching Ho Estate|北區|public
 天平邨|天平,Tin Ping,Tin Ping Estate|北區|public

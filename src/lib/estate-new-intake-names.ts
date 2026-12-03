@@ -247,8 +247,25 @@ export const HKBN_FLASH_OFFER_ESTATES = [
   "啟福居",
 ] as const;
 
-/** $0 / 24-month HKBN fibre. The flash list, plus 白田邨 and 彩頤居. */
-export const HKBN_ZERO_FEE_ESTATES = [...HKBN_FLASH_OFFER_ESTATES, "白田邨", "彩頤居"] as const;
+/** $0 / 24-month HKBN fibre. The flash list, 白田邨, 彩頤居, and the 2026-12-02 additions. */
+export const HKBN_ZERO_FEE_ESTATES = [
+  ...HKBN_FLASH_OFFER_ESTATES,
+  "白田邨",
+  "彩頤居",
+  "榮昌邨",
+  "愛東邨",
+  "富昌邨",
+  "幸福邨",
+  "牛頭角上邨",
+  "何文田邨",
+  "石硤尾邨",
+  "雲漢邨",
+  "啟業邨",
+  "慈正邨",
+  "石籬邨",
+  "祥龍圍邨",
+  "天恩邨",
+] as const;
 
 /** HKBN flash fibre for listed LPR estates (public / HOS / private). */
 export const HKBN_LPR_FLASH_ESTATES = [
