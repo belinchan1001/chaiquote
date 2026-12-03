@@ -85,7 +85,7 @@ export const GUIDE_2027: Guide[] = [
         flow: [
           {
             kind: "p",
-            text: "香港電訊市場並無全港劃一價目表。同一速度嘅寬頻，要先分**樓宇類別（公屋、居屋、私樓、村屋）**同**合約長度（24 至 48 個月）**。樓類或合約期唔同時，牌面月費合計可以相差幾千元，但牌面合計唔等於合約期內真實總開支。本頁係 2027 系列總樞紐。[2026 家居寬頻 1000M 六大電訊表](/guides/home-broadband-2026) 仍然係六大電訊 1000M 牌面月費快照，兩頁分開睇。",
+            text: "香港電訊市場並無全港劃一價目表。同一速度嘅寬頻，要先分**樓宇類別（公屋、居屋、私樓、村屋）**同**合約長度（24 至 48 個月）**。樓類或合約期唔同時，牌面月費合計可以相差幾千元，但牌面合計唔等於合約期內真實總開支。本頁係 2027 系列總樞紐。[2026 家居寬頻 1000M 六大電訊表](/guides/home-broadband-2026) 仍然係六大電訊 1000M 牌面月費快照。",
           },
           {
             kind: "ul",
@@ -331,7 +331,7 @@ export const GUIDE_2027: Guide[] = [
             kind: "ul",
             items: [
               "[寬頻合約總成本點計](/guides/broadband-total-cost)",
-              "[香港光纖點揀](/guides/fiber) ｜ [2026 家居寬頻 1000M 六大電訊表](/guides/home-broadband-2026)。《2026 家居寬頻 1000M 六大電訊表》係年份快照，本頁係 2027 系列總樞紐，兩頁分開。",
+              "[香港光纖點揀](/guides/fiber) ｜ [2026 家居寬頻 1000M 六大電訊表](/guides/home-broadband-2026)。《2026 家居寬頻 1000M 六大電訊表》係年份快照，本頁係 2027 系列總樞紐。",
               "[公屋／居屋 1000M 參考月費](/guides/public-hos-fees) ｜ [公屋同居屋有咩分別](/guides/public-vs-hos) ｜ [私樓 1000M 參考月費](/guides/private-1000-fees)",
               "[1000M 同 2500M 點揀](/guides/1000m-or-2500m)",
               "[村屋光纖點算](/guides/village)",
@@ -399,7 +399,7 @@ export const GUIDE_2027: Guide[] = [
           { kind: "p", text: METHOD_EN },
           {
             kind: "p",
-            text: "Hong Kong telecoms has no territory-wide price list. The same speed can differ by housing type (public, HOS, private, village) and by contract length (often 24 to 48 months). Labelled-fee totals can differ by thousands of dollars when the housing type or the term differs, but a labelled-fee total is not the true in-contract spend. This page is the series hub. The [2026 six-carrier 1000M table](/guides/home-broadband-2026) stays the 1000M snapshot. Read the two pages separately.",
+            text: "Hong Kong telecoms has no territory-wide price list. The same speed can differ by housing type (public, HOS, private, village) and by contract length (often 24 to 48 months). Labelled-fee totals can differ by thousands of dollars when the housing type or the term differs, but a labelled-fee total is not the true in-contract spend. This page is the series hub. The [2026 six-carrier 1000M table](/guides/home-broadband-2026) stays the 1000M snapshot.",
           },
           {
             kind: "ul",

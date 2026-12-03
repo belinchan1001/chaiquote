@@ -24,6 +24,16 @@ export type NewIntakeCard = {
   publicFace?: PublicIntakeFace;
 };
 
+/** Owner wording for a private card that has no named project price. */
+export const PRIVATE_NO_PROJECT_PRICE_ZH =
+  "私樓 1000M 參考 HK$88–$109／月起・可預查機房開通及延遲生效期";
+export const PRIVATE_NO_PROJECT_PRICE_EN =
+  "Private 1000M reference from HK$88–$109/month. Ask about equipment-room activation and a deferred start date.";
+
+export function isPrivateNoProjectPrice(card: NewIntakeCard): boolean {
+  return card.housing === "private" && card.offers.length === 0 && !card.transitional;
+}
+
 /** Display name for those four cards. The catalogue plan name stays unchanged. */
 export const PUBLIC_HGC_FACE = "2000M 新入伙特選（36 個月＋Wi-Fi 7）";
 export const PUBLIC_HGC_FACE_EN = "2000M new-move-in offer (36 months + Wi-Fi 7)";

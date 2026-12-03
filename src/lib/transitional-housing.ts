@@ -14,6 +14,12 @@ const TRANSITIONAL_HOUSING_NAMES = new Set([
   "寶庭居",
   "賢庭居",
   "啟福居",
+  "善樓",
+  "樂善村",
+  "悅安居",
+  "光廈",
+  // Same terraced-home series as 寶庭居 / 賢庭居 (Yap Ting Terraced Home).
+  "邑庭居",
 ]);
 
 export function isTransitionalHousingEstate(estate: {
