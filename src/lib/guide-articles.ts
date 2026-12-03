@@ -1123,7 +1123,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "固定 IP、安裝、支援",
         paragraphs: [
           "收銀機、VPN、鏡頭、郵件伺服器可能需要固定 IP，家居動態 IP 未必夠。1000M 起跳係常見起步，實際上傳同穩定度先對到日常營運。",
-          "問安裝窗口同故障支援時間。商用地址好多時要配合商場或大廈管理。月費以外見 [安裝費、預繳、合約](/guides/contract-fees)。",
+          "問安裝窗口同故障支援時間。商用地址好多時要配合商場或大廈管理。月費以外見[安裝費、預繳、合約](/guides/contract-fees)。",
         ],
         table: {
           caption: "簽約前要問",
@@ -3670,7 +3670,7 @@ export const GUIDE_ARTICLES: Guide[] = [
     published: "2026-09-09",
     modified: "2026-11-20",
     plansOnlyCta: true,
-    related: ["switch-broadband", "fiber", "shop-broadband"],
+    related: ["switch-broadband", "fiber", "business"],
     plans: [
       {
         href: "/plans?cat=broadband",
