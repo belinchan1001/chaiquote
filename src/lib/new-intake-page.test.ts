@@ -176,6 +176,20 @@ describe("new intake landing", () => {
         .sort(),
       [...publicNames].sort(),
     );
+    for (const name of ["兆湖苑", "麗玥苑", "裕豐苑", "聚然", "樂啟軒"] as const) {
+      const card = cards.find((item) => item.name === name);
+      assert.ok(card, name);
+      assert.equal(card.housing, "hos", name);
+      assert.equal(card.offers.length, 0, name);
+      assert.equal(card.publicFace, undefined, name);
+      assert.doesNotMatch(intakeListDescription(card) ?? "", /月起|低至|HK\$0|HK\$63/);
+    }
+    const cloudview = cards.find((card) => card.name === "雲向");
+    assert.ok(cloudview);
+    assert.equal(cloudview.housing, "private");
+    assert.equal(cloudview.offers.length, 0);
+    assert.equal(isPrivateNoProjectPrice(cloudview), true);
+    assert.doesNotMatch(PRIVATE_NO_PROJECT_PRICE_ZH, /月起|低至/);
     for (const name of ["盛緻苑", "世運道簡約公屋", "恆光街項目", "青福里項目", "欣寶路項目"]) {
       const card = cards.find((item) => item.name === name);
       assert.ok(card, name);
@@ -304,11 +318,11 @@ describe("new intake landing", () => {
   it("labels every private card with no project price, and retags transitional housing", () => {
     const cards = newIntakeCards();
     const privateCards = cards.filter((card) => isPrivateNoProjectPrice(card));
-    assert.equal(cards.length, 145);
+    assert.equal(cards.length, 151);
     assert.equal(cards.filter((card) => card.offers.length > 0).length, 44);
-    assert.equal(privateCards.length, 84);
+    assert.equal(privateCards.length, 85);
     const intakePage = readFileSync(join(here, "../routes/new-intake.tsx"), "utf8");
-    assert.match(intakePage, /本頁列 145 個新入伙屋苑，其中 44 個有指定新入伙計劃。/);
+    assert.match(intakePage, /本頁列 151 個新入伙屋苑，其中 44 個有指定新入伙計劃。/);
     assert.equal(
       PRIVATE_NO_PROJECT_PRICE_ZH,
       "私樓 1000M 參考 HK$88–109／月。可預查機房開通及延遲生效期",

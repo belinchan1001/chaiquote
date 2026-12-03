@@ -1122,17 +1122,17 @@ const hgcDescription = `HGC 家居光纖要分公屋、居屋、私樓同村屋�
 const icDescription = `有線寬頻家居光纖要分速度同樓類。公屋、居屋及私樓 1000M 牌面 ${feeBand(ic1000)}／月。指定屋苑 ${ic58.contractMonths} 個月牌面 HK$${ic58.monthlyFee}／月，唔適用村屋。200M 牌面 HK$${ic200.monthlyFee}／月唔計入 1000M。2026年12月目錄收錄 ${icablePlans.length} 個參考計劃。以計劃卡為準。`;
 
 export const CMHK_GUIDE_TITLE =
-  "2027 中國移動香港 (CMHK) 寬頻比較：家居光纖、村屋 $218 及 5G 家居計劃拆解｜齊Quote";
+  "2027 中國移動香港 (CMHK) 寬頻比較：家居光纖、村屋 HK$218 及 5G 家居計劃拆解｜齊Quote";
 export const HGC_GUIDE_TITLE =
   "2027 HGC 環電寬頻月費比較：私樓 1000M、新居屋簡約公屋 2000M 及村屋計劃拆解｜齊Quote";
 export const ICABLE_GUIDE_TITLE =
-  "2027 有線寬頻 (i-CABLE) 月費比較：指定屋苑 $58 光纖、私樓計劃及長約條款拆解｜齊Quote";
+  "2027 有線寬頻 (i-CABLE) 月費比較：指定屋苑 HK$58 光纖、私樓計劃及長約條款拆解｜齊Quote";
 export const CMHK_VISIBLE_TITLE = CMHK_GUIDE_TITLE.replace(/｜齊Quote$/, "");
 export const HGC_VISIBLE_TITLE = HGC_GUIDE_TITLE.replace(/｜齊Quote$/, "");
 export const ICABLE_VISIBLE_TITLE = ICABLE_GUIDE_TITLE.replace(/｜齊Quote$/, "");
 
 const cmhkFaqLead = "中國移動香港下面嘅答案只用目錄卡上嘅牌面月費、合約月數同卡名。";
-const hgcFaqLead = "HGC下面嘅答案只用目錄卡上嘅牌面月費、合約月數同適用樓類。";
+const hgcFaqLead = "HGC 下面嘅答案只用目錄卡上嘅牌面月費、合約月數同適用樓類。";
 const icFaqLead = "有線寬頻下面嘅答案只用目錄卡上嘅牌面月費、合約月數同適用樓類。";
 
 function home5gMatrix(plans: Plan[], caption: string, note: string): GuideMatrix {

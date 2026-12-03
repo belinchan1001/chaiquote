@@ -2181,7 +2181,7 @@ describe("HKBN and Netvigator evergreen plan guides", () => {
     assert.match(llms, /\/guides\/hgc-broadband-plans/);
     assert.match(llms, /\/guides\/icable-broadband-plans/);
     const toc = readFileSync(join(here, "../routes/guides_.$slug.tsx"), "utf8");
-    assert.match(toc, /\{` \$\{item\.label\}`\}/);
+    assert.match(toc, /\{"\\u00A0"\}\{item\.label\}/);
 
     const meta = `${publicText(hkbn.slug)}\n${publicText(nv.slug)}\n${JSON.stringify(guideJsonLd(hkbn))}\n${JSON.stringify(guideJsonLd(nv))}\n${llms}`;
     for (const phrase of BANNED) {
@@ -2224,9 +2224,9 @@ describe("CMHK, HGC and i-CABLE evergreen plan guides", () => {
 
   it("follows the HKBN title split, live cards, and formula results", () => {
     const titles = {
-      "cmhk-broadband-plans": "2027 中國移動香港 (CMHK) 寬頻比較：家居光纖、村屋 $218 及 5G 家居計劃拆解｜齊Quote",
+      "cmhk-broadband-plans": "2027 中國移動香港 (CMHK) 寬頻比較：家居光纖、村屋 HK$218 及 5G 家居計劃拆解｜齊Quote",
       "hgc-broadband-plans": "2027 HGC 環電寬頻月費比較：私樓 1000M、新居屋簡約公屋 2000M 及村屋計劃拆解｜齊Quote",
-      "icable-broadband-plans": "2027 有線寬頻 (i-CABLE) 月費比較：指定屋苑 $58 光纖、私樓計劃及長約條款拆解｜齊Quote",
+      "icable-broadband-plans": "2027 有線寬頻 (i-CABLE) 月費比較：指定屋苑 HK$58 光纖、私樓計劃及長約條款拆解｜齊Quote",
     } as const;
     assert.equal(carrierBroadbandReferencePlans("cmhk").length, 4);
     assert.equal(carrierBroadbandReferencePlans("hgc").length, 13);
