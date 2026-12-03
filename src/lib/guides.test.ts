@@ -572,7 +572,7 @@ describe("CMHK village 1000M guide", () => {
     assert.equal(sitemapLastmod("/guides/village-cmhk"), "2026-11-14");
     assert.equal(
       SITEMAP_PAGES.some((item) => item.path === "/guides/village-cmhk"),
-      true,
+      false,
     );
     assert.equal(guide.plansOnlyCta, true);
     assert.equal(guide.cta, undefined);
@@ -1913,6 +1913,12 @@ describe("2027 pin and approved guide redirects", () => {
     assert.equal(GUIDE_REDIRECTS["home-broadband-2026"], undefined);
     assert.equal(getGuide("home-broadband-2026")?.slug, "home-broadband-2026");
     assert.equal(getGuide("shop-broadband")?.slug, "shop-broadband");
+    const sitemapPaths = new Set(SITEMAP_PAGES.map((page) => page.path));
+    for (const [slug, target] of Object.entries(GUIDE_REDIRECTS)) {
+      assert.equal(sitemapPaths.has(`/guides/${slug}`), false, slug);
+      assert.equal(sitemapPaths.has(target), true, target);
+    }
+    assert.equal(sitemapPaths.has("/guides/home-broadband-2026"), true);
   });
 });
 
