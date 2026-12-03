@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { JsonLd } from "@/components/json-ld";
+import { SINGLE_BRAND_GUIDE_SLUGS } from "@/lib/guide-carrier-plans";
 import { GUIDE_CATEGORY_META } from "@/lib/guide-articles";
 import { GUIDES, getGuide, guideCopy, guideManuscriptDates, guidePlainText, type Guide } from "@/lib/guides";
 import { useI18n, usePageTitle } from "@/lib/i18n";
@@ -144,6 +145,32 @@ function GuidesPage() {
               "switch-broadband",
             ] as const
           ).map((slug) => {
+            const guide = getGuide(slug);
+            if (!guide) return null;
+            const copy = guideCopy(guide, locale);
+            return (
+              <li key={slug}>
+                <Link
+                  to="/guides/$slug"
+                  params={{ slug }}
+                  className="flex h-full min-h-11 flex-col rounded-xl bg-card p-4 shadow-[var(--shadow-border)]"
+                >
+                  <p className="font-semibold">{copy.title}</p>
+                  <p className="mt-1 flex-1 text-sm leading-relaxed text-muted">{guidePlainText(copy.excerpt)}</p>
+                  <GuideCardDate guide={guide} />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section className="mt-8" aria-labelledby="guide-pin-brands">
+        <h2 id="guide-pin-brands" className="text-lg font-semibold">
+          {locale === "en" ? "Single-carrier monthly fees" : "電訊商單品牌月費比較"}
+        </h2>
+        <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+          {SINGLE_BRAND_GUIDE_SLUGS.map((slug) => {
             const guide = getGuide(slug);
             if (!guide) return null;
             const copy = guideCopy(guide, locale);

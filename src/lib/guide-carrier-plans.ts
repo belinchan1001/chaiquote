@@ -1,5 +1,6 @@
 import type { Guide, GuideFlowBlock, GuideLink, GuideMatrix, GuideSection } from "./guides.ts";
 import { MESSAGES } from "./messages.ts";
+import { VILLAGE_SPECIFIED_ADDRESS_CITE, VILLAGE_SPECIFIED_ADDRESS_CITE_EN } from "./site.ts";
 import { filterPlans } from "./plan-filter.ts";
 import {
   PLANS,
@@ -52,7 +53,17 @@ const HOUSING_EN: Record<Housing, string> = {
   village: "village",
 };
 
-export function carrierBroadbandReferencePlans(providerId: "hkbn" | "netvigator"): Plan[] {
+export type CarrierGuideProvider = "hkbn" | "netvigator" | "cmhk" | "hgc" | "icable";
+
+export const SINGLE_BRAND_GUIDE_SLUGS = [
+  "hkbn-broadband-plans",
+  "netvigator-broadband-plans",
+  "cmhk-broadband-plans",
+  "hgc-broadband-plans",
+  "icable-broadband-plans",
+] as const;
+
+export function carrierBroadbandReferencePlans(providerId: CarrierGuideProvider): Plan[] {
   return PLANS.filter(
     (plan) =>
       plan.providerId === providerId &&
@@ -83,30 +94,19 @@ function housingEn(plan: Plan): string {
   return plan.housing.map((id) => HOUSING_EN[id]).join(", ");
 }
 
-function faceSpan(plans: Plan[], housing: Housing, label: string): string {
-  const fees = plans
-    .filter((plan) => plan.housing === "all" || plan.housing.includes(housing))
-    .map((plan) => plan.monthlyFee);
-  return `${label}HK$${Math.min(...fees)}至${Math.max(...fees)}`;
+function money(value: number): string {
+  return `HK$${value.toLocaleString("en-US")}`;
 }
 
-function catalogueSentence(plans: Plan[], carrier: string): string {
-  const spans = (["public", "hos", "private", "village"] as const)
-    .map((housing) => faceSpan(plans, housing, HOUSING_ZH[housing]))
-    .join("、");
-  return `據齊Quote 2026年12月目錄統計，站內共收錄${plans.length}個${carrier}家居光纖參考計劃：${spans}。`;
+/** Waived-month average. Do not use when waived months and rebate are both zero. */
+function averageFormula(plan: Plan): string {
+  return `HK$${plan.monthlyFee} × ${paidMonths(plan)} ÷ ${plan.contractMonths} ≈ ${formatFee(averageFee(plan))}／月`;
 }
 
-function catalogueSentenceEn(plans: Plan[], carrier: string): string {
-  const spans = (["public", "hos", "private", "village"] as const)
-    .map((housing) => {
-      const fees = plans
-        .filter((plan) => plan.housing === "all" || plan.housing.includes(housing))
-        .map((plan) => plan.monthlyFee);
-      return `${HOUSING_EN[housing]} HK$${Math.min(...fees)}–${Math.max(...fees)}`;
-    })
-    .join(", ");
-  return `ChaiQuote’s December 2026 catalogue lists ${plans.length} ${carrier} home-fibre reference plans: ${spans}.`;
+/** Contract face total. Not a fee × term ÷ term identity. */
+function totalFormula(plan: Plan): string {
+  const total = plan.monthlyFee * paidMonths(plan) - (plan.rebate ?? 0);
+  return `HK$${plan.monthlyFee} × ${paidMonths(plan)} = ${money(total)}`;
 }
 
 function cardLine(plan: Plan): string {
@@ -158,7 +158,7 @@ function section(
   };
 }
 
-function filterJumps(provider: "hkbn" | "netvigator", english: boolean): GuideLink[] {
+function filterJumps(provider: CarrierGuideProvider, english: boolean): GuideLink[] {
   const base = `/plans?cat=broadband&provider=${provider}`;
   const items = [
     ["public", "公屋", "Public housing"],
@@ -217,10 +217,6 @@ const hkbnCited = carrierBroadbandReferencePlans("hkbn").filter((plan) => !HKBN_
 const nvPlans = carrierBroadbandReferencePlans("netvigator");
 const hkbnListed = filterPlans({ cat: "broadband", provider: "hkbn" }).length;
 const nvListed = filterPlans({ cat: "broadband", provider: "netvigator" }).length;
-const nvStaff = PLANS.filter(
-  (plan) => plan.providerId === "netvigator" && plan.category === "broadband" && plan.staffOffer && !plan.unpublished,
-).length;
-
 const flash36 = must("hkbn-ftth-1000-36m-98-sep30");
 const flash24 = must("hkbn-ftth-1000-24m-98-sep30");
 const intake75 = must("hkbn-ftth-2x1000-36m-75-intake");
@@ -259,7 +255,21 @@ const nv10000 = must("netvigator-ftth-10000");
 const hkbnCount = hkbnCited.length;
 const nvCount = nvPlans.length;
 const HKBN_START_LINE = `指定新入伙公居屋牌面 HK$${intake75.monthlyFee}／月，一般公居屋及私樓牌面 HK$${dual98.monthlyFee}／月，特選村屋牌面 HK$${village229.monthlyFee}／月`;
-const nvOpen = catalogueSentence(nvPlans, "網上行");
+const nvUrbanMid = nvPlans.filter((plan) => {
+  const village = plan.housing !== "all" && plan.housing.every((item) => item === "village");
+  const speed = plan.speedMbps ?? 0;
+  return !village && speed >= 1000 && speed <= 2500;
+});
+const nvFlagship = nvPlans.filter((plan) => (plan.speedMbps ?? 0) > 2500);
+const nvVillagePlans = nvPlans.filter(
+  (plan) => plan.housing !== "all" && plan.housing.every((item) => item === "village"),
+);
+const nvMidMin = Math.min(...nvUrbanMid.map((plan) => plan.monthlyFee));
+const nvMidMax = Math.max(...nvUrbanMid.map((plan) => plan.monthlyFee));
+const nvVillageMin = Math.min(...nvVillagePlans.map((plan) => plan.monthlyFee));
+const nvVillageMax = Math.max(...nvVillagePlans.map((plan) => plan.monthlyFee));
+const nvFlag = nvFlagship[0];
+const nvOpen = `公屋、居屋及私樓 1000M–2500M 牌面 HK$${nvMidMin} 至 HK$${nvMidMax}／月（另有 ${nvFlag?.speedMbps ?? ""}M 計劃 HK$${nvFlag?.monthlyFee ?? ""}），村屋牌面 HK$${nvVillageMin} 至 HK$${nvVillageMax}／月`;
 
 const DISCLAIMER_ZH =
   "以上只供參考，唔係排名。實際覆蓋、安裝期、月費、合約同路由器條款，一律以電訊商確認為準。";
@@ -311,10 +321,10 @@ function hkbnBody(): GuideSection[] {
       },
       {
         kind: "p",
-        text: `兩張卡都係牌面 HK$${flash36.monthlyFee}。36 個月實付 ${paidMonths(flash36)} 個月，24 個月實付 ${paidMonths(flash24)} 個月。未四捨五入都係 ${rawAverage(flash36)}，目錄平均月費（一位小數）都係 ${formatFee(averageFee(flash36))}。預繳回贈冇計入呢個平均數，因為卡上冇填回贈金額。`,
+        text: `兩張卡都係牌面 HK$${flash36.monthlyFee}。36 個月實付 ${paidMonths(flash36)} 個月，24 個月實付 ${paidMonths(flash24)} 個月。未四捨五入都係 ${rawAverage(flash36)}，目錄平均月費（一位小數）都係 ${formatFee(averageFee(flash36))}。預繳 HK$200 與首 4 個月合共 HK$200 回贈互相抵銷（淨額 HK$0），並非額外月費折扣，故平均月費維持 HK$89.8。`,
       },
-      { kind: "formula", text: `HK$${flash36.monthlyFee} × ${paidMonths(flash36)} ÷ ${flash36.contractMonths}` },
-      { kind: "formula", text: `HK$${flash24.monthlyFee} × ${paidMonths(flash24)} ÷ ${flash24.contractMonths}` },
+      { kind: "formula", text: averageFormula(flash36) },
+      { kind: "formula", text: averageFormula(flash24) },
     ]),
     section("指定新入伙名單", [
       {
@@ -387,7 +397,7 @@ function hkbnBody(): GuideSection[] {
       },
       {
         kind: "p",
-        text: `${link(flash36)} 嘅預繳欄寫「${flash36.prepaid ?? ""}」。HK$50 乘 4 個月等於預繳 HK$200，呢筆預繳回贈淨額係零。目錄平均月費只減卡上嘅回贈金額；呢張卡冇填回贈金額，所以 ${formatFee(averageFee(flash36))} 冇再減呢 HK$200。`,
+        text: `${link(flash36)} 嘅預繳欄寫「${flash36.prepaid ?? ""}」。預繳 HK$200 與首 4 個月合共 HK$200 回贈互相抵銷（淨額 HK$0），並非額外月費折扣，故平均月費維持 HK$89.8。`,
       },
       { kind: "formula", text: "HK$50 × 4 = HK$200" },
       {
@@ -447,6 +457,9 @@ function hkbnBody(): GuideSection[] {
           "[網上行月費比較](/guides/netvigator-broadband-plans)",
           "[轉台：先裝後停](/guides/switch-broadband)",
           "[村屋光纖](/guides/village)",
+          "[中國移動香港寬頻比較](/guides/cmhk-broadband-plans)",
+          "[HGC 月費比較](/guides/hgc-broadband-plans)",
+          "[有線寬頻月費比較](/guides/icable-broadband-plans)",
           "[合約總成本點計](/guides/broadband-total-cost)",
           "[月費以外：安裝費、預繳、合約](/guides/contract-fees)",
           "[新入伙屋苑](/new-intake)",
@@ -497,10 +510,10 @@ function hkbnBodyEn(): GuideSection[] {
       },
       {
         kind: "p",
-        text: `Unrounded, both quotients are ${rawAverage(flash36)}. The catalogue average, rounded to one decimal, is ${formatFee(averageFee(flash36))} for both. The prepaid rebate is not inside that average.`,
+        text: `Unrounded, both quotients are ${rawAverage(flash36)}. The catalogue average, rounded to one decimal, is ${formatFee(averageFee(flash36))} for both. The HK$200 prepayment and the HK$200 credited across the first four months cancel out (net HK$0). That is not an extra monthly discount, so the average stays HK$89.8.`,
       },
-      { kind: "formula", text: `HK$${flash36.monthlyFee} × ${paidMonths(flash36)} ÷ ${flash36.contractMonths}` },
-      { kind: "formula", text: `HK$${flash24.monthlyFee} × ${paidMonths(flash24)} ÷ ${flash24.contractMonths}` },
+      { kind: "formula", text: averageFormula(flash36) },
+      { kind: "formula", text: averageFormula(flash24) },
     ]),
     section("Named new-intake list", [
       {
@@ -557,7 +570,7 @@ function hkbnBodyEn(): GuideSection[] {
       },
       {
         kind: "p",
-        text: `The prepaid line on the HK$${flash36.monthlyFee} flash card says: ${flash36.prepaid ?? ""}. HK$50 times 4 equals the HK$200 prepaid, so the net of that line is zero. The catalogue average does not subtract it again.`,
+        text: `The prepaid line on the HK$${flash36.monthlyFee} flash card says: ${flash36.prepaid ?? ""}. The HK$200 prepayment and the HK$200 credited across the first four months cancel out (net HK$0). That is not an extra monthly discount, so the average stays HK$89.8.`,
       },
       { kind: "formula", text: "HK$50 × 4 = HK$200" },
       {
@@ -628,14 +641,14 @@ function nvBody(): GuideSection[] {
         },
         {
           kind: "p",
-          text: `呢 ${nvCount} 個都喺公開格價頁，唔揀屋苑時篩到 ${nvListed} 個。目錄另有 ${nvStaff} 張員工優惠家居光纖卡，唔計入呢 ${nvCount} 個，亦唔喺公開格價頁顯示。公開參考計劃入面冇新入伙卡；撳「新入伙」會去現有篩選。`,
+          text: `呢 ${nvCount} 個都喺公開格價頁，唔揀屋苑時篩到 ${nvListed} 個。公開參考計劃入面冇新入伙卡；撳「新入伙」會去現有篩選。`,
         },
       ],
       {
         matrix: overview(
           nvPlans,
           `網上行家居光纖參考計劃（2026年12月目錄，共 ${nvCount} 張，牌面月費）`,
-          "牌面月費以卡為準。網址編號入面嘅數字如果同牌面唔同，用牌面月費。",
+          "牌面月費以卡為準。",
           "卡上未列路由器型號",
         ),
         jumps: filterJumps("netvigator", false),
@@ -650,10 +663,9 @@ function nvBody(): GuideSection[] {
         kind: "p",
         text: `${cardLine(nv108)}豁免月數係 ${nv108.freeMonths}，所以目錄平均月費仍然係 ${formatFee(averageFee(nv108))}。禮遇寫送 Wi-Fi 7 路由器（合約期後不需歸還）、包家居固網電話、搬遷費津貼 HK$1,000，同可先安裝後啟動最長 365 日。預繳欄寫「${nv108.prepaid ?? ""}」，即預繳呢張卡嘅首月牌面，唔係 HK$200 回贈。`,
       },
-      { kind: "formula", text: `HK$${nv108.monthlyFee} × ${nv108.contractMonths} ÷ ${nv108.contractMonths}` },
       {
         kind: "p",
-        text: `同牌面 HK$${nvPublic108.monthlyFee} 仲有兩張，唔好同 Wi-Fi 7 嗰張混埋。${cardLine(nvPublic108)} 路由器係 Linksys EA9350 Wi-Fi 6，禮遇寫豁免搬遷費，適用公屋同居屋。${cardLine(nvPrivate108)} 同樣係 EA9350 同豁免搬遷費，只適用私樓。呢張卡網址編號寫住 118，牌面月費係 HK$${nvPrivate108.monthlyFee}。`,
+        text: `同牌面 HK$${nvPublic108.monthlyFee} 仲有兩張，唔好同 Wi-Fi 7 嗰張混埋。${cardLine(nvPublic108)} 路由器係 Linksys EA9350 Wi-Fi 6，禮遇寫豁免搬遷費，適用公屋同居屋。${cardLine(nvPrivate108)} 同樣係 EA9350 同豁免搬遷費，只適用私樓，牌面 HK$${nvPrivate108.monthlyFee}。`,
       },
     ]),
     section("2500M 同串流組合", [
@@ -667,7 +679,7 @@ function nvBody(): GuideSection[] {
       },
       {
         kind: "p",
-        text: `${link(nv2500Public)} 適用公屋同居屋，禮遇有 12 個月 HBO Max、Wi-Fi 7 路由器、家居固網電話、搬遷費津貼 HK$1,000，同 Now TV 體驗組合或國際新聞組合。${link(nv2500Private)} 只適用私樓，牌面 HK$${nv2500Private.monthlyFee}，禮遇寫包 Wi-Fi 7 二合一路由器、12 個月 HBO Max、Now TV 頻道同豁免搬遷費。網址編號寫住 176，唔好用 176 當月費。卡未列二合一嘅型號或埠速。`,
+        text: `${link(nv2500Public)} 適用公屋同居屋，禮遇有 12 個月 HBO Max、Wi-Fi 7 路由器、家居固網電話、搬遷費津貼 HK$1,000，同 Now TV 體驗組合或國際新聞組合。${link(nv2500Private)} 只適用私樓，牌面 HK$${nv2500Private.monthlyFee}，禮遇寫包 Wi-Fi 7 二合一路由器、12 個月 HBO Max、Now TV 頻道同豁免搬遷費。卡未列二合一嘅型號或埠速。`,
       },
       {
         kind: "p",
@@ -692,10 +704,10 @@ function nvBody(): GuideSection[] {
         kind: "p",
         text: "四張卡豁免月數都係 0，安裝費欄寫豁免，禮遇寫 Now TV 頻道同搬遷費津貼 HK$1,000。限制欄寫適用指定村屋及唐樓，須核對門牌，而且公屋、居屋同私人樓宇計劃唔適用村屋或唐樓。牌面一樣，合約月數唔同，所以牌面合計唔同。",
       },
-      { kind: "formula", text: `HK$${nvVillage1000a.monthlyFee} × ${nvVillage1000a.contractMonths}` },
-      { kind: "formula", text: `HK$${nvVillage1000b.monthlyFee} × ${nvVillage1000b.contractMonths}` },
-      { kind: "formula", text: `HK$${nvVillage2500a.monthlyFee} × ${nvVillage2500a.contractMonths}` },
-      { kind: "formula", text: `HK$${nvVillage2500b.monthlyFee} × ${nvVillage2500b.contractMonths}` },
+      { kind: "formula", text: totalFormula(nvVillage1000a) },
+      { kind: "formula", text: totalFormula(nvVillage1000b) },
+      { kind: "formula", text: totalFormula(nvVillage2500a) },
+      { kind: "formula", text: totalFormula(nvVillage2500b) },
     ]),
     section("搬遷津貼、先安裝後啟動同先裝後停", [
       {
@@ -760,6 +772,9 @@ function nvBody(): GuideSection[] {
           "[香港寬頻月費比較](/guides/hkbn-broadband-plans)",
           "[轉台：先裝後停](/guides/switch-broadband)",
           "[村屋光纖](/guides/village)",
+          "[中國移動香港寬頻比較](/guides/cmhk-broadband-plans)",
+          "[HGC 月費比較](/guides/hgc-broadband-plans)",
+          "[有線寬頻月費比較](/guides/icable-broadband-plans)",
           "[新入伙屋苑](/new-intake)",
           "[通訊事務管理局辦公室](https://www.ofca.gov.hk/)",
           "[香港房屋委員會](https://www.housingauthority.gov.hk/)",
@@ -781,14 +796,14 @@ function nvBodyEn(): GuideSection[] {
         },
         {
           kind: "p",
-          text: `All ${nvListed} appear on the public filter. Another ${nvStaff} staff-offer home-fibre cards are not in this ${nvCount} and are not on the public filter. The public set has no new-intake card.`,
+          text: `All ${nvListed} appear on the public compare page. The public set has no new-intake card; the new-intake button opens the existing filter.`,
         },
       ],
       {
         matrix: overviewEn(
           nvPlans,
           `Netvigator home-fibre reference plans (December 2026 catalogue, ${nvCount} cards, labelled fees)`,
-          "Use the labelled fee. If the URL id contains a different number, the labelled fee is the one to cite.",
+          "Use the labelled monthly fee on the card.",
         ),
         jumps: filterJumps("netvigator", true),
       },
@@ -802,10 +817,9 @@ function nvBodyEn(): GuideSection[] {
         kind: "p",
         text: `${cardLineEn(nv108)} Waived months are ${nv108.freeMonths}, so the catalogue average stays ${formatFee(averageFee(nv108))}. Perks include a Wi-Fi 7 router you do not return, a home phone, an HK$1,000 relocation subsidy, and install-first with a start up to 365 days later. Prepaid is the first month’s labelled fee, not an HK$200 rebate.`,
       },
-      { kind: "formula", text: `HK$${nv108.monthlyFee} × ${nv108.contractMonths} ÷ ${nv108.contractMonths}` },
       {
         kind: "p",
-        text: `${cardLineEn(nvPublic108)} uses a Linksys EA9350 Wi-Fi 6 router and says the relocation fee is waived. ${cardLineEn(nvPrivate108)} is the same router and waiver, private buildings only. Its URL id contains 118; the labelled fee is HK$${nvPrivate108.monthlyFee}.`,
+        text: `${cardLineEn(nvPublic108)} uses a Linksys EA9350 Wi-Fi 6 router and says the relocation fee is waived. ${cardLineEn(nvPrivate108)} is the same router and waiver, private buildings only, labelled HK$${nvPrivate108.monthlyFee}.`,
       },
     ]),
     section("2500M and streaming bundles", [
@@ -824,7 +838,7 @@ function nvBodyEn(): GuideSection[] {
       },
       {
         kind: "p",
-        text: `${link(nv2500Private)} includes a Wi-Fi 7 2-in-1 router, 12 months of HBO Max and a Now TV channel, and waives the relocation fee. The URL id contains 176; the labelled fee is HK$${nv2500Private.monthlyFee}. The card does not name a model or a port speed. ${cardLineEn(nv10000)} is the top of the public, HOS and private face range, with a first-install fee of HK$480.`,
+        text: `${link(nv2500Private)} includes a Wi-Fi 7 2-in-1 router, 12 months of HBO Max and a Now TV channel, and waives the relocation fee. It is labelled HK$${nv2500Private.monthlyFee}. The card does not name a model or a port speed. ${cardLineEn(nv10000)} is a separate 10000M plan, with a first-install fee of HK$480. It is not the 1000M–2500M band.`,
       },
     ]),
     section("Village 1000M and village 2500M", [
@@ -836,8 +850,10 @@ function nvBodyEn(): GuideSection[] {
         kind: "p",
         text: `${cardLineEn(nvVillage1000a)} ${cardLineEn(nvVillage1000b)} ${cardLineEn(nvVillage2500a)} ${cardLineEn(nvVillage2500b)} Waived months are 0. The same labelled fee times a different term is a different labelled total. Do not use one term for the other card.`,
       },
-      { kind: "formula", text: `HK$${nvVillage1000a.monthlyFee} × ${nvVillage1000a.contractMonths}` },
-      { kind: "formula", text: `HK$${nvVillage2500b.monthlyFee} × ${nvVillage2500b.contractMonths}` },
+      { kind: "formula", text: totalFormula(nvVillage1000a) },
+      { kind: "formula", text: totalFormula(nvVillage1000b) },
+      { kind: "formula", text: totalFormula(nvVillage2500a) },
+      { kind: "formula", text: totalFormula(nvVillage2500b) },
     ]),
     section("Relocation subsidy, delayed start, and switching", [
       {
@@ -917,7 +933,7 @@ const hkbnFaq = [
   },
   {
     q: "香港寬頻預繳 HK$200 點計？",
-    a: "卡寫須預繳 HK$200，服務開始計起第 1 至第 4 個月每月回贈 HK$50。HK$50 × 4 等於 HK$200，呢筆預繳回贈淨額係零。目錄平均月費冇再減呢筆。",
+    a: "卡寫須預繳 HK$200，服務開始計起第 1 至第 4 個月每月回贈 HK$50。預繳 HK$200 與首 4 個月合共 HK$200 回贈互相抵銷（淨額 HK$0），並非額外月費折扣，故平均月費維持 HK$89.8。",
   },
   {
     q: "香港寬頻 2×1000M 同 2500M 有咩分別？",
@@ -944,7 +960,7 @@ const hkbnFaqEn = [
   },
   {
     q: "How does the HK$200 HKBN prepayment work?",
-    a: "The card says prepay HK$200, then receive HK$50 back in each of the first four months. HK$50 × 4 equals HK$200, so the net of that line is zero. The catalogue average does not subtract it again.",
+    a: "The card says prepay HK$200, then receive HK$50 back in each of the first four months. The HK$200 prepayment and the HK$200 credited across the first four months cancel out (net HK$0). That is not an extra monthly discount, so the average stays HK$89.8.",
   },
   {
     q: "How is HKBN 2×1000M different from 2500M?",
@@ -979,7 +995,7 @@ const nvFaq = [
   },
   {
     q: "網上行私人樓宇 2500M 嘅 Wi-Fi 7 二合一係咩？",
-    a: `牌面 HK$${nv2500Private.monthlyFee}、${nv2500Private.contractMonths} 個月嗰張卡寫包 Wi-Fi 7 二合一路由器，同時寫 12 個月 HBO Max 同 Now TV 頻道。卡未列路由器型號或埠速。呢張卡嘅網址編號含 176，牌面月費係 HK$${nv2500Private.monthlyFee}。`,
+    a: `牌面 HK$${nv2500Private.monthlyFee}、${nv2500Private.contractMonths} 個月嗰張卡寫包 Wi-Fi 7 二合一路由器，同時寫 12 個月 HBO Max 同 Now TV 頻道。卡未列路由器型號或埠速。只適用私樓。`,
   },
   {
     q: "網上行村屋入線要核對咩？",
@@ -1006,11 +1022,1029 @@ const nvFaqEn = [
   },
   {
     q: "What is the Wi-Fi 7 2-in-1 on the private Netvigator 2500M card?",
-    a: `The card labelled HK$${nv2500Private.monthlyFee} for ${nv2500Private.contractMonths} months says it includes a Wi-Fi 7 2-in-1 router, 12 months of HBO Max and a Now TV channel. It does not name a router model or a port speed. The URL id contains 176; the labelled fee is HK$${nv2500Private.monthlyFee}.`,
+    a: `The card labelled HK$${nv2500Private.monthlyFee} for ${nv2500Private.contractMonths} months says it includes a Wi-Fi 7 2-in-1 router, 12 months of HBO Max and a Now TV channel. It does not name a router model or a port speed. It applies to private buildings only.`,
   },
   {
     q: "What has to be checked before a Netvigator village install?",
     a: "Village cards apply to specified village houses and tong lau, and coverage has to be checked against the exact address. Public, HOS and private plans do not apply. Coverage at the village entrance does not mean the fibre can be routed into the house. The carrier confirms that route.",
+  },
+];
+
+const cmhkFibre = carrierBroadbandReferencePlans("cmhk");
+const cmhk5g = PLANS.filter(
+  (plan) =>
+    plan.providerId === "cmhk" &&
+    plan.category === "home5g" &&
+    !plan.unpublished &&
+    !plan.staffOffer &&
+    !isOfferExpired(plan),
+).sort((a, b) => a.monthlyFee - b.monthlyFee || a.contractMonths - b.contractMonths || a.id.localeCompare(b.id));
+const hgcPlans = carrierBroadbandReferencePlans("hgc");
+const icablePlans = carrierBroadbandReferencePlans("icable");
+const cmhkFibreListed = filterPlans({ cat: "broadband", provider: "cmhk" }).length;
+const cmhk5gListed = filterPlans({ cat: "home5g", provider: "cmhk" }).length;
+const hgcListed = filterPlans({ cat: "broadband", provider: "hgc" }).length;
+const icableListed = filterPlans({ cat: "broadband", provider: "icable" }).length;
+
+const cmhk88 = must("cmhk-ftth-2500");
+const cmhk98 = must("cmhk-ftth-1000");
+const cmhk218 = must("cmhk-ftth-1000-village-24m-218");
+const cmhk378 = must("cmhk-ftth-1000-village-24m-378");
+const cmhk5g88 = must("cmhk-home5g-350-48-88");
+const cmhk5g118 = must("cmhk-home5g-350-30-118");
+const cmhk5g128 = must("cmhk-home5g-w7");
+const cmhk5g500a = must("cmhk-home5g-500-48-118");
+const cmhk5g500b = must("cmhk-home5g-500-30-148");
+const cmhk5g500c = must("cmhk-home5g-500-24-178");
+
+const hgc75 = must("hgc-ftth-1000-public-36m");
+const hgcIntake = must("hgc-ftth-2000-hos-36m");
+const hgc89Public = must("hgc-ftth-1000-public-39m");
+const hgc2000Public = must("hgc-ftth-2000-public-36m");
+const hgc89Private = must("hgc-ftth-1000-private-39m");
+const hgc2000Private = must("hgc-ftth-2000-private-36m");
+const hgcStudent = must("hgc-ftth-1000-student");
+const hgcVillageLo = must("hgc-village-1g-phone-24m");
+const hgcVillageHi = must("hgc-village-2g-wifi7-30m");
+
+const ic200 = must("icable-ftth-200-36m");
+const ic58 = must("icable-ftth-1000-48m-58");
+const icPrivate88 = must("icable-ftth-1000-private-36m");
+const icPublic48 = must("icable-ftth-1000-public-48m");
+const icPublic36 = must("icable-ftth-1000-public-36m");
+const icMytv = must("icable-ftth-1000-mytv-36m-118");
+const ic2000Private = must("icable-ftth-2000-private-36m");
+const ic2000Public36 = must("icable-ftth-2000-public-36m");
+const ic2000Public24 = must("icable-ftth-2000-public-24m");
+
+function villageOnly(plan: Plan): boolean {
+  return plan.housing !== "all" && plan.housing.every((item) => item === "village");
+}
+
+function feeBand(plans: Plan[]): string {
+  const fees = plans.map((plan) => plan.monthlyFee);
+  return `HK$${Math.min(...fees)} 至 HK$${Math.max(...fees)}`;
+}
+
+function feeBandEn(plans: Plan[]): string {
+  const fees = plans.map((plan) => plan.monthlyFee);
+  const min = Math.min(...fees);
+  const max = Math.max(...fees);
+  return min === max ? `HK$${min}` : `HK$${min} to HK$${max}`;
+}
+
+function mark200(plans: Plan[], matrix: GuideMatrix): GuideMatrix {
+  return {
+    ...matrix,
+    rows: matrix.rows.map((row, index) =>
+      plans[index]?.speedMbps === 200 ? [`**200M** ${row[0]}`, ...row.slice(1)] : row,
+    ),
+  };
+}
+
+const hgc1000Urban = hgcPlans.filter((plan) => plan.speedMbps === 1000 && !villageOnly(plan));
+const hgc2000Urban = hgcPlans.filter((plan) => plan.speedMbps === 2000 && !villageOnly(plan));
+const hgcVillage = hgcPlans.filter(villageOnly);
+const ic1000 = icablePlans.filter((plan) => plan.speedMbps === 1000);
+const ic2000 = icablePlans.filter((plan) => plan.speedMbps === 2000);
+const hgcIntakeCount = hgcIntake.onlyEstates?.length ?? 0;
+const cmhkDeposit = cmhk5g88.perks.find((item) => item.includes("按金")) ?? "";
+const cmhkRentRouter = cmhk5g88.perks.find((item) => item.includes("路由器")) ?? "";
+const cmhk5gMin = Math.min(...cmhk5g.map((plan) => plan.monthlyFee));
+const cmhk5gMax = Math.max(...cmhk5g.map((plan) => plan.monthlyFee));
+
+const cmhkOpen = `公屋、居屋及私樓 1000M 牌面 HK$${cmhk88.monthlyFee} 至 HK$${cmhk98.monthlyFee}／月，村屋 1000M 牌面 HK$${cmhk218.monthlyFee} 至 HK$${cmhk378.monthlyFee}／月（另有 5G 家居牌面 HK$${cmhk5gMin} 至 HK$${cmhk5gMax}／月）`;
+const hgcOpen = `公屋、居屋及私樓 1000M 牌面 ${feeBand(hgc1000Urban)}／月（另有 2000M 計劃 ${feeBand(hgc2000Urban)}／月），村屋牌面 ${feeBand(hgcVillage)}／月`;
+const icOpen = `公屋、居屋及私樓 1000M 牌面 ${feeBand(ic1000)}／月（另有 200M 計劃 HK$${ic200.monthlyFee}／月、2000M 計劃 ${feeBand(ic2000)}／月）`;
+
+const cmhkDescription = `中國移動香港要分家居光纖同 5G 家居。公屋、居屋及私樓 1000M 牌面 HK$${cmhk88.monthlyFee} 至 HK$${cmhk98.monthlyFee}／月，村屋 1000M 牌面 HK$${cmhk218.monthlyFee} 同 HK$${cmhk378.monthlyFee}／月。5G 家居 350GB、${cmhk5g88.contractMonths} 個月牌面 HK$${cmhk5g88.monthlyFee}／月。2026年12月目錄收錄 ${cmhkFibre.length} 個家居光纖同 ${cmhk5g.length} 個 5G 家居參考計劃。以計劃卡為準。`;
+const hgcDescription = `HGC 家居光纖要分公屋、居屋、私樓同村屋。公屋、居屋及私樓 1000M 牌面 ${feeBand(hgc1000Urban)}／月，2000M 另計，村屋牌面 ${feeBand(hgcVillage)}／月。2026年12月目錄收錄 ${hgcPlans.length} 個參考計劃。以計劃卡為準。`;
+const icDescription = `有線寬頻家居光纖要分速度同樓類。公屋、居屋及私樓 1000M 牌面 ${feeBand(ic1000)}／月。指定屋苑 ${ic58.contractMonths} 個月牌面 HK$${ic58.monthlyFee}／月，唔適用村屋。200M 牌面 HK$${ic200.monthlyFee}／月唔計入 1000M。2026年12月目錄收錄 ${icablePlans.length} 個參考計劃。以計劃卡為準。`;
+
+export const CMHK_GUIDE_TITLE =
+  "2027 中國移動香港 (CMHK) 寬頻比較：家居光纖、村屋 $218 及 5G 家居計劃拆解｜齊Quote";
+export const HGC_GUIDE_TITLE =
+  "2027 HGC 環電寬頻月費比較：私樓 1000M、新居屋簡約公屋 2000M 及村屋計劃拆解｜齊Quote";
+export const ICABLE_GUIDE_TITLE =
+  "2027 有線寬頻 (i-CABLE) 月費比較：指定屋苑 $58 光纖、私樓計劃及長約條款拆解｜齊Quote";
+export const CMHK_VISIBLE_TITLE = CMHK_GUIDE_TITLE.replace(/｜齊Quote$/, "");
+export const HGC_VISIBLE_TITLE = HGC_GUIDE_TITLE.replace(/｜齊Quote$/, "");
+export const ICABLE_VISIBLE_TITLE = ICABLE_GUIDE_TITLE.replace(/｜齊Quote$/, "");
+
+const cmhkFaqLead = "中國移動香港下面嘅答案只用目錄卡上嘅牌面月費、合約月數同速度欄。";
+const hgcFaqLead = "HGC下面嘅答案只用目錄卡上嘅牌面月費、合約月數同適用樓類。";
+const icFaqLead = "有線寬頻下面嘅答案只用目錄卡上嘅牌面月費、合約月數同適用樓類。";
+
+function home5gMatrix(plans: Plan[], caption: string, note: string): GuideMatrix {
+  return {
+    caption,
+    keepWords: true,
+    headers: ["計劃", "牌面月費", "合約", "高速數據", "路由器"],
+    rows: plans.map((plan) => [
+      link(plan),
+      `HK$${plan.monthlyFee}`,
+      `${plan.contractMonths} 個月`,
+      `${plan.highSpeedGb ?? ""}GB`,
+      routerCell(plan, "卡上未列路由器型號"),
+    ]),
+    notes: [note],
+  };
+}
+
+function cmhkBody(): GuideSection[] {
+  return [
+    section(
+      "計劃總覽",
+      [
+        {
+          kind: "p",
+          text: `中國移動香港呢${cmhkFibre.length}個家居光纖參考計劃，下表列牌面月費、合約月數同適用樓類。`,
+        },
+        {
+          kind: "p",
+          text: `本頁光纖表引用 ${cmhkFibre.length} 個，公開格價頁唔揀地址時見到 ${cmhkFibreListed} 個。5G 家居另有 ${cmhk5g.length} 個，格價頁見到 ${cmhk5gListed} 個，放喺後面一節，唔混進光纖牌面。`,
+        },
+      ],
+      {
+        matrix: overview(
+          cmhkFibre,
+          `中國移動香港家居光纖參考計劃（本頁引用 ${cmhkFibre.length} 張，牌面月費）`,
+          "兩張卡名都寫 1000M 光纖入屋（36 個月）。一張牌面 HK$88、豁免 0 個月；另一張牌面 HK$98、豁免 3 個月。下表用牌面同豁免月數分開。",
+          "卡上未列路由器型號",
+        ),
+        jumps: filterJumps("cmhk", false),
+      },
+    ),
+    section("公屋、居屋同私樓 1000M", [
+      {
+        kind: "p",
+        text: `中國移動香港公屋、居屋同私樓光纖有兩張1000M卡，牌面HK$${cmhk88.monthlyFee}同HK$${cmhk98.monthlyFee}。`,
+      },
+      {
+        kind: "p",
+        text: `${cardLine(cmhk88)}卡名寫 1000M，速度係 1000M。禮遇寫「${cmhk88.perks[0] ?? ""}」，安裝費欄同樣寫豁免安裝費。豁免月數係 ${cmhk88.freeMonths}，所以目錄平均月費等於牌面 HK$${cmhk88.monthlyFee}。適用公屋、居屋及私人樓宇。`,
+      },
+      {
+        kind: "p",
+        text: `${cardLine(cmhk98)}卡名同樣寫 1000M，速度同樣係 1000M。禮遇寫「${cmhk98.perks[0] ?? ""}」，即 3 個月，同豁免月數 ${cmhk98.freeMonths} 一致。未四捨五入係 ${rawAverage(cmhk98)}，目錄平均月費係 ${formatFee(averageFee(cmhk98))}。`,
+      },
+      { kind: "formula", text: averageFormula(cmhk98) },
+      { kind: "formula", text: totalFormula(cmhk98) },
+      { kind: "formula", text: totalFormula(cmhk88) },
+      {
+        kind: "p",
+        text: `兩張都係 36 個月、光纖入屋，都未列路由器型號，亦未寫按金豁免或 P2P 限速。HK$${cmhk98.monthlyFee} 實付 ${paidMonths(cmhk98)} 個月，合約期牌面合計見上面第一條總數；HK$${cmhk88.monthlyFee} 豁免 0 個月，合計係牌面乘 36 個月。`,
+      },
+    ]),
+    section("村屋 1000M", [
+      {
+        kind: "p",
+        text: `中國移動香港村屋1000M指定地址優惠牌面HK$${cmhk218.monthlyFee}／月，同系列正價HK$${cmhk378.monthlyFee}。`,
+      },
+      { kind: "p", text: VILLAGE_SPECIFIED_ADDRESS_CITE },
+      {
+        kind: "p",
+        text: `${cardLine(cmhk218)}限制欄寫「${cmhk218.limits ?? ""}」安裝費欄寫豁免安裝費（原價 HK$680）。${cardLine(cmhk378)}限制欄寫「${cmhk378.limits ?? ""}」兩張都係 24 個月、豁免 ${cmhk218.freeMonths} 個月、速度 1000M，只適用村屋。`,
+      },
+      { kind: "formula", text: totalFormula(cmhk218) },
+      { kind: "formula", text: totalFormula(cmhk378) },
+    ]),
+    section(
+      "5G 家居",
+      [
+        {
+          kind: "p",
+          text: `中國移動香港5G家居350GB有一張牌面HK$${cmhk5g88.monthlyFee}、${cmhk5g88.contractMonths}個月，屬租借路由器。`,
+        },
+        {
+          kind: "p",
+          text: `${cmhk5g.length} 張卡都寫「${cmhkRentRouter}」同「${cmhkDeposit}」。公平使用寫「${cmhk5g88.fupNote ?? ""}」。限制欄寫實際速度介乎 100M 至 1000M，並寫本計劃為自動續約，以及 P2P 及 Thunder 下載期間限速至 128kbps。家居光纖嗰 ${cmhkFibre.length} 張卡未寫按金豁免，亦未寫 P2P 限速。`,
+        },
+        {
+          kind: "ul",
+          items: [cmhk5g88, cmhk5g118, cmhk5g128, cmhk5g500a, cmhk5g500b, cmhk5g500c].map(cardLine),
+        },
+        {
+          kind: "p",
+          text: `350GB 有 ${cmhk5g88.contractMonths} 個月牌面 HK$${cmhk5g88.monthlyFee}、${cmhk5g118.contractMonths} 個月牌面 HK$${cmhk5g118.monthlyFee}、${cmhk5g128.contractMonths} 個月牌面 HK$${cmhk5g128.monthlyFee}。500GB 有 ${cmhk5g500a.contractMonths} 個月牌面 HK$${cmhk5g500a.monthlyFee}、${cmhk5g500b.contractMonths} 個月牌面 HK$${cmhk5g500b.monthlyFee}、${cmhk5g500c.contractMonths} 個月牌面 HK$${cmhk5g500c.monthlyFee}。六張都寫 7 日冷靜期，安裝欄寫免拉線、隨插即用。禮遇寫租借，冇寫送出，亦冇另寫合約期滿要歸還。`,
+        },
+        { kind: "formula", text: totalFormula(cmhk5g88) },
+      ],
+      {
+        matrix: home5gMatrix(
+          cmhk5g,
+          `中國移動香港 5G 家居參考計劃（${cmhk5g.length} 張，牌面月費）`,
+          "高速數據用完之後跟該卡公平使用。P2P 及 Thunder 下載限速至 128kbps 寫喺每一張卡。",
+        ),
+        jumps: [
+          {
+            href: "/plans?cat=home5g&provider=cmhk",
+            label: "5G 家居",
+            labelEn: "5G home",
+          },
+        ],
+      },
+    ),
+    section(
+      "光纖、村屋同 5G 家居唔好混用",
+      [
+        {
+          kind: "p",
+          text: `中國移動香港家居光纖同5G家居係兩套卡，村屋光纖另有HK$${cmhk218.monthlyFee}。`,
+        },
+        {
+          kind: "p",
+          text: `公屋、居屋同私樓光纖用同一對 1000M 卡，牌面 HK$${cmhk88.monthlyFee} 同 HK$${cmhk98.monthlyFee}，唔係三個樓類三種光纖價。村屋係另外兩張 1000M 卡，牌面 HK$${cmhk218.monthlyFee} 同 HK$${cmhk378.monthlyFee}。5G 家居各樓類都列，牌面 HK$${cmhk5gMin} 至 HK$${cmhk5gMax}，網絡寫 5G 無線，唔係光纖入屋。`,
+        },
+      ],
+      {
+        matrix: {
+          caption: "中國移動香港：家居光纖、村屋光纖同 5G 家居",
+          keepWords: true,
+          headers: ["項目", "公屋／居屋／私樓光纖", "村屋光纖", "5G 家居"],
+          rows: [
+            [
+              "代表卡",
+              `${link(cmhk88)}；${link(cmhk98)}`,
+              `${link(cmhk218)}；${link(cmhk378)}`,
+              link(cmhk5g88),
+            ],
+            [
+              "牌面同合約",
+              `HK$${cmhk88.monthlyFee}／${cmhk88.contractMonths} 個月／豁免 ${cmhk88.freeMonths}；HK$${cmhk98.monthlyFee}／${cmhk98.contractMonths} 個月／豁免 ${cmhk98.freeMonths}`,
+              `HK$${cmhk218.monthlyFee} 或 HK$${cmhk378.monthlyFee}／${cmhk218.contractMonths} 個月`,
+              `350GB HK$${cmhk5g88.monthlyFee}／${cmhk5g88.contractMonths} 個月。全組 ${feeBand(cmhk5g)}`,
+            ],
+            ["網絡", "光纖入屋，卡名寫 1000M", "光纖入屋，只適用村屋", "5G 無線（Wi-Fi 7），限制寫 100M 至 1000M"],
+            ["路由器", "卡上未列型號", "卡上未列型號", cmhkRentRouter],
+            ["按金同公平使用", "卡上未寫按金豁免或 P2P 限速", "卡上未寫按金豁免或 P2P 限速", `${cmhkDeposit}。${cmhk5g88.fupNote ?? ""}`],
+          ],
+        },
+      },
+    ),
+    section("延伸閱讀同官方核對", [
+      {
+        kind: "p",
+        text: "中國移動香港覆蓋同最終合約以電訊商確認為準，並可對照通訊辦。",
+      },
+      {
+        kind: "p",
+        text: "系列總表見 [2027 香港電訊及寬頻月費比較](/guides/hk-telecom-broadband-price-comparison)。村屋見[村屋光纖](/guides/village)。5G 家居見 [5G 家居點揀](/guides/home5g)。",
+      },
+      {
+        kind: "ul",
+        items: [
+          "[2027 香港電訊及寬頻月費比較](/guides/hk-telecom-broadband-price-comparison)",
+          "[香港寬頻月費比較](/guides/hkbn-broadband-plans)",
+          "[網上行月費比較](/guides/netvigator-broadband-plans)",
+          "[HGC 月費比較](/guides/hgc-broadband-plans)",
+          "[有線寬頻月費比較](/guides/icable-broadband-plans)",
+          "[村屋光纖](/guides/village)",
+          "[5G 家居點揀](/guides/home5g)",
+          "[合約總成本點計](/guides/broadband-total-cost)",
+          "[通訊事務管理局辦公室](https://www.ofca.gov.hk/)",
+          "[香港房屋委員會](https://www.housingauthority.gov.hk/)",
+          "[香港房屋協會](https://www.hkhs.com/)",
+        ],
+      },
+    ]),
+  ];
+}
+
+function cmhkBodyEn(): GuideSection[] {
+  return [
+    section(
+      "Plan overview",
+      [
+        {
+          kind: "p",
+          text: `This page cites ${cmhkFibre.length} CMHK home-fibre reference plans. The table lists the labelled fee, term and housing.`,
+        },
+        {
+          kind: "p",
+          text: `The public fibre filter shows ${cmhkFibreListed} without an address. ${cmhk5g.length} 5G home plans are listed separately and are not folded into the fibre fees.`,
+        },
+      ],
+      {
+        matrix: overviewEn(
+          cmhkFibre,
+          `CMHK home-fibre reference plans cited here (${cmhkFibre.length} cards, labelled fees)`,
+          "Two cards share the name 1000M FTTH (36 months). One is labelled HK$88 with 0 waived months. The other is HK$98 with 3 waived months.",
+        ),
+        jumps: filterJumps("cmhk", true),
+      },
+    ),
+    section("Public, HOS and private 1000M", [
+      {
+        kind: "p",
+        text: `CMHK lists two 1000M fibre cards for public housing, HOS and private buildings, labelled HK$${cmhk88.monthlyFee} and HK$${cmhk98.monthlyFee}.`,
+      },
+      {
+        kind: "p",
+        text: `${cardLineEn(cmhk88)} The stored name and the speed are both 1000M. Waived months are ${cmhk88.freeMonths}, so the catalogue average equals the labelled fee. ${cardLineEn(cmhk98)} The perk waives months 2, 5 and 7. The catalogue average is ${formatFee(averageFee(cmhk98))}.`,
+      },
+      { kind: "formula", text: averageFormula(cmhk98) },
+      { kind: "formula", text: totalFormula(cmhk98) },
+      { kind: "formula", text: totalFormula(cmhk88) },
+    ]),
+    section("Village 1000M", [
+      {
+        kind: "p",
+        text: `CMHK village 1000M has a specified-address card at HK$${cmhk218.monthlyFee} and a list-price card at HK$${cmhk378.monthlyFee}.`,
+      },
+      { kind: "p", text: VILLAGE_SPECIFIED_ADDRESS_CITE_EN },
+      { kind: "formula", text: totalFormula(cmhk218) },
+      { kind: "formula", text: totalFormula(cmhk378) },
+    ]),
+    section("5G home", [
+      {
+        kind: "p",
+        text: `One CMHK 5G home card is 350GB at HK$${cmhk5g88.monthlyFee} for ${cmhk5g88.contractMonths} months, with a rented router.`,
+      },
+      {
+        kind: "p",
+        text: `All ${cmhk5g.length} cards say 「${cmhkRentRouter}」 and 「${cmhkDeposit}」. Fair use says P2P and Thunder downloads are limited to 128kbps. The fibre cards do not. The rented-router perk does not add a separate end-of-contract return sentence.`,
+      },
+      { kind: "formula", text: totalFormula(cmhk5g88) },
+    ]),
+    section("Do not mix fibre, village and 5G home", [
+      {
+        kind: "p",
+        text: `CMHK home fibre and 5G home are different cards. Village fibre is a third pair, at HK$${cmhk218.monthlyFee} and HK$${cmhk378.monthlyFee}.`,
+      },
+      {
+        kind: "p",
+        text: `Public, HOS and private fibre share the HK$${cmhk88.monthlyFee} and HK$${cmhk98.monthlyFee} cards. 5G home runs from HK$${cmhk5gMin} to HK$${cmhk5gMax} and is a wireless plan, not fibre-to-the-home.`,
+      },
+    ]),
+    section("Further reading", [
+      {
+        kind: "p",
+        text: "CMHK coverage and the contract you sign are confirmed by the carrier. OFCA is the official consumer-telecom reference.",
+      },
+      {
+        kind: "ul",
+        items: [
+          "[2027 Hong Kong telecom fee guide](/guides/hk-telecom-broadband-price-comparison)",
+          "[HKBN monthly fees](/guides/hkbn-broadband-plans)",
+          "[Netvigator monthly fees](/guides/netvigator-broadband-plans)",
+          "[Village fibre](/guides/village)",
+          "[5G home](/guides/home5g)",
+          "[OFCA](https://www.ofca.gov.hk/)",
+        ],
+      },
+    ]),
+  ];
+}
+
+function hgcBody(): GuideSection[] {
+  return [
+    section(
+      "計劃總覽",
+      [
+        {
+          kind: "p",
+          text: `HGC呢${hgcPlans.length}個家居光纖參考計劃，下表列牌面月費、合約月數同適用樓類。`,
+        },
+        {
+          kind: "p",
+          text: `本頁引用 ${hgcPlans.length} 個。公開格價頁唔揀地址時見到 ${hgcListed} 個。新居屋／簡約公屋 2000M 要揀中指定新入伙屋苑先顯示；其餘 ${hgcListed} 個唔使揀地址。公居屋要分開撳公屋同居屋。`,
+        },
+      ],
+      {
+        matrix: overview(
+          hgcPlans,
+          `HGC 家居光纖參考計劃（本頁引用 ${hgcPlans.length} 張，牌面月費）`,
+          "括號入面嘅 2000M 唔好同 1000M 牌面加埋當同一個速度。村屋係另一組牌面。",
+          "卡上未列路由器型號",
+        ),
+        jumps: filterJumps("hgc", false),
+      },
+    ),
+    section("公居屋 1000M 牌面 HK$75", [
+      {
+        kind: "p",
+        text: `HGC公居屋1000M轉台卡牌面HK$${hgc75.monthlyFee}、${hgc75.contractMonths}個月，唔揀地址都會列出。`,
+      },
+      {
+        kind: "p",
+        text: `${cardLine(hgc75)}速度 1000M，適用公屋同居屋，禮遇寫豁免搬遷費，安裝費欄寫豁免安裝費。豁免月數係 ${hgc75.freeMonths}，目錄平均月費等於牌面。呢張唔使揀地址。`,
+      },
+    ]),
+    section("新居屋同簡約公屋 2000M", [
+      {
+        kind: "p",
+        text: `HGC新居屋及簡約公屋2000M牌面HK$${hgcIntake.monthlyFee}，只限${hgcIntakeCount}個指定新入伙屋苑。`,
+      },
+      {
+        kind: "p",
+        text: `${cardLine(hgcIntake)}速度 2000M，卡名寫新居屋／簡約公屋，禮遇寫送指定 Wi-Fi 7 路由器同豁免搬遷費。呢張要揀中指定新入伙屋苑先顯示，唔揀地址唔會出現。上面嗰張公居屋 1000M 牌面同樣 HK$${hgc75.monthlyFee}，但係 1000M，而且唔使揀地址。兩張唔可以當成同一條計劃。`,
+      },
+    ]),
+    section("36 個月同 39 個月", [
+      {
+        kind: "p",
+        text: `HGC公居屋1000M有${hgc75.contractMonths}個月牌面HK$${hgc75.monthlyFee}，同${hgc89Public.contractMonths}個月牌面HK$${hgc89Public.monthlyFee}。`,
+      },
+      {
+        kind: "p",
+        text: `${cardLine(hgc89Public)}禮遇寫送指定 TP-Link Wi-Fi 6 路由器、家居電話服務同豁免搬遷費。兩張都係豁免 ${hgc75.freeMonths} 個月，目錄平均月費等於牌面。39 個月嗰張多咗路由器同家居電話，唔好只把兩張牌面相減。合約期牌面合計如下。`,
+      },
+      { kind: "formula", text: totalFormula(hgc75) },
+      { kind: "formula", text: totalFormula(hgc89Public) },
+    ]),
+    section("私樓 1000M 同 2000M", [
+      {
+        kind: "p",
+        text: `HGC私人樓宇1000M牌面HK$${hgc89Private.monthlyFee}、${hgc89Private.contractMonths}個月，2000M牌面HK$${hgc2000Private.monthlyFee}、${hgc2000Private.contractMonths}個月。`,
+      },
+      {
+        kind: "p",
+        text: `${cardLine(hgc89Private)}禮遇同公居屋 39 個月卡一樣，有 TP-Link Wi-Fi 6 同家居電話，但只適用私人樓宇。${cardLine(hgc2000Private)}速度 2000M，禮遇只寫豁免搬遷費，未列路由器型號。${cardLine(hgcStudent)}只適用私人樓宇，12 個月，安裝費欄寫安裝費 HK$180，呢筆唔包喺牌面月費入面。`,
+      },
+      { kind: "formula", text: totalFormula(hgc89Private) },
+      { kind: "formula", text: totalFormula(hgc2000Private) },
+      { kind: "formula", text: totalFormula(hgcStudent) },
+      {
+        kind: "p",
+        text: `留學生卡合約期牌面合計係上面第三條。安裝費 HK$180 另計，未加進呢條合計。公居屋 2000M 另有 ${link(hgc2000Public)}，牌面 HK$${hgc2000Public.monthlyFee}、${hgc2000Public.contractMonths} 個月，同樣未列路由器型號。`,
+      },
+    ]),
+    section("村屋", [
+      {
+        kind: "p",
+        text: `HGC村屋光纖牌面由HK$${hgcVillageLo.monthlyFee}至HK$${hgcVillageHi.monthlyFee}，只適用指定村屋地址。`,
+      },
+      {
+        kind: "ul",
+        items: hgcVillage.map(cardLine),
+      },
+      {
+        kind: "p",
+        text: `六張都寫須預繳 HK$300，限制欄寫僅適用指定村屋地址，不適用公屋、居屋及私人樓宇。預繳冇對應嘅每月回贈，所以唔會拉低牌面月費。目錄平均月費仍然等於各張卡嘅牌面。`,
+      },
+    ]),
+    section(
+      "搬遷、光纖入屋同路由器",
+      [
+        {
+          kind: "p",
+          text: `HGC呢${hgcPlans.length}張卡網絡欄都寫光纖入屋，2000M卡未列LAN埠速率。`,
+        },
+        {
+          kind: "p",
+          text: `${hgcPlans.length} 張卡禮遇都寫豁免搬遷費，冇寫一筆搬遷津貼金額。卡上寫光纖入屋。2000M 卡，包括新居屋嗰張同公居屋、私樓、村屋 2G，都未列 LAN 埠速率，亦未寫要用幾多 Gigabit 先用得盡。新居屋 2000M 寫送指定 Wi-Fi 7 路由器，未寫型號。`,
+        },
+      ],
+      {
+        matrix: {
+          caption: "HGC 1000M、2000M 同村屋：合約同硬件",
+          keepWords: true,
+          headers: ["項目", "公居屋 1000M", "新居屋 2000M", "私樓 2000M", "村屋"],
+          rows: [
+            ["代表卡", `${link(hgc75)}；${link(hgc89Public)}`, link(hgcIntake), link(hgc2000Private), `${link(hgcVillageLo)}；${link(hgcVillageHi)}`],
+            [
+              "牌面同合約",
+              `HK$${hgc75.monthlyFee}／${hgc75.contractMonths} 個月；HK$${hgc89Public.monthlyFee}／${hgc89Public.contractMonths} 個月`,
+              `HK$${hgcIntake.monthlyFee}／${hgcIntake.contractMonths} 個月，${hgcIntakeCount} 個指定新入伙屋苑`,
+              `HK$${hgc2000Private.monthlyFee}／${hgc2000Private.contractMonths} 個月`,
+              `${feeBand(hgcVillage)}／月`,
+            ],
+            ["顯示", "唔揀地址都會列出", "要揀中指定新入伙屋苑先顯示", "唔揀地址都會列出", "唔揀地址都會列出；地址要核對門牌"],
+            ["路由器", "HK$75 未列型號；HK$89 送 TP-Link Wi-Fi 6", "送指定 Wi-Fi 7 路由器，未列型號", "卡上未列路由器型號", "部分卡送 EX141、Wi-Fi 6 或 Wi-Fi 7"],
+            ["搬遷", "豁免搬遷費", "豁免搬遷費", "豁免搬遷費", "豁免搬遷費，另須預繳 HK$300"],
+          ],
+        },
+      },
+    ),
+    section("延伸閱讀同官方核對", [
+      {
+        kind: "p",
+        text: "HGC覆蓋同最終合約以電訊商確認為準，並可對照通訊辦同房委會。",
+      },
+      {
+        kind: "p",
+        text: "系列總表見 [2027 香港電訊及寬頻月費比較](/guides/hk-telecom-broadband-price-comparison)。新入伙見 [2027 新入伙收樓時間表](/guides/new-estate-intake-broadband-timeline)。",
+      },
+      {
+        kind: "ul",
+        items: [
+          "[2027 香港電訊及寬頻月費比較](/guides/hk-telecom-broadband-price-comparison)",
+          "[香港寬頻月費比較](/guides/hkbn-broadband-plans)",
+          "[網上行月費比較](/guides/netvigator-broadband-plans)",
+          "[中國移動香港寬頻比較](/guides/cmhk-broadband-plans)",
+          "[有線寬頻月費比較](/guides/icable-broadband-plans)",
+          "[新入伙屋苑](/new-intake)",
+          "[村屋光纖](/guides/village)",
+          "[通訊事務管理局辦公室](https://www.ofca.gov.hk/)",
+          "[香港房屋委員會](https://www.housingauthority.gov.hk/)",
+          "[香港房屋協會](https://www.hkhs.com/)",
+        ],
+      },
+    ]),
+  ];
+}
+
+function hgcBodyEn(): GuideSection[] {
+  return [
+    section(
+      "Plan overview",
+      [
+        {
+          kind: "p",
+          text: `This page cites ${hgcPlans.length} HGC home-fibre reference plans. The table lists labelled fees, terms and housing.`,
+        },
+        {
+          kind: "p",
+          text: `The public filter with no address shows ${hgcListed}. The new-HOS 2000M card appears only after a named new-intake estate is selected.`,
+        },
+      ],
+      {
+        matrix: overviewEn(
+          hgcPlans,
+          `HGC home-fibre reference plans cited here (${hgcPlans.length} cards)`,
+          "The 2000M fees in parentheses are a different speed from 1000M. Village fees are a separate band.",
+        ),
+        jumps: filterJumps("hgc", true),
+      },
+    ),
+    section("Public and HOS 1000M at HK$75", [
+      {
+        kind: "p",
+        text: `HGC’s public and HOS 1000M transfer card is HK$${hgc75.monthlyFee} for ${hgc75.contractMonths} months, and it is listed with no address selected.`,
+      },
+      { kind: "p", text: `${cardLineEn(hgc75)} The perk waives the relocation fee. Waived months are 0, so the catalogue average equals the labelled fee.` },
+    ]),
+    section("New HOS and light public housing 2000M", [
+      {
+        kind: "p",
+        text: `HGC’s new-HOS and light-public-housing 2000M card is HK$${hgcIntake.monthlyFee}, limited to ${hgcIntakeCount} named new-intake estates.`,
+      },
+      {
+        kind: "p",
+        text: `${cardLineEn(hgcIntake)} It is hidden until one of those estates is selected. The HK$${hgc75.monthlyFee} card above is 1000M and does not need an address. They are not the same plan.`,
+      },
+    ]),
+    section("36 months and 39 months", [
+      {
+        kind: "p",
+        text: `HGC public and HOS 1000M is HK$${hgc75.monthlyFee} for ${hgc75.contractMonths} months, or HK$${hgc89Public.monthlyFee} for ${hgc89Public.contractMonths} months.`,
+      },
+      {
+        kind: "p",
+        text: `The ${hgc89Public.contractMonths}-month card adds a TP-Link Wi-Fi 6 router and a home phone. Both waive 0 months. The totals below are labelled fee times term.`,
+      },
+      { kind: "formula", text: totalFormula(hgc75) },
+      { kind: "formula", text: totalFormula(hgc89Public) },
+    ]),
+    section("Private 1000M and 2000M", [
+      {
+        kind: "p",
+        text: `HGC private 1000M is HK$${hgc89Private.monthlyFee} for ${hgc89Private.contractMonths} months. Private 2000M is HK$${hgc2000Private.monthlyFee} for ${hgc2000Private.contractMonths} months.`,
+      },
+      {
+        kind: "p",
+        text: `${cardLineEn(hgcStudent)} Installation is HK$180 and is not inside the monthly fee. The 2000M cards do not list a LAN-port speed.`,
+      },
+      { kind: "formula", text: totalFormula(hgc2000Private) },
+      { kind: "formula", text: totalFormula(hgcStudent) },
+    ]),
+    section("Village", [
+      {
+        kind: "p",
+        text: `HGC village fibre runs from HK$${hgcVillageLo.monthlyFee} to HK$${hgcVillageHi.monthlyFee}, at specified village addresses only.`,
+      },
+      {
+        kind: "p",
+        text: "Each village card says prepay HK$300. None of them lists a monthly credit against that prepayment, so the catalogue average stays on the labelled fee.",
+      },
+    ]),
+    section("Relocation, fibre and routers", [
+      {
+        kind: "p",
+        text: `All ${hgcPlans.length} HGC cards say fibre-to-the-home. The 2000M cards do not list a LAN-port speed.`,
+      },
+      {
+        kind: "p",
+        text: "Every cited card waives the relocation fee and does not state a dollar subsidy. The new-intake 2000M card includes an unnamed Wi-Fi 7 router.",
+      },
+    ]),
+    section("Further reading", [
+      {
+        kind: "p",
+        text: "HGC coverage and the signed contract are confirmed by the carrier.",
+      },
+      {
+        kind: "ul",
+        items: [
+          "[2027 Hong Kong telecom fee guide](/guides/hk-telecom-broadband-price-comparison)",
+          "[HKBN monthly fees](/guides/hkbn-broadband-plans)",
+          "[OFCA](https://www.ofca.gov.hk/)",
+          "[Hong Kong Housing Authority](https://www.housingauthority.gov.hk/)",
+          "[Hong Kong Housing Society](https://www.hkhs.com/)",
+        ],
+      },
+    ]),
+  ];
+}
+
+function icableBody(): GuideSection[] {
+  return [
+    section(
+      "計劃總覽",
+      [
+        {
+          kind: "p",
+          text: `有線寬頻呢${icablePlans.length}個家居光纖參考計劃，下表列牌面月費、合約月數同適用樓類。`,
+        },
+        {
+          kind: "p",
+          text: `本頁引用 ${icablePlans.length} 個，公開格價頁唔揀地址時見到 ${icableListed} 個。速度有 200M、1000M 同 2000M。**200M** 只得一行，唔好把 HK$${ic200.monthlyFee} 讀成 1000M。`,
+        },
+      ],
+      {
+        matrix: mark200(
+          icablePlans,
+          overview(
+            icablePlans,
+            `有線寬頻家居光纖參考計劃（本頁引用 ${icablePlans.length} 張，牌面月費）`,
+            `**200M** 標註嗰行係 200M 光纖，牌面 HK$${ic200.monthlyFee}，唔計入任何 1000M 牌面區間。`,
+            "卡上未列路由器型號",
+          ),
+        ),
+        jumps: filterJumps("icable", false),
+      },
+    ),
+    section("200M", [
+      {
+        kind: "p",
+        text: `有線寬頻200M卡牌面HK$${ic200.monthlyFee}、${ic200.contractMonths}個月，唔計入任何1000M牌面區間。`,
+      },
+      {
+        kind: "p",
+        text: `${cardLine(ic200)}速度係 **200M**，適用公屋、居屋及私人樓宇，禮遇寫豁免搬遷費，未列路由器型號。下面 1000M 區間唔包括呢張卡。`,
+      },
+      { kind: "formula", text: totalFormula(ic200) },
+    ]),
+    section("指定屋苑 1000M 牌面 HK$58", [
+      {
+        kind: "p",
+        text: `有線寬頻指定屋苑1000M牌面HK$${ic58.monthlyFee}、${ic58.contractMonths}個月，限制欄寫不適用村屋。`,
+      },
+      {
+        kind: "p",
+        text: `${cardLine(ic58)}卡名寫指定屋苑，速度 1000M。限制欄寫「${ic58.limits ?? ""}」適用公屋、居屋及私人樓宇。格價頁唔揀地址都睇到呢張卡；卡上冇另附一份屋苑名單，地址仍要電訊商確認。唔適用村屋。`,
+      },
+    ]),
+    section("其餘 1000M", [
+      {
+        kind: "p",
+        text: `有線寬頻其餘1000M卡，公居屋同私樓都有牌面HK$${icPrivate88.monthlyFee}或HK$${icMytv.monthlyFee}，公居屋另有HK$${icPublic36.monthlyFee}。`,
+      },
+      {
+        kind: "ul",
+        items: [cardLine(icPrivate88), cardLine(icPublic48), cardLine(icPublic36), cardLine(icMytv)],
+      },
+      {
+        kind: "p",
+        text: `${link(icPrivate88)} 只適用私人樓宇，${icPrivate88.contractMonths} 個月，未列路由器。${link(icPublic48)} 同 ${link(icPublic36)} 適用公屋同居屋，都送 TP-Link EX141；一張 ${icPublic48.contractMonths} 個月牌面 HK$${icPublic48.monthlyFee}，一張 ${icPublic36.contractMonths} 個月牌面 HK$${icPublic36.monthlyFee}。${link(icMytv)} 係 1000M 加 myTV Gold，牌面 HK$${icMytv.monthlyFee}，適用公屋、居屋及私人樓宇，禮遇寫豁免首次搬遷費，同其他卡嘅「豁免搬遷費」用字唔同。私樓 2000M 亦係 HK$${ic2000Private.monthlyFee}，但速度係 2000M，唔計入呢段 1000M。`,
+      },
+    ]),
+    section("48 個月長約", [
+      {
+        kind: "p",
+        text: `有線寬頻48個月長約係HK$${ic58.monthlyFee}同公居屋HK$${icPublic48.monthlyFee}，卡上冇寫租住或自住。`,
+      },
+      {
+        kind: "p",
+        text: `${link(ic58)} 係 ${ic58.contractMonths} 個月。${link(icPublic48)} 亦係 ${icPublic48.contractMonths} 個月，並送 EX141。卡上冇分開寫租住定自住，亦冇寫提早完約會收幾多。租住如果未住滿 ${ic58.contractMonths} 個月，要向電訊商問提早終止條款。下面係合約期牌面合計，豁免月數都係 0，所以目錄平均月費等於牌面。`,
+      },
+      { kind: "formula", text: totalFormula(ic58) },
+      { kind: "formula", text: totalFormula(icPublic48) },
+      { kind: "formula", text: totalFormula(icPublic36) },
+      { kind: "formula", text: totalFormula(icPrivate88) },
+    ]),
+    section(
+      "2000M 同光纖入屋",
+      [
+        {
+          kind: "p",
+          text: `有線寬頻2000M卡未列LAN埠速率，公居屋牌面HK$${ic2000Public36.monthlyFee}同HK$${ic2000Public24.monthlyFee}。`,
+        },
+        {
+          kind: "p",
+          text: `${cardLine(ic2000Private)}只適用私人樓宇。${cardLine(ic2000Public36)}同 ${cardLine(ic2000Public24)} 適用公屋同居屋，都送 TP-Link AX55。三張都寫光纖入屋，都未列 LAN 埠速率。私樓呢張牌面 HK$${ic2000Private.monthlyFee} 同 myTV 1000M 一樣數字，速度先至係 2000M。`,
+        },
+        { kind: "formula", text: totalFormula(ic2000Private) },
+        { kind: "formula", text: totalFormula(ic2000Public36) },
+        { kind: "formula", text: totalFormula(ic2000Public24) },
+      ],
+      {
+        matrix: {
+          caption: "有線寬頻：200M、指定屋苑 1000M、公居屋 1000M 同 2000M",
+          keepWords: true,
+          headers: ["項目", "200M", "指定屋苑 1000M", "公居屋 1000M", "公居屋 2000M"],
+          rows: [
+            ["代表卡", link(ic200), link(ic58), `${link(icPublic48)}；${link(icPublic36)}`, `${link(ic2000Public36)}；${link(ic2000Public24)}`],
+            [
+              "牌面同合約",
+              `HK$${ic200.monthlyFee}／${ic200.contractMonths} 個月`,
+              `HK$${ic58.monthlyFee}／${ic58.contractMonths} 個月`,
+              `HK$${icPublic48.monthlyFee}／${icPublic48.contractMonths} 個月；HK$${icPublic36.monthlyFee}／${icPublic36.contractMonths} 個月`,
+              `HK$${ic2000Public36.monthlyFee}／${ic2000Public36.contractMonths} 個月；HK$${ic2000Public24.monthlyFee}／${ic2000Public24.contractMonths} 個月`,
+            ],
+            ["路由器", "卡上未列型號", "卡上未列型號", "TP-Link EX141", "TP-Link AX55"],
+            ["樓類", "公屋、居屋、私樓", "公屋、居屋、私樓；不適用村屋", "公屋、居屋", "公屋、居屋"],
+            ["網絡", "光纖入屋", "光纖入屋", "光纖入屋", "光纖入屋；未列 LAN 埠速率"],
+          ],
+        },
+      },
+    ),
+    section("延伸閱讀同官方核對", [
+      {
+        kind: "p",
+        text: "有線寬頻覆蓋同最終合約以電訊商確認為準，並可對照通訊辦同房委會。",
+      },
+      {
+        kind: "p",
+        text: "系列總表見 [2027 香港電訊及寬頻月費比較](/guides/hk-telecom-broadband-price-comparison)。村屋見[村屋光纖](/guides/village)。",
+      },
+      {
+        kind: "ul",
+        items: [
+          "[2027 香港電訊及寬頻月費比較](/guides/hk-telecom-broadband-price-comparison)",
+          "[香港寬頻月費比較](/guides/hkbn-broadband-plans)",
+          "[網上行月費比較](/guides/netvigator-broadband-plans)",
+          "[中國移動香港寬頻比較](/guides/cmhk-broadband-plans)",
+          "[HGC 月費比較](/guides/hgc-broadband-plans)",
+          "[村屋光纖](/guides/village)",
+          "[合約總成本點計](/guides/broadband-total-cost)",
+          "[月費以外：安裝費、預繳、合約](/guides/contract-fees)",
+          "[通訊事務管理局辦公室](https://www.ofca.gov.hk/)",
+          "[香港房屋委員會](https://www.housingauthority.gov.hk/)",
+          "[香港房屋協會](https://www.hkhs.com/)",
+        ],
+      },
+    ]),
+  ];
+}
+
+function icableBodyEn(): GuideSection[] {
+  return [
+    section(
+      "Plan overview",
+      [
+        {
+          kind: "p",
+          text: `This page cites ${icablePlans.length} i-CABLE home-fibre reference plans. Speeds are 200M, 1000M and 2000M.`,
+        },
+        {
+          kind: "p",
+          text: `The row marked 200M is HK$${ic200.monthlyFee}. It is not part of the 1000M band. The public filter shows all ${icableListed} without an address.`,
+        },
+      ],
+      {
+        matrix: mark200(
+          icablePlans,
+          overviewEn(
+            icablePlans,
+            `i-CABLE home-fibre reference plans cited here (${icablePlans.length} cards)`,
+            `The row marked 200M is a 200M plan at HK$${ic200.monthlyFee}. It is outside every 1000M band.`,
+          ),
+        ),
+        jumps: filterJumps("icable", true),
+      },
+    ),
+    section("200M", [
+      {
+        kind: "p",
+        text: `The i-CABLE 200M card is HK$${ic200.monthlyFee} for ${ic200.contractMonths} months, and it is not inside any 1000M band.`,
+      },
+      { kind: "formula", text: totalFormula(ic200) },
+    ]),
+    section("Designated-estate 1000M at HK$58", [
+      {
+        kind: "p",
+        text: `The designated-estate 1000M card is HK$${ic58.monthlyFee} for ${ic58.contractMonths} months, and the limits say it is not for village houses.`,
+      },
+      {
+        kind: "p",
+        text: `${cardLineEn(ic58)} The name says designated estate. The public compare page lists it with no address selected. The card does not attach a separate estate list. Coverage still has to be confirmed.`,
+      },
+    ]),
+    section("The other 1000M cards", [
+      {
+        kind: "p",
+        text: `Other 1000M cards include HK$${icPrivate88.monthlyFee} and the myTV bundle at HK$${icMytv.monthlyFee}. Public and HOS also have HK$${icPublic36.monthlyFee}.`,
+      },
+      {
+        kind: "p",
+        text: `${cardLineEn(icPublic48)} includes a TP-Link EX141. ${cardLineEn(icMytv)} says the first relocation is waived, which is not the same wording as a general relocation waiver. The private 2000M card is also HK$${ic2000Private.monthlyFee}, at 2000M.`,
+      },
+    ]),
+    section("48-month terms", [
+      {
+        kind: "p",
+        text: `The 48-month cards are HK$${ic58.monthlyFee} and public/HOS HK$${icPublic48.monthlyFee}. Neither card splits tenants from owner-occupiers.`,
+      },
+      {
+        kind: "p",
+        text: "The cards do not state an early-exit fee. A tenant who may move before month 48 should ask the carrier what ending the contract costs. Waived months are 0, so the catalogue average equals the labelled fee.",
+      },
+      { kind: "formula", text: totalFormula(ic58) },
+      { kind: "formula", text: totalFormula(icPublic48) },
+      { kind: "formula", text: totalFormula(icPublic36) },
+    ]),
+    section("2000M and fibre-to-the-home", [
+      {
+        kind: "p",
+        text: `The 2000M cards do not list a LAN-port speed. Public and HOS are HK$${ic2000Public36.monthlyFee} and HK$${ic2000Public24.monthlyFee}.`,
+      },
+      {
+        kind: "p",
+        text: `${cardLineEn(ic2000Public36)} and ${cardLineEn(ic2000Public24)} include a TP-Link AX55. Every cited card says fibre-to-the-home.`,
+      },
+      { kind: "formula", text: totalFormula(ic2000Public36) },
+      { kind: "formula", text: totalFormula(ic2000Public24) },
+    ]),
+    section("Further reading", [
+      {
+        kind: "p",
+        text: "i-CABLE coverage and the signed contract are confirmed by the carrier.",
+      },
+      {
+        kind: "ul",
+        items: [
+          "[2027 Hong Kong telecom fee guide](/guides/hk-telecom-broadband-price-comparison)",
+          "[Village fibre](/guides/village)",
+          "[OFCA](https://www.ofca.gov.hk/)",
+          "[Hong Kong Housing Authority](https://www.housingauthority.gov.hk/)",
+          "[Hong Kong Housing Society](https://www.hkhs.com/)",
+        ],
+      },
+    ]),
+  ];
+}
+
+const cmhkFaq = [
+  {
+    q: "中國移動香港兩張 1000M、36 個月卡有咩分別？",
+    a: `兩張卡名都寫 1000M 光纖入屋（36 個月），速度都係 1000M，適用公屋、居屋及私人樓宇。一張牌面 HK$${cmhk88.monthlyFee}、豁免 ${cmhk88.freeMonths} 個月，禮遇寫豁免安裝費，目錄平均月費等於牌面。另一張牌面 HK$${cmhk98.monthlyFee}、豁免 ${cmhk98.freeMonths} 個月，禮遇寫第 2、第 5 及第 7 個月免月費。算式係 HK$${cmhk98.monthlyFee} × ${paidMonths(cmhk98)} ÷ ${cmhk98.contractMonths}，目錄平均月費係 ${formatFee(averageFee(cmhk98))}。`,
+  },
+  {
+    q: "中國移動香港村屋 HK$218 係咪所有村屋？",
+    a: `${VILLAGE_SPECIFIED_ADDRESS_CITE}同系列正價卡牌面 HK$${cmhk378.monthlyFee}、${cmhk378.contractMonths} 個月。兩張都只適用村屋，而且 HGC 已有光纖覆蓋嘅村屋不適用。`,
+  },
+  {
+    q: "公屋、私樓同村屋係咪同一牌面？",
+    a: `公屋、居屋同私樓光纖用同一對卡，牌面 HK$${cmhk88.monthlyFee} 同 HK$${cmhk98.monthlyFee}。村屋係另一對，牌面 HK$${cmhk218.monthlyFee} 同 HK$${cmhk378.monthlyFee}。5G 家居又係另一組，牌面 HK$${cmhk5gMin} 至 HK$${cmhk5gMax}，各樓類都列。`,
+  },
+  {
+    q: "5G 家居 HK$88 同光纖 HK$88 係咪同一張卡？",
+    a: `唔係。光纖 HK$${cmhk88.monthlyFee} 係 1000M、${cmhk88.contractMonths} 個月、豁免 ${cmhk88.freeMonths} 個月，未列路由器。5G 家居 HK$${cmhk5g88.monthlyFee} 係 350GB、${cmhk5g88.contractMonths} 個月，禮遇寫租借 Wi-Fi 7 路由器。合約期牌面合計分別係 HK$${cmhk88.monthlyFee} × ${cmhk88.contractMonths} 同 HK$${cmhk5g88.monthlyFee} × ${cmhk5g88.contractMonths}。`,
+  },
+  {
+    q: "信用卡自動轉賬豁免按金 HK$1,500 同 P2P 128kbps 寫喺邊張卡？",
+    a: `寫喺 ${cmhk5g.length} 張 5G 家居卡，唔寫喺家居光纖卡。禮遇寫「${cmhkDeposit}」。公平使用寫 P2P 及 Thunder 下載限速至 128kbps。光纖卡未寫按金豁免，亦未寫 P2P 限速。`,
+  },
+  {
+    q: "5G 家居路由器完約要唔要還？",
+    a: `${cmhk5g.length} 張卡禮遇都寫「${cmhkRentRouter}」，冇寫送出，亦冇另寫一句合約期滿要歸還。家居光纖卡未列路由器型號。還機細節以電訊商合約為準。`,
+  },
+];
+
+const cmhkFaqEn = [
+  {
+    q: "What is the difference between the two CMHK 1000M, 36-month cards?",
+    a: `Both names say 1000M FTTH for 36 months, and both speeds are 1000M, for public housing, HOS and private buildings. One is labelled HK$${cmhk88.monthlyFee} with ${cmhk88.freeMonths} waived months. The other is HK$${cmhk98.monthlyFee} with ${cmhk98.freeMonths} waived months, in months 2, 5 and 7. Its catalogue average is ${formatFee(averageFee(cmhk98))}.`,
+  },
+  {
+    q: "Is CMHK village HK$218 every village house?",
+    a: `${VILLAGE_SPECIFIED_ADDRESS_CITE_EN} The list-price card is HK$${cmhk378.monthlyFee} for ${cmhk378.contractMonths} months. Both are village only.`,
+  },
+  {
+    q: "Do public, private and village use the same labelled fee?",
+    a: `Public, HOS and private fibre share the HK$${cmhk88.monthlyFee} and HK$${cmhk98.monthlyFee} cards. Village fibre is HK$${cmhk218.monthlyFee} and HK$${cmhk378.monthlyFee}. 5G home is HK$${cmhk5gMin} to HK$${cmhk5gMax}.`,
+  },
+  {
+    q: "Is 5G home at HK$88 the same card as fibre at HK$88?",
+    a: `No. Fibre at HK$${cmhk88.monthlyFee} is 1000M for ${cmhk88.contractMonths} months and does not name a router. 5G home at HK$${cmhk5g88.monthlyFee} is 350GB for ${cmhk5g88.contractMonths} months and rents a Wi-Fi 7 router.`,
+  },
+  {
+    q: "Which cards waive the HK$1,500 deposit and limit P2P to 128kbps?",
+    a: `The ${cmhk5g.length} 5G home cards do. The fibre cards do not. The perk is credit-card autopay waiving the HK$1,500 deposit. Fair use limits P2P and Thunder downloads to 128kbps.`,
+  },
+  {
+    q: "Do you return the 5G home router at the end of the contract?",
+    a: `The cards say the Wi-Fi 7 router is rented. They do not say it is a gift, and they do not add a separate end-of-contract return sentence. The fibre cards do not name a router. The carrier’s contract is what you sign.`,
+  },
+];
+
+const hgcFaq = [
+  {
+    q: "HGC 兩張 HK$75 有咩分別？",
+    a: `公居屋轉台 1000M 牌面 HK$${hgc75.monthlyFee}、${hgc75.contractMonths} 個月，速度 1000M，唔揀地址都會列出。新居屋／簡約公屋 2000M 牌面同樣 HK$${hgcIntake.monthlyFee}、${hgcIntake.contractMonths} 個月，但係 2000M，只限 ${hgcIntakeCount} 個指定新入伙屋苑，要揀中地址先顯示，並寫送指定 Wi-Fi 7 路由器。`,
+  },
+  {
+    q: "HGC 36 個月同 39 個月點計合約合計？",
+    a: `兩張都豁免 0 個月，目錄平均月費等於牌面。公居屋 1000M 牌面 HK$${hgc75.monthlyFee} 乘 ${hgc75.contractMonths} 個月。公居屋 1000M 連 Wi-Fi 6 同家居電話牌面 HK$${hgc89Public.monthlyFee} 乘 ${hgc89Public.contractMonths} 個月。39 個月嗰張多咗路由器同電話，唔好只把牌面相減。`,
+  },
+  {
+    q: "HGC 村屋預繳 HK$300 會唔會拉低月費？",
+    a: `六張村屋卡都寫須預繳 HK$300。預繳冇對應嘅每月回贈，所以唔會拉低牌面月費。村屋牌面由 HK$${hgcVillageLo.monthlyFee} 至 HK$${hgcVillageHi.monthlyFee}，只適用指定村屋地址。`,
+  },
+  {
+    q: "HGC 係咪每張卡都豁免搬遷費？",
+    a: `本頁 ${hgcPlans.length} 張卡禮遇都寫豁免搬遷費，冇寫一筆搬遷津貼金額。村屋卡另外寫須預繳 HK$300。`,
+  },
+  {
+    q: "HGC 2000M 有冇寫 LAN 埠速率？",
+    a: "未寫。新居屋 2000M、公居屋 2000M、私樓 2000M 同村屋 2G 都未列 LAN 埠速率，亦未寫要用幾多 Gigabit 先用得盡。新居屋嗰張寫送指定 Wi-Fi 7 路由器，未寫型號。卡上寫光纖入屋。",
+  },
+  {
+    q: "HGC 留學生卡安裝費係幾多？",
+    a: `留學生 1000M 牌面 HK$${hgcStudent.monthlyFee}、${hgcStudent.contractMonths} 個月，只適用私人樓宇。安裝費欄寫安裝費 HK$180，呢筆唔包喺牌面月費入面。合約期牌面合計係牌面乘 ${hgcStudent.contractMonths} 個月，未加安裝費。`,
+  },
+];
+
+const hgcFaqEn = [
+  {
+    q: "What is the difference between the two HGC HK$75 cards?",
+    a: `Public and HOS 1000M is HK$${hgc75.monthlyFee} for ${hgc75.contractMonths} months and is listed with no address. New HOS and light public housing 2000M is also HK$${hgcIntake.monthlyFee} for ${hgcIntake.contractMonths} months, but it is 2000M, limited to ${hgcIntakeCount} named new-intake estates, and it includes a Wi-Fi 7 router.`,
+  },
+  {
+    q: "How do the 36-month and 39-month HGC totals compare?",
+    a: `Both waive 0 months, so the catalogue average equals the labelled fee. HK$${hgc75.monthlyFee} times ${hgc75.contractMonths} months, beside HK$${hgc89Public.monthlyFee} times ${hgc89Public.contractMonths} months. The longer card adds a Wi-Fi 6 router and a home phone.`,
+  },
+  {
+    q: "Does the HGC village HK$300 prepayment lower the monthly fee?",
+    a: `The village cards say prepay HK$300. They do not list a monthly credit against it, so the catalogue average stays on the labelled fee. Village fees run from HK$${hgcVillageLo.monthlyFee} to HK$${hgcVillageHi.monthlyFee}.`,
+  },
+  {
+    q: "Does every HGC card waive the relocation fee?",
+    a: `All ${hgcPlans.length} cards cited here say the relocation fee is waived. They do not state a dollar subsidy. Village cards also say prepay HK$300.`,
+  },
+  {
+    q: "Do the HGC 2000M cards list a LAN-port speed?",
+    a: "No. The new-intake, public, private and village 2000M cards do not list a LAN-port speed. The new-intake card includes an unnamed Wi-Fi 7 router. The cards say fibre-to-the-home.",
+  },
+  {
+    q: "What is the installation fee on the HGC student card?",
+    a: `The student card is HK$${hgcStudent.monthlyFee} for ${hgcStudent.contractMonths} months, private buildings only. Installation is HK$180 and is not inside the labelled monthly fee.`,
+  },
+];
+
+const icFaq = [
+  {
+    q: "有線寬頻 HK$58 係幾多個月，適唔適用村屋？",
+    a: `指定屋苑 1000M 牌面 HK$${ic58.monthlyFee}、${ic58.contractMonths} 個月。卡名寫指定屋苑。限制欄寫適用公屋、居屋及私人樓宇，不適用村屋。格價頁唔揀地址都睇到呢張卡。`,
+  },
+  {
+    q: "有線寬頻 HK$68 係咪 1000M？",
+    a: `唔係。呢張係 200M，牌面 HK$${ic200.monthlyFee}、${ic200.contractMonths} 個月，適用公屋、居屋及私人樓宇。唔計入任何 1000M 牌面區間。1000M 牌面係 ${feeBand(ic1000)}／月。`,
+  },
+  {
+    q: "有線寬頻 48 個月同 36 個月點計？",
+    a: `豁免月數都係 0，目錄平均月費等於牌面。指定屋苑 HK$${ic58.monthlyFee} 乘 ${ic58.contractMonths} 個月。公居屋 HK$${icPublic48.monthlyFee} 乘 ${icPublic48.contractMonths} 個月，並送 TP-Link EX141。公居屋 HK$${icPublic36.monthlyFee} 乘 ${icPublic36.contractMonths} 個月。卡上冇寫租住定自住，亦冇寫提早終止收費。`,
+  },
+  {
+    q: "有線寬頻邊張卡送路由器？",
+    a: `公居屋 1000M 兩張，${icPublic48.contractMonths} 個月同 ${icPublic36.contractMonths} 個月，都送 TP-Link EX141。公居屋 2000M 兩張送 TP-Link AX55。指定屋苑 HK$${ic58.monthlyFee}、200M HK$${ic200.monthlyFee}、私樓 1000M HK$${icPrivate88.monthlyFee} 同私樓 2000M 都未列路由器型號。`,
+  },
+  {
+    q: "有線寬頻有冇村屋卡？",
+    a: "本頁引用嘅有線寬頻家居光纖卡冇村屋。指定屋苑 1000M 同 myTV 組合都寫不適用村屋。村屋要睇其他電訊商嘅村屋卡。",
+  },
+  {
+    q: "私樓 1000M HK$88 同公居屋 HK$88 係咪同一張？",
+    a: `唔係。私人樓宇 1000M 係 ${icPrivate88.contractMonths} 個月，未列路由器。公居屋 1000M 牌面 HK$${icPublic48.monthlyFee} 係 ${icPublic48.contractMonths} 個月，送 TP-Link EX141。兩張牌面一樣，合約月數同樓類唔同。`,
+  },
+];
+
+const icFaqEn = [
+  {
+    q: "How long is the i-CABLE HK$58 card, and does it cover village houses?",
+    a: `The designated-estate 1000M card is HK$${ic58.monthlyFee} for ${ic58.contractMonths} months. The limits say public housing, HOS and private buildings, not village houses. It is listed with no address selected.`,
+  },
+  {
+    q: "Is the i-CABLE HK$68 card 1000M?",
+    a: `No. It is 200M, labelled HK$${ic200.monthlyFee} for ${ic200.contractMonths} months. It is outside every 1000M band. The 1000M band is ${feeBandEn(ic1000)}/month.`,
+  },
+  {
+    q: "How do the 48-month and 36-month i-CABLE totals compare?",
+    a: `Waived months are 0, so the catalogue average equals the labelled fee. HK$${ic58.monthlyFee} times ${ic58.contractMonths}, HK$${icPublic48.monthlyFee} times ${icPublic48.contractMonths}, and HK$${icPublic36.monthlyFee} times ${icPublic36.contractMonths}. The cards do not split tenants from owner-occupiers and do not state an early-exit fee.`,
+  },
+  {
+    q: "Which i-CABLE cards include a router?",
+    a: `The two public/HOS 1000M cards include a TP-Link EX141. The two public/HOS 2000M cards include a TP-Link AX55. The HK$${ic58.monthlyFee}, 200M, private 1000M and private 2000M cards do not name a router.`,
+  },
+  {
+    q: "Does i-CABLE have a village card on this page?",
+    a: "No cited i-CABLE home-fibre card is for village houses. The designated-estate 1000M card and the myTV bundle both say they are not for village houses.",
+  },
+  {
+    q: "Are the private HK$88 and public HK$88 cards the same?",
+    a: `No. Private 1000M is ${icPrivate88.contractMonths} months and names no router. Public and HOS 1000M at HK$${icPublic48.monthlyFee} is ${icPublic48.contractMonths} months and includes a TP-Link EX141.`,
   },
 ];
 
@@ -1113,7 +2147,7 @@ export const CARRIER_PLAN_GUIDES: Guide[] = [
     opening: [
       { text: nvOpen },
       {
-        text: `上面係各樓類全部家居光纖卡由最低一張計到最高一張，速度由 1000M 去到 10000M。HK$${nv108.monthlyFee} 係 1000M 連電話及 Wi-Fi 7 嗰張卡嘅牌面，HK$${nv10000.monthlyFee} 係 10000M 卡，唔係 1000M 單一價。`,
+        text: `據齊Quote 2026年12月目錄統計，站內共收錄 ${nvCount} 個網上行家居光纖參考計劃。上面先列 1000M 至 2500M。括號入面嘅 10000M 係另一條速度，唔好當成公屋或居屋 1000M 嘅牌面。`,
       },
       {
         text: `公屋、居屋同私樓 1000M 連家居電話同 Wi-Fi 7，牌面 HK$${nv108.monthlyFee}、${nv108.contractMonths} 個月。村屋 1000M 兩張卡都係 HK$${nvVillage1000b.monthlyFee}，分 ${nvVillage1000a.contractMonths} 個月同 ${nvVillage1000b.contractMonths} 個月。村屋 2500M 兩張卡都係 HK$${nvVillage2500b.monthlyFee}，同樣分 24 個月同 36 個月。`,
@@ -1123,9 +2157,11 @@ export const CARRIER_PLAN_GUIDES: Guide[] = [
       },
     ],
     openingEn: [
-      { text: catalogueSentenceEn(nvPlans, "Netvigator") },
       {
-        text: `The spans mix 1000M through 10000M. HK$${nv108.monthlyFee} is the 1000M phone and Wi-Fi 7 card. HK$${nv10000.monthlyFee} is the 10000M card.`,
+        text: `Public, HOS and private 1000M–2500M are labelled HK$${nvMidMin} to HK$${nvMidMax}/month (plus a 10000M plan at HK$${nvFlag?.monthlyFee ?? ""}). Village is labelled HK$${nvVillageMin} to HK$${nvVillageMax}/month.`,
+      },
+      {
+        text: `ChaiQuote’s December 2026 catalogue lists ${nvCount} Netvigator home-fibre reference plans. The 10000M plan sits beside the 1000M–2500M band. It is not the public or HOS 1000M fee.`,
       },
       {
         text: `Village 1000M is HK$${nvVillage1000b.monthlyFee} on both a ${nvVillage1000a.contractMonths}-month and a ${nvVillage1000b.contractMonths}-month card. Village 2500M is HK$${nvVillage2500b.monthlyFee} on both terms.`,
@@ -1146,5 +2182,154 @@ export const CARRIER_PLAN_GUIDES: Guide[] = [
     ],
     body: nvBody(),
     bodyEn: nvBodyEn(),
+  },
+  {
+    slug: "cmhk-broadband-plans",
+    minutes: 14,
+    category: "fiber",
+    seoTitle: CMHK_GUIDE_TITLE,
+    h1: CMHK_VISIBLE_TITLE,
+    title: CMHK_VISIBLE_TITLE,
+    description: cmhkDescription,
+    excerpt: cmhkDescription,
+    titleEn: "2027 CMHK broadband: home fibre, village HK$218 and 5G home",
+    h1En: "2027 CMHK broadband: home fibre, village HK$218 and 5G home",
+    excerptEn: `CMHK home fibre and 5G home are different plans. Public, HOS and private 1000M are labelled HK$${cmhk88.monthlyFee} to HK$${cmhk98.monthlyFee}/month. Village 1000M is HK$${cmhk218.monthlyFee} and HK$${cmhk378.monthlyFee}/month. One 5G home card is 350GB at HK$${cmhk5g88.monthlyFee} for ${cmhk5g88.contractMonths} months. The December 2026 catalogue lists ${cmhkFibre.length} fibre and ${cmhk5g.length} 5G home reference plans. Use the plan card.`,
+    descriptionEn: `CMHK home fibre and 5G home are different plans. Public, HOS and private 1000M are labelled HK$${cmhk88.monthlyFee} to HK$${cmhk98.monthlyFee}/month. Village 1000M is HK$${cmhk218.monthlyFee} and HK$${cmhk378.monthlyFee}/month. One 5G home card is 350GB at HK$${cmhk5g88.monthlyFee} for ${cmhk5g88.contractMonths} months. The December 2026 catalogue lists ${cmhkFibre.length} fibre and ${cmhk5g.length} 5G home reference plans. Use the plan card.`,
+    published: UPDATED,
+    modified: UPDATED,
+    plansOnlyCta: true,
+    compliance: { updated: UPDATED, position: POSITION_ZH, remuneration: REMUN_ZH },
+    complianceEn: { updated: UPDATED, position: POSITION_EN, remuneration: REMUN_EN },
+    opening: [
+      { text: cmhkOpen },
+      {
+        text: `據齊Quote 2026年12月目錄統計，站內共收錄 ${cmhkFibre.length} 個中國移動香港家居光纖參考計劃，另有 ${cmhk5g.length} 個 5G 家居參考計劃。括號入面嘅 5G 家居唔係光纖牌面。`,
+      },
+      {
+        text: `公屋、居屋同私樓光纖係同一對 1000M 卡。村屋 1000M 係 HK$${cmhk218.monthlyFee} 同 HK$${cmhk378.monthlyFee}。5G 家居 350GB、${cmhk5g88.contractMonths} 個月牌面 HK$${cmhk5g88.monthlyFee}，寫租借 Wi-Fi 7 同信用卡自動轉賬可豁免按金 HK$1,500。`,
+      },
+    ],
+    openingEn: [
+      {
+        text: `Public, HOS and private 1000M are labelled HK$${cmhk88.monthlyFee} to HK$${cmhk98.monthlyFee}/month. Village 1000M is HK$${cmhk218.monthlyFee} to HK$${cmhk378.monthlyFee}/month (plus 5G home at HK$${cmhk5gMin} to HK$${cmhk5gMax}/month).`,
+      },
+      {
+        text: `The December 2026 catalogue lists ${cmhkFibre.length} CMHK home-fibre reference plans and ${cmhk5g.length} 5G home reference plans.`,
+      },
+    ],
+    disclaimer: DISCLAIMER_ZH,
+    disclaimerEn: DISCLAIMER_EN,
+    faqLead: cmhkFaqLead,
+    faqLeadEn: "The answers below use only the labelled fee, term and speed on the CMHK cards.",
+    faq: cmhkFaq,
+    faqEn: cmhkFaqEn,
+    plans: [
+      {
+        href: "/plans?cat=broadband&provider=cmhk",
+        label: "睇中國移動香港光纖計劃",
+        labelEn: "See CMHK fibre plans",
+      },
+    ],
+    body: cmhkBody(),
+    bodyEn: cmhkBodyEn(),
+  },
+  {
+    slug: "hgc-broadband-plans",
+    minutes: 15,
+    category: "fiber",
+    seoTitle: HGC_GUIDE_TITLE,
+    h1: HGC_VISIBLE_TITLE,
+    title: HGC_VISIBLE_TITLE,
+    description: hgcDescription,
+    excerpt: hgcDescription,
+    titleEn: "2027 HGC monthly fees: private 1000M, new HOS 2000M and village plans",
+    h1En: "2027 HGC monthly fees: private 1000M, new HOS 2000M and village plans",
+    excerptEn: `HGC home fibre is split by housing type. Public, HOS and private 1000M are labelled ${feeBandEn(hgc1000Urban)}/month. 2000M is a separate band. Village is ${feeBandEn(hgcVillage)}/month. The December 2026 catalogue lists ${hgcPlans.length} reference plans. Use the plan card.`,
+    descriptionEn: `HGC home fibre is split by housing type. Public, HOS and private 1000M are labelled ${feeBandEn(hgc1000Urban)}/month. 2000M is a separate band. Village is ${feeBandEn(hgcVillage)}/month. The December 2026 catalogue lists ${hgcPlans.length} reference plans. Use the plan card.`,
+    published: UPDATED,
+    modified: UPDATED,
+    plansOnlyCta: true,
+    compliance: { updated: UPDATED, position: POSITION_ZH, remuneration: REMUN_ZH },
+    complianceEn: { updated: UPDATED, position: POSITION_EN, remuneration: REMUN_EN },
+    opening: [
+      { text: hgcOpen },
+      {
+        text: `據齊Quote 2026年12月目錄統計，站內共收錄 ${hgcPlans.length} 個 HGC 家居光纖參考計劃。括號入面嘅 2000M 係另一個速度。其中牌面 HK$${hgcIntake.monthlyFee} 嗰張 2000M 只限 ${hgcIntakeCount} 個指定新入伙屋苑，同唔使揀地址嘅 1000M HK$${hgc75.monthlyFee} 唔係同一張卡。`,
+      },
+      {
+        text: `私樓 1000M 例子係 HK$${hgc89Private.monthlyFee}、${hgc89Private.contractMonths} 個月。村屋由 HK$${hgcVillageLo.monthlyFee} 至 HK$${hgcVillageHi.monthlyFee}，而且要預繳 HK$300。`,
+      },
+    ],
+    openingEn: [
+      {
+        text: `Public, HOS and private 1000M are labelled ${feeBandEn(hgc1000Urban)}/month (plus 2000M at ${feeBandEn(hgc2000Urban)}/month). Village is ${feeBandEn(hgcVillage)}/month.`,
+      },
+      {
+        text: `The December 2026 catalogue lists ${hgcPlans.length} HGC home-fibre reference plans. The HK$${hgcIntake.monthlyFee} 2000M card is limited to ${hgcIntakeCount} named new-intake estates.`,
+      },
+    ],
+    disclaimer: DISCLAIMER_ZH,
+    disclaimerEn: DISCLAIMER_EN,
+    faqLead: hgcFaqLead,
+    faqLeadEn: "The answers below use only the labelled fee, term and housing on the HGC cards.",
+    faq: hgcFaq,
+    faqEn: hgcFaqEn,
+    plans: [
+      { href: "/plans?cat=broadband&provider=hgc", label: "睇 HGC 光纖計劃", labelEn: "See HGC fibre plans" },
+    ],
+    body: hgcBody(),
+    bodyEn: hgcBodyEn(),
+  },
+  {
+    slug: "icable-broadband-plans",
+    minutes: 14,
+    category: "fiber",
+    seoTitle: ICABLE_GUIDE_TITLE,
+    h1: ICABLE_VISIBLE_TITLE,
+    title: ICABLE_VISIBLE_TITLE,
+    description: icDescription,
+    excerpt: icDescription,
+    titleEn: "2027 i-CABLE monthly fees: designated-estate HK$58 fibre, private plans and long contracts",
+    h1En: "2027 i-CABLE monthly fees: designated-estate HK$58 fibre, private plans and long contracts",
+    excerptEn: `i-CABLE home fibre is split by speed and housing. Public, HOS and private 1000M are labelled ${feeBandEn(ic1000)}/month. The designated-estate card is HK$${ic58.monthlyFee} for ${ic58.contractMonths} months and is not for village houses. 200M at HK$${ic200.monthlyFee}/month is outside the 1000M band. The December 2026 catalogue lists ${icablePlans.length} reference plans. Use the plan card.`,
+    descriptionEn: `i-CABLE home fibre is split by speed and housing. Public, HOS and private 1000M are labelled ${feeBandEn(ic1000)}/month. The designated-estate card is HK$${ic58.monthlyFee} for ${ic58.contractMonths} months and is not for village houses. 200M at HK$${ic200.monthlyFee}/month is outside the 1000M band. The December 2026 catalogue lists ${icablePlans.length} reference plans. Use the plan card.`,
+    published: UPDATED,
+    modified: UPDATED,
+    plansOnlyCta: true,
+    compliance: { updated: UPDATED, position: POSITION_ZH, remuneration: REMUN_ZH },
+    complianceEn: { updated: UPDATED, position: POSITION_EN, remuneration: REMUN_EN },
+    opening: [
+      { text: icOpen },
+      {
+        text: `據齊Quote 2026年12月目錄統計，站內共收錄 ${icablePlans.length} 個有線寬頻家居光纖參考計劃。HK$${ic200.monthlyFee} 係 200M，唔計入上面嘅 1000M 牌面。村屋冇列出有線寬頻家居光纖卡。`,
+      },
+      {
+        text: `指定屋苑 1000M 牌面 HK$${ic58.monthlyFee}、${ic58.contractMonths} 個月，限制寫不適用村屋。私樓 1000M 另有 ${icPrivate88.contractMonths} 個月牌面 HK$${icPrivate88.monthlyFee}。`,
+      },
+    ],
+    openingEn: [
+      {
+        text: `Public, HOS and private 1000M are labelled ${feeBandEn(ic1000)}/month (plus a 200M plan at HK$${ic200.monthlyFee}/month and 2000M at ${feeBandEn(ic2000)}/month).`,
+      },
+      {
+        text: `The December 2026 catalogue lists ${icablePlans.length} i-CABLE home-fibre reference plans. HK$${ic200.monthlyFee} is 200M and is outside the 1000M band. No cited card is for village houses.`,
+      },
+    ],
+    disclaimer: DISCLAIMER_ZH,
+    disclaimerEn: DISCLAIMER_EN,
+    faqLead: icFaqLead,
+    faqLeadEn: "The answers below use only the labelled fee, term and housing on the i-CABLE cards.",
+    faq: icFaq,
+    faqEn: icFaqEn,
+    plans: [
+      {
+        href: "/plans?cat=broadband&provider=icable",
+        label: "睇有線寬頻光纖計劃",
+        labelEn: "See i-CABLE fibre plans",
+      },
+    ],
+    body: icableBody(),
+    bodyEn: icableBodyEn(),
   },
 ];

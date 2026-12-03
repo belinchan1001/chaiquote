@@ -18,6 +18,7 @@ import {
   type GuideMatrix,
   type GuideTable,
 } from "@/lib/guides";
+import { SINGLE_BRAND_GUIDE_SLUGS } from "@/lib/guide-carrier-plans";
 import { guideTopicImage } from "@/lib/guide-media";
 import {
   CITE_VISUAL_ROLES,
@@ -611,7 +612,7 @@ function GuideToc({
               <span className="shrink-0 border-r border-border pr-3 tabular-nums text-subtle">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <span className="min-w-0">{item.label}</span>
+              <span className="min-w-0">{` ${item.label}`}</span>
             </a>
           </li>
         ))}
@@ -874,8 +875,7 @@ function GuidePage() {
   const article =
     guide.slug === "hkbn-vs-netvigator" ||
     guide.slug === "village-cmhk" ||
-    guide.slug === "hkbn-broadband-plans" ||
-    guide.slug === "netvigator-broadband-plans";
+    (SINGLE_BRAND_GUIDE_SLUGS as readonly string[]).includes(guide.slug);
   const costGuide =
     guide.slug === "broadband-total-cost" ||
     guide.slug === "contract-fees" ||
