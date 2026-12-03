@@ -612,7 +612,7 @@ function GuideToc({
               <span className="shrink-0 border-r border-border pr-3 tabular-nums text-subtle">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <span className="min-w-0">{` ${item.label}`}</span>
+              <span className="min-w-0">{"\u00A0"}{item.label}</span>
             </a>
           </li>
         ))}

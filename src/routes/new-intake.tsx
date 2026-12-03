@@ -202,8 +202,8 @@ function NewIntakePage() {
       </p>
       <p className="mt-3 max-w-[42rem] text-sm leading-relaxed text-muted">
         {locale === "en"
-          ? "This page lists 145 new-intake estates. 44 of them have a named new-intake plan. The counts are the current estate list and the named plan cards."
-          : "本頁列 145 個新入伙屋苑，其中 44 個有指定新入伙計劃。數目按而家屋苑表同指定計劃卡點算。"}
+          ? "This page lists 151 new-intake estates. 44 of them have a named new-intake plan. The counts are the current estate list and the named plan cards."
+          : "本頁列 151 個新入伙屋苑，其中 44 個有指定新入伙計劃。數目按而家屋苑表同指定計劃卡點算。"}
       </p>
       <p className="mt-3 max-w-[42rem] text-sm leading-relaxed text-muted">
         {locale === "en" ? (

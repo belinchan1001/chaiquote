@@ -146,6 +146,12 @@ export const NEW_INTAKE: { name: string; group: string }[] = [
   { name: "高臨", group: "九龍" },
   { name: "泰峯", group: "九龍" },
   { name: "薈鳴", group: "九龍" },
+  { name: "兆湖苑", group: "屯門" },
+  { name: "麗玥苑", group: "九龍" },
+  { name: "裕豐苑", group: "東涌" },
+  { name: "聚然", group: "新界" },
+  { name: "樂啟軒", group: "九龍" },
+  { name: "雲向", group: "新界" },
 ];
 
 export const NEW_INTAKE_NAMES = new Set(NEW_INTAKE.map((item) => item.name));

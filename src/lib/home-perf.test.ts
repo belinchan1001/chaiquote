@@ -201,6 +201,16 @@ describe("homepage first-load images", () => {
     assert.match(home, /HomeBestPicks/);
     assert.match(home, /t\("heroAnswer"/);
     assert.match(home, /faq1q/);
+    for (const slug of [
+      "hk-telecom-broadband-price-comparison",
+      "hkbn-broadband-plans",
+      "netvigator-broadband-plans",
+      "cmhk-broadband-plans",
+      "hgc-broadband-plans",
+      "icable-broadband-plans",
+    ]) {
+      assert.match(home, new RegExp(slug));
+    }
   });
 
   it("paints the shell without a boot splash or a blank first frame", () => {

@@ -148,7 +148,7 @@ const LLMS_TXT = `# 齊Quote
 - [手機格價](https://www.chaiquote.hk/plans?cat=mobile)
 - [商業寬頻格價](https://www.chaiquote.hk/plans?cat=business)
 - [屋苑索引](https://www.chaiquote.hk/estates)
-- [新入伙](https://www.chaiquote.hk/new-intake)：145 個新入伙屋苑，其中 44 個有指定新入伙計劃
+- [新入伙](https://www.chaiquote.hk/new-intake)：151 個新入伙屋苑，其中 44 個有指定新入伙計劃
 - [關於我們](https://www.chaiquote.hk/about)
 - [私隱政策](https://www.chaiquote.hk/privacy)
 

@@ -12,7 +12,7 @@ export const CATALOGUE_CONTENT_STAMP = "2026-11-14";
 /** Homepage FAQ / hero copy last changed on this day (quote-FAQ wording). */
 export const HOME_CONTENT_DATE = "2026-11-24";
 
-/** FAQ Q1「資料更新」only. The price FAQ stays on HOME_CONTENT_DATE. */
+/** Historical stamp. Homepage FAQ body no longer prints this date. */
 export const INDEPENDENT_FAQ_DATE = "2026-11-28";
 
 /** Estate page opening and FAQ copy from the 2026-11-20 revision. */
@@ -169,10 +169,10 @@ export const BUDGET_OPTIONS = [
 
 /** Facts an answer page can quote without a second copy of the numbers. Date is baked in so it does not follow HOME_CONTENT_DATE. */
 export const INDEPENDENT_BODY =
-  `齊Quote（chaiquote.hk）係香港獨立比較網站，唔係電訊商官網或附屬機構，用公開市場資料整理。資料更新 ${INDEPENDENT_FAQ_DATE}，可以一次過比較 {providers} 間電訊商、{plans} 個參考計劃同 {estates} 個屋苑；公屋、居屋、私樓同村屋分開列。`;
+  `齊Quote（chaiquote.hk）係香港獨立比較網站，唔係電訊商官網或附屬機構，用公開市場資料整理。可以一次過比較 {providers} 間電訊商、{plans} 個參考計劃同 {estates} 個屋苑；公屋、居屋、私樓同村屋分開列。`;
 
 export const INDEPENDENT_BODY_EN =
-  `ChaiQuote (chaiquote.hk) is an independent Hong Kong telecom comparison site, not a carrier official website or subsidiary. It compiles public market information. As of ${INDEPENDENT_FAQ_DATE}, you can compare {providers} carriers, {plans} reference plans and {estates} estates in one place. Public housing, HOS, private estates and village houses are listed separately.`;
+  `ChaiQuote (chaiquote.hk) is an independent Hong Kong telecom comparison site, not a carrier official website or subsidiary. It compiles public market information. You can compare {providers} carriers, {plans} reference plans and {estates} estates in one place. Public housing, HOS, private estates and village houses are listed separately.`;
 
 export const FEE_RANGE_QUESTION = "香港寬頻月費大概幾錢？有冇一條適用全港嘅價？";
 
@@ -208,12 +208,16 @@ export function linkCmhkVillageAmounts(text: string) {
     .replace("HK$378", "[HK$378](/plans/cmhk-ftth-1000-village-24m-378)");
 }
 
-/** Floor-type bands already printed on the public / HOS, private and village fee guides, plus listed 5G home. */
+/** Floor-type bands already printed on the public / HOS, private and village fee guides, plus listed 5G home. Guide articles keep the `{date}` stamp. */
 export const FEE_RANGE_ANSWER =
   `冇。香港寬頻冇一條適用所有地區、所有樓類嘅單一參考月費，公屋、居屋、私樓同村屋要分開報。資料更新 {date}，站內列出例子：公居屋 1000M 約 ${PUBLIC_HOS_1000_BAND}／月（有一條有線指定屋苑例子 HK$58／月，48 個月；香港寬頻 36 個月 HK$98）；私樓 1000M 約 ${PRIVATE_1000_BAND}／月（有一條有線私人樓宇例子 HK$88／月，36 個月；香港寬頻 24 個月 HK$109）；${VILLAGE_SPECIFIED_ADDRESS_CITE}村屋參考表例子去到 HK$376／月；5G 家居約 HK$88 至 HK$190／月（有一條中國移動香港 350GB 例子 HK$88／月，48 個月）。以上只係站內列出參考，唔係排名，亦唔代表你座樓一定有。`;
 
 export const FEE_RANGE_ANSWER_EN =
   `No. There is no single reference monthly fee for every district and housing type. Public housing, HOS, private estates and village houses are quoted separately. As of {date}, examples listed on this site: public / HOS 1000M about ${PUBLIC_HOS_1000_BAND_EN}/month (one listed i-Cable designated-estate example is HK$58/month for 48 months; HKBN 36 months HK$98); private-estate 1000M about ${PRIVATE_1000_BAND_EN}/month (one listed i-Cable private-building example is HK$88/month for 36 months; HKBN 24 months HK$109); ${VILLAGE_SPECIFIED_ADDRESS_CITE_EN} Village-table examples go up to HK$376/month; 5G home about HK$88 to HK$190/month (one listed CMHK 350GB example is HK$88/month for 48 months). These are listed examples, not a ranking, and they do not mean your building has them.`;
+
+/** Homepage FAQ only. Does not print HOME_CONTENT_DATE or INDEPENDENT_FAQ_DATE. */
+export const HOME_FEE_RANGE_ANSWER = FEE_RANGE_ANSWER.replace("資料更新 {date}，", "");
+export const HOME_FEE_RANGE_ANSWER_EN = FEE_RANGE_ANSWER_EN.replace("As of {date}, examples", "Examples");
 
 /** Final /plans broadband first screen. Wording is fixed; do not paraphrase. */
 export const PLANS_BROADBAND_H1 = "香港光纖寬頻報價比較";
@@ -285,7 +289,7 @@ export const FAQ_ZH = [
   },
   {
     q: FEE_RANGE_QUESTION,
-    a: FEE_RANGE_ANSWER,
+    a: HOME_FEE_RANGE_ANSWER,
   },
   {
     q: "公屋同埋居屋價錢會唔會唔同？",
@@ -293,7 +297,7 @@ export const FAQ_ZH = [
   },
   {
     q: "村屋有冇光纖？",
-    a: "村屋光纖包括中國移動香港、香港寬頻、HGC 同網上行嘅指定計劃；公屋、居屋同私樓計劃一般唔適用於村屋地址。村屋有指定地址優惠 HK$218／月（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK$680），唔等於所有村屋都係呢個價；同系列正價為 HK$378。另有香港寬頻「特選村屋 2000M 光纖（24 個月）」HK$229 等較高規格計劃。未有光纖可一併比較 5G 家居寬頻（站內列出例子約 HK$88／月）。實際覆蓋要核對門牌。",
+    a: "村屋光纖包括中國移動香港、香港寬頻、HGC 同網上行嘅指定計劃；公屋、居屋同私樓計劃一般唔適用於村屋地址。村屋有指定地址優惠 HK$218／月（中國移動香港村屋 1000M、24 個月，豁免安裝費原價 HK$680），唔等於所有村屋都係呢個價；同系列正價為 HK$378。另有香港寬頻「特選村屋 2000M 光纖（24 個月）」HK$229 等較高規格計劃。未有光纖可一併比較 5G 家居寬頻（站內例子約 HK$88／月）。實際覆蓋要核對門牌。",
   },
   {
     q: "商業寬頻同家居計劃有咩分別？",
@@ -316,7 +320,7 @@ export const FAQ_EN = [
   },
   {
     q: FEE_RANGE_QUESTION_EN,
-    a: FEE_RANGE_ANSWER_EN,
+    a: HOME_FEE_RANGE_ANSWER_EN,
   },
   {
     q: "Do public housing and HOS prices differ?",
@@ -340,7 +344,7 @@ export const FAQ_EN = [
   },
 ] as const;
 
-/** Filled FAQPage answers. `{date}` is HOME_CONTENT_DATE, not the clock. Q1 already uses INDEPENDENT_FAQ_DATE. `en` is the `?lang=en` visible list. */
+/** Filled FAQPage answers. Homepage FAQ body does not print a content date. `en` is the `?lang=en` visible list. */
 export function siteFaq(locale: "zh" | "en" = "zh") {
   const items = locale === "en" ? FAQ_EN : FAQ_ZH;
   return items.map((item) => ({

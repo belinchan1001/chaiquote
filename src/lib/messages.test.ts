@@ -454,7 +454,7 @@ describe("homepage FAQ matches FAQPage JSON-LD", () => {
     assert.match(independent?.q ?? "", /獨立/);
     assert.equal(
       independent?.a,
-      `有。齊Quote（chaiquote.hk）係香港獨立比較網站，唔係電訊商官網或附屬機構，用公開市場資料整理。資料更新 ${INDEPENDENT_FAQ_DATE}，可以一次過比較 ${PROVIDER_COUNT} 間電訊商、${PLAN_COUNT} 個參考計劃同 ${ESTATE_COUNT} 個屋苑；公屋、居屋、私樓同村屋分開列。`,
+      `有。齊Quote（chaiquote.hk）係香港獨立比較網站，唔係電訊商官網或附屬機構，用公開市場資料整理。可以一次過比較 ${PROVIDER_COUNT} 間電訊商、${PLAN_COUNT} 個參考計劃同 ${ESTATE_COUNT} 個屋苑；公屋、居屋、私樓同村屋分開列。`,
     );
     assert.doesNotMatch(independent?.a ?? "", /佣金|廣告費|報酬|公開參考計劃/);
     assert.doesNotMatch(independent?.a ?? "", new RegExp(HOME_CONTENT_DATE));
@@ -478,8 +478,9 @@ describe("homepage FAQ matches FAQPage JSON-LD", () => {
     assert.doesNotMatch(fees.a, /村屋光纖由 HK\$218／月起/);
     assert.match(fees.a, /HK\$376／月/);
     assert.match(fees.a, /5G 家居約 HK\$88 至 HK\$190／月/);
-    assert.match(fees.a, new RegExp(`資料更新 ${HOME_CONTENT_DATE}`));
+    assert.doesNotMatch(fees.a, /2026-11-24|2026-11-28/);
     assert.doesNotMatch(fees.a, new RegExp(INDEPENDENT_FAQ_DATE));
+    assert.doesNotMatch(fees.a, new RegExp(HOME_CONTENT_DATE));
     assert.match(fees.a, /唔係排名，亦唔代表你座樓一定有。$/);
     assert.doesNotMatch(fees.a, /最終月費、覆蓋同安裝以電訊商確認為準/);
     for (const word of ["最平", "最抵", "最低", "全港最平", "保證"]) {
@@ -549,7 +550,7 @@ describe("homepage FAQ matches FAQPage JSON-LD", () => {
     assert.notEqual(enFaqLd?.mainEntity[0]?.name, FAQ[0]?.q);
     assert.equal(
       enFaqLd?.mainEntity[0]?.acceptedAnswer.text,
-      `Yes. ChaiQuote (chaiquote.hk) is an independent Hong Kong telecom comparison site, not a carrier official website or subsidiary. It compiles public market information. As of ${INDEPENDENT_FAQ_DATE}, you can compare ${PROVIDER_COUNT} carriers, ${PLAN_COUNT} reference plans and ${ESTATE_COUNT} estates in one place. Public housing, HOS, private estates and village houses are listed separately.`,
+      `Yes. ChaiQuote (chaiquote.hk) is an independent Hong Kong telecom comparison site, not a carrier official website or subsidiary. It compiles public market information. You can compare ${PROVIDER_COUNT} carriers, ${PLAN_COUNT} reference plans and ${ESTATE_COUNT} estates in one place. Public housing, HOS, private estates and village houses are listed separately.`,
     );
     assert.doesNotMatch(enFaqLd?.mainEntity[0]?.acceptedAnswer.text ?? "", /commission|advertising fees|\baffiliate\b/i);
     assert.match(enFaqLd?.mainEntity[1]?.acceptedAnswer.text ?? "", /not a ranking/);

@@ -217,6 +217,39 @@ function Home() {
             );
           })}
         </div>
+        <div className="mt-4 rounded-lg border border-border bg-card p-4 shadow-[var(--shadow-home-tile)] sm:p-5">
+          <h2 className="text-lg font-semibold">
+            {locale === "en" ? "2027 monthly-fee guides" : "2027 月費比較"}
+          </h2>
+          <p className="mt-1 text-sm leading-relaxed text-muted">
+            {locale === "en"
+              ? "Open the 2027 fee guide, or one carrier’s monthly-fee guide."
+              : "先睇 2027 月費比較懶人包，或者直接入單一電訊商嘅月費比較。"}
+          </p>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {(
+              [
+                ["hk-telecom-broadband-price-comparison", "2027 香港電訊及寬頻月費比較懶人包", "2027 Hong Kong telecom and broadband fee guide"],
+                ["hkbn-broadband-plans", "2027 香港寬頻 (HKBN) 月費比較", "2027 HKBN monthly fees"],
+                ["netvigator-broadband-plans", "2027 網上行 (Netvigator) 月費比較", "2027 Netvigator monthly fees"],
+                ["cmhk-broadband-plans", "2027 中國移動香港 (CMHK) 寬頻比較", "2027 CMHK broadband"],
+                ["hgc-broadband-plans", "2027 HGC 環電寬頻月費比較", "2027 HGC monthly fees"],
+                ["icable-broadband-plans", "2027 有線寬頻 (i-CABLE) 月費比較", "2027 i-CABLE monthly fees"],
+              ] as const
+            ).map(([slug, zh, en]) => (
+              <li key={slug}>
+                <Link
+                  to="/guides/$slug"
+                  params={{ slug }}
+                  className="flex min-h-11 items-center rounded-md px-3 text-sm font-semibold text-accent underline-offset-4 hover:bg-surface hover:underline"
+                >
+                  {locale === "en" ? en : zh}
+                  <ArrowRight className="ml-1 size-4 shrink-0" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <IdleMount fallback={<NewsSkeleton />}>
@@ -255,8 +288,7 @@ function Home() {
                     {t(item.a, {
                       phone: SITE.phoneDisplay,
                       email: SITE.leadEmail,
-                      // FAQ 內文「資料更新」跟內容印，唔跟香港曆日。
-                      // 第 1 題日期已寫入 INDEPENDENT_BODY（INDEPENDENT_FAQ_DATE），唔跟呢個 HOME_CONTENT_DATE。
+                      // FAQ 內文唔再印 2026-11-24／2026-11-28。模板若仲有 {date}，用內容印，唔跟香港曆日。
                       date: HOME_CONTENT_DATE,
                       providers: HOME_PROVIDER_COUNT,
                       plans: PLAN_COUNT,
