@@ -11,6 +11,32 @@ const EXACT: Record<string, string> = {
     "Selected new-move-in estates only. This plan auto-renews. Service start can be deferred up to 365 days. Installation waived. Coverage and install dates are confirmed by the carrier.",
   "僅適用於指定新入伙屋苑。可選擇先安裝後啟動服務（最長 365 日）。實際覆蓋同安裝期以電訊商確認為準。":
     "Selected new-move-in estates only. Install first, activate later (up to 365 days). Coverage and install dates are confirmed by the carrier.",
+  "5G 200GB + 6GB 中國內地及澳門（36 個月）": "5G 200GB plus 6GB Mainland China and Macau (36 months)",
+  "5G 100GB + 5GB 中國內地及澳門（36 個月）": "5G 100GB plus 5GB Mainland China and Macau (36 months)",
+  "5G 100GB 中港共享 + 500 分鐘內地通話（24 個月）": "5G 100GB Hong Kong and Mainland shared data plus 500 minutes of Mainland calls (24 months)",
+  "每月 6GB 中國內地及澳門數據": "6GB Mainland China and Macau data each month",
+  "每月 5GB 中國內地及澳門數據": "5GB Mainland China and Macau data each month",
+  "100GB 中港共享數據（中國內地及香港，不包括澳門）": "100GB shared Hong Kong and Mainland data (Macau excluded)",
+  "100GB 中港共享數據（不包括澳門）": "100GB shared Hong Kong and Mainland data (Macau excluded)",
+  "每月 500 分鐘中國內地通話": "500 minutes of Mainland China calls each month",
+  "第 19、第 20 及第 21 個月免月費": "Monthly fee waived in months 19, 20 and 21",
+  "現有家居寬頻客戶每月月費折扣 HK$20": "HK$20 monthly discount for existing home-broadband customers",
+  "新號碼行政費每月 HK$18": "HK$18 monthly admin fee for a new number",
+  "攜號轉台合約期內豁免行政費 HK$18": "Admin fee of HK$18 waived during the contract for number port-in",
+  "超過 200GB 後本地速度不高於 5Mbps": "After 200GB, local speed is capped at 5Mbps",
+  "超過 100GB 後本地速度不高於 5Mbps": "After 100GB, local speed is capped at 5Mbps",
+  "超過 100GB 後本地速度不高於 1Mbps；其後中國內地數據按漫遊日費每 MB HK$0.5":
+    "After 100GB, local speed is capped at 1Mbps; further Mainland data is charged at the roaming day rate of HK$0.5 per MB",
+  "適合高用量，以及需要中國內地及澳門數據之用戶": "For heavy users who also need Mainland China and Macau data",
+  "適合需要中國內地及澳門數據之用戶": "For users who need Mainland China and Macau data",
+  "適合經常往返內地，需要中港共享數據及內地通話之用戶":
+    "For frequent Mainland trips that need shared Hong Kong–Mainland data and Mainland calls",
+  "此流動通訊計劃使用中國移動香港（CMHK）網絡。36 個月合約。第 19、第 20 及第 21 個月免月費。標示月費 HK$179；現有指定家居寬頻客戶每月折扣 HK$20。超過 200GB 後本地速度不高於 5Mbps。每月 6GB 中國內地及澳門數據用完後，按漫遊數據日費每 MB HK$0.5，每 24 小時上限 HK$38。新號碼行政費每月 HK$18，攜號轉台合約期內豁免行政費。新號碼可延遲生效 30 日，攜號轉台可延遲 180 日。合約期後月費 HK$279，行政費每月 HK$18。本地短訊網內 500 個，其後每個 HK$0.3；網外每個 HK$0.6。包括留言信箱、來電顯示、來電轉駁、來電待接、來電暫待、電話會議，以及於海外拒接來電或防止打出。實際月費及條款以電訊商確認為準。":
+    "This mobile plan uses the China Mobile Hong Kong (CMHK) network. 36-month contract. The fee is waived in months 19, 20 and 21. Listed fee HK$179; existing designated home-broadband customers get HK$20 off each month. After 200GB, local speed is capped at 5Mbps. After the monthly 6GB Mainland China and Macau data, roaming is HK$0.5 per MB, capped at HK$38 per 24 hours. A new number has an HK$18 monthly admin fee; port-in waives the admin fee during the contract. A new number can delay activation by 30 days, and port-in by 180 days. After the contract the fee is HK$279, with an HK$18 monthly admin fee. 500 on-net SMS, then HK$0.3 each; off-net SMS HK$0.6 each. Includes voicemail, caller ID, call forwarding, call waiting, call hold, conference, and overseas incoming-call rejection or barring. Fees and terms are confirmed by the carrier.",
+  "此流動通訊計劃使用中國移動香港（CMHK）網絡。36 個月合約。第 19、第 20 及第 21 個月免月費。標示月費 HK$129；現有指定家居寬頻客戶每月折扣 HK$20。超過 100GB 後本地速度不高於 5Mbps。每月 5GB 中國內地及澳門數據用完後，按漫遊數據日費每 MB HK$0.5，每 24 小時上限 HK$38。新號碼行政費每月 HK$18，攜號轉台合約期內豁免行政費。新號碼可延遲生效 30 日，攜號轉台可延遲 180 日。合約期後月費 HK$229，行政費每月 HK$18。本地短訊網內 500 個，其後每個 HK$0.3；網外每個 HK$0.6。包括留言信箱、來電顯示、來電轉駁、來電待接、來電暫待、電話會議，以及於海外拒接來電或防止打出。實際月費及條款以電訊商確認為準。":
+    "This mobile plan uses the China Mobile Hong Kong (CMHK) network. 36-month contract. The fee is waived in months 19, 20 and 21. Listed fee HK$129; existing designated home-broadband customers get HK$20 off each month. After 100GB, local speed is capped at 5Mbps. After the monthly 5GB Mainland China and Macau data, roaming is HK$0.5 per MB, capped at HK$38 per 24 hours. A new number has an HK$18 monthly admin fee; port-in waives the admin fee during the contract. A new number can delay activation by 30 days, and port-in by 180 days. After the contract the fee is HK$229, with an HK$18 monthly admin fee. 500 on-net SMS, then HK$0.3 each; off-net SMS HK$0.6 each. Includes voicemail, caller ID, call forwarding, call waiting, call hold, conference, and overseas incoming-call rejection or barring. Fees and terms are confirmed by the carrier.",
+  "此流動通訊計劃使用中國移動香港（CMHK）網絡。24 個月合約。100GB 為中國內地及香港共享數據，不包括澳門。標示月費 HK$229；現有指定家居寬頻客戶每月折扣 HK$20。超過 100GB 後本地速度不高於 1Mbps；其後中國內地數據按漫遊數據日費每 MB HK$0.5。每月 500 分鐘中國內地通話，包括於內地致電中國內地及香港號碼，以及於內地接聽中國內地及香港號碼。新號碼行政費每月 HK$18，攜號轉台合約期內豁免行政費。新號碼可延遲生效 30 日，攜號轉台可延遲 180 日。合約期後月費 HK$329，行政費每月 HK$18。本地短訊網內 500 個，其後每個 HK$0.3；網外每個 HK$0.6。包括留言信箱、來電顯示、來電轉駁、來電待接、來電暫待、電話會議，以及於海外拒接來電或防止打出。實際月費及條款以電訊商確認為準。":
+    "This mobile plan uses the China Mobile Hong Kong (CMHK) network. 24-month contract. The 100GB is shared between Mainland China and Hong Kong, and excludes Macau. Listed fee HK$229; existing designated home-broadband customers get HK$20 off each month. After 100GB, local speed is capped at 1Mbps, and further Mainland data is HK$0.5 per MB. 500 minutes of Mainland calls each month, for calls from the Mainland to Mainland and Hong Kong numbers, and for answering Mainland and Hong Kong numbers while in the Mainland. A new number has an HK$18 monthly admin fee; port-in waives the admin fee during the contract. A new number can delay activation by 30 days, and port-in by 180 days. After the contract the fee is HK$329, with an HK$18 monthly admin fee. 500 on-net SMS, then HK$0.3 each; off-net SMS HK$0.6 each. Includes voicemail, caller ID, call forwarding, call waiting, call hold, conference, and overseas incoming-call rejection or barring. Fees and terms are confirmed by the carrier.",
   "僅適用於指定屋苑。須繳付安裝費。實際覆蓋同安裝期以電訊商確認為準。":
     "Selected estates only. Installation fee applies. Coverage and install dates are confirmed by the carrier.",
   "僅適用於指定屋苑。24 個月月費 HK$0，豁免安裝費，不須預繳 HK$780。送 myTV SUPER 智能電視版 12 個月。名額有限。實際覆蓋同安裝期以電訊商確認為準。":

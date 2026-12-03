@@ -116,6 +116,36 @@ describe("compare chips", () => {
   });
 });
 
+describe("HKBN CMHK 5G home-broadband discount plans", () => {
+  it("lists the 200GB, 100GB and shared-data cards as latest offers", () => {
+    const p200 = plan("hkbn-5g-200-6gba-179-36");
+    const p100 = plan("hkbn-5g-100-5gba-129-36");
+    const shared = plan("hkbn-5g-100-cnhk-229-24");
+    assert.equal(p200.monthlyFee, 179);
+    assert.equal(p200.freeMonths, 3);
+    assert.equal(p200.contractMonths, 36);
+    assert.equal(p200.dataGb, 200);
+    assert.equal(p200.latestOffer, true);
+    assert.match(p200.limits ?? "", /HK\$279/);
+    assert.equal(p100.monthlyFee, 129);
+    assert.equal(p100.freeMonths, 3);
+    assert.match(p100.roaming ?? "", /5GB/);
+    assert.equal(shared.monthlyFee, 229);
+    assert.equal(shared.contractMonths, 24);
+    assert.equal(shared.freeMonths, 0);
+    assert.match(shared.roaming ?? "", /不包括澳門/);
+    assert.match(shared.limits ?? "", /HK\$329/);
+    assert.equal(shared.latestOffer, true);
+    assert.equal(toEnglish(shared.name).includes("500 minutes"), true);
+    for (const row of [p200, p100, shared]) {
+      assert.equal(row.providerId, "hkbn");
+      assert.match(row.limits ?? "", /CMHK/);
+      assert.match(row.perks.join(" "), /HK\$20/);
+      assert.doesNotMatch(`${row.name} ${row.limits}`, /保證|最平/);
+    }
+  });
+});
+
 describe("HKBN corporate staff 5G", () => {
   it("lists the employee-card 100GB and 200GB plans without hiding them", () => {
     const low = plan("hkbn-5g-staff-100-129");
