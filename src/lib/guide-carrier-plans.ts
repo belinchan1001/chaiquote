@@ -321,7 +321,7 @@ function hkbnBody(): GuideSection[] {
       },
       {
         kind: "p",
-        text: `兩張卡都係牌面 HK$${flash36.monthlyFee}。36 個月實付 ${paidMonths(flash36)} 個月，24 個月實付 ${paidMonths(flash24)} 個月。未四捨五入都係 ${rawAverage(flash36)}，目錄平均月費（一位小數）都係 ${formatFee(averageFee(flash36))}。預繳 HK$200 與首 4 個月合共 HK$200 回贈互相抵銷（淨額 HK$0），並非額外月費折扣，故平均月費維持 HK$89.8。`,
+        text: `兩張卡都係牌面 HK$${flash36.monthlyFee}。36 個月實付 ${paidMonths(flash36)} 個月，24 個月實付 ${paidMonths(flash24)} 個月。未四捨五入都係 ${rawAverage(flash36)}，目錄平均月費（一位小數）都係 ${formatFee(averageFee(flash36))}。預繳 HK$200 與首 4 個月合共 HK$200 回贈互相抵銷（淨額為零），並非額外月費折扣，故平均月費維持 HK$89.8。`,
       },
       { kind: "formula", text: averageFormula(flash36) },
       { kind: "formula", text: averageFormula(flash24) },
@@ -397,7 +397,7 @@ function hkbnBody(): GuideSection[] {
       },
       {
         kind: "p",
-        text: `${link(flash36)} 嘅預繳欄寫「${flash36.prepaid ?? ""}」。預繳 HK$200 與首 4 個月合共 HK$200 回贈互相抵銷（淨額 HK$0），並非額外月費折扣，故平均月費維持 HK$89.8。`,
+        text: `${link(flash36)} 嘅預繳欄寫「${flash36.prepaid ?? ""}」。預繳 HK$200 與首 4 個月合共 HK$200 回贈互相抵銷（淨額為零），並非額外月費折扣，故平均月費維持 HK$89.8。`,
       },
       { kind: "formula", text: "HK$50 × 4 = HK$200" },
       {
@@ -510,7 +510,7 @@ function hkbnBodyEn(): GuideSection[] {
       },
       {
         kind: "p",
-        text: `Unrounded, both quotients are ${rawAverage(flash36)}. The catalogue average, rounded to one decimal, is ${formatFee(averageFee(flash36))} for both. The HK$200 prepayment and the HK$200 credited across the first four months cancel out (net HK$0). That is not an extra monthly discount, so the average stays HK$89.8.`,
+        text: `Unrounded, both quotients are ${rawAverage(flash36)}. The catalogue average, rounded to one decimal, is ${formatFee(averageFee(flash36))} for both. The HK$200 prepayment and the HK$200 credited across the first four months cancel out (net zero). That is not an extra monthly discount, so the average stays HK$89.8.`,
       },
       { kind: "formula", text: averageFormula(flash36) },
       { kind: "formula", text: averageFormula(flash24) },
@@ -570,7 +570,7 @@ function hkbnBodyEn(): GuideSection[] {
       },
       {
         kind: "p",
-        text: `The prepaid line on the HK$${flash36.monthlyFee} flash card says: ${flash36.prepaid ?? ""}. The HK$200 prepayment and the HK$200 credited across the first four months cancel out (net HK$0). That is not an extra monthly discount, so the average stays HK$89.8.`,
+        text: `The prepaid line on the HK$${flash36.monthlyFee} flash card says: ${flash36.prepaid ?? ""}. The HK$200 prepayment and the HK$200 credited across the first four months cancel out (net zero). That is not an extra monthly discount, so the average stays HK$89.8.`,
       },
       { kind: "formula", text: "HK$50 × 4 = HK$200" },
       {
@@ -933,7 +933,7 @@ const hkbnFaq = [
   },
   {
     q: "香港寬頻預繳 HK$200 點計？",
-    a: "卡寫須預繳 HK$200，服務開始計起第 1 至第 4 個月每月回贈 HK$50。預繳 HK$200 與首 4 個月合共 HK$200 回贈互相抵銷（淨額 HK$0），並非額外月費折扣，故平均月費維持 HK$89.8。",
+    a: "卡寫須預繳 HK$200，服務開始計起第 1 至第 4 個月每月回贈 HK$50。預繳 HK$200 與首 4 個月合共 HK$200 回贈互相抵銷（淨額為零），並非額外月費折扣，故平均月費維持 HK$89.8。",
   },
   {
     q: "香港寬頻 2×1000M 同 2500M 有咩分別？",
@@ -960,7 +960,7 @@ const hkbnFaqEn = [
   },
   {
     q: "How does the HK$200 HKBN prepayment work?",
-    a: "The card says prepay HK$200, then receive HK$50 back in each of the first four months. The HK$200 prepayment and the HK$200 credited across the first four months cancel out (net HK$0). That is not an extra monthly discount, so the average stays HK$89.8.",
+    a: "The card says prepay HK$200, then receive HK$50 back in each of the first four months. The HK$200 prepayment and the HK$200 credited across the first four months cancel out (net zero). That is not an extra monthly discount, so the average stays HK$89.8.",
   },
   {
     q: "How is HKBN 2×1000M different from 2500M?",

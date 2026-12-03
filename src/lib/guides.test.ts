@@ -2040,8 +2040,9 @@ describe("HKBN and Netvigator evergreen plan guides", () => {
     assert.match(hkbn.description, /本頁引用 34 個參考計劃/);
     assert.match(hkbn.description, /指定新入伙公居屋牌面 HK\$75／月，一般公居屋及私樓牌面 HK\$98／月，特選村屋牌面 HK\$229／月/);
     assert.doesNotMatch(publicText(hkbn.slug), /／月起|本頁起步|from HK\$\d+\/month/);
-    assert.doesNotMatch(publicText(hkbn.slug), /HK\$63|(?<![\d])\$63(?!\d)/);
-    assert.match(publicText(hkbn.slug), /淨額 HK\$0/);
+    assert.doesNotMatch(publicText(hkbn.slug), /HK\$0|HK\$63|(?<![\d])\$0(?!\d)|(?<![\d])\$63(?!\d)/);
+    assert.match(publicText(hkbn.slug), /淨額為零/);
+    assert.match(publicText(hkbn.slug), /cancel out \(net zero\)/);
 
     const hkbnOpen = hkbn.opening?.[0]?.text ?? "";
     const nvOpen = nv.opening?.[0]?.text ?? "";
@@ -2105,7 +2106,7 @@ describe("HKBN and Netvigator evergreen plan guides", () => {
     assert.match(joined, /HK\$98 × 22 ÷ 24 ≈ HK\$89\.8／月/);
     assert.match(joined, /HK\$89\.8/);
     assert.match(joined, /89\.833/);
-    assert.match(joined, /預繳 HK\$200 與首 4 個月合共 HK\$200 回贈互相抵銷（淨額 HK\$0），並非額外月費折扣，故平均月費維持 HK\$89\.8/);
+    assert.match(joined, /預繳 HK\$200 與首 4 個月合共 HK\$200 回贈互相抵銷（淨額為零），並非額外月費折扣，故平均月費維持 HK\$89\.8/);
     assert.doesNotMatch(joined, /冇填回贈金額|因為卡上冇填/);
     assert.doesNotMatch(publicText(nv.slug), /網址編號|URL id|員工優惠|不公開/);
     assert.doesNotMatch(publicText(nv.slug), /HK\$108 × 36 ÷ 36/);
