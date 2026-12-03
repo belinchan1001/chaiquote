@@ -22,6 +22,13 @@ export const HKBN_GUIDE_TITLE =
 export const NETVIGATOR_GUIDE_TITLE =
   "2027 網上行 (Netvigator) 月費比較：1000M、2500M 及村屋光纖計劃拆解｜齊Quote";
 
+/** Visible H1 and guide-card title. seoTitle keeps the brand suffix. */
+export const HKBN_VISIBLE_TITLE =
+  "2027 香港寬頻 (HKBN) 月費比較：1000M、雙1000M 及 2500M 計劃條款拆解";
+
+export const NETVIGATOR_VISIBLE_TITLE =
+  "2027 網上行 (Netvigator) 月費比較：1000M、2500M 及村屋光纖計劃拆解";
+
 const UPDATED = "2026-12-03";
 
 const POSITION_ZH = "齊Quote 係獨立比較平台，唔係電訊商官網、附屬機構或官方客服。";
@@ -307,10 +314,6 @@ function hkbnBody(): GuideSection[] {
       { kind: "formula", text: `HK$${flash24.monthlyFee} × ${paidMonths(flash24)} ÷ ${flash24.contractMonths}` },
       {
         kind: "p",
-        text: `兩張卡嘅限制欄都寫「本計劃為自動續約」。完約後嘅月費以電訊商當時條款為準。`,
-      },
-      {
-        kind: "p",
         text: `公屋同居屋牌面最低嘅 HK$${zeroFlash.monthlyFee} 係 ${link(zeroFlash)}，24 個月，只限指定屋苑，適用公屋同居屋，送 myTV SUPER 智能電視版 12 個月，限制欄寫不須預繳 HK$780。私樓牌面最低嘅 HK$${flash63.monthlyFee} 係 ${link(flash63)}，適用公屋、居屋同私樓，同樣只限指定屋苑。呢張卡禮遇寫「${flash63.perks[0] ?? ""}」，但用來計平均月費嘅豁免月數係 ${flash63.freeMonths}，所以本頁唔另計一個平均數。兩張都唔係一般登記嘅 HK$${flash36.monthlyFee} 快閃。`,
       },
     ]),
@@ -381,7 +384,7 @@ function hkbnBody(): GuideSection[] {
     section("預繳回贈同自動續約", [
       {
         kind: "p",
-        text: "香港寬頻多張卡要預繳HK$200，首4個月每月回贈HK$50；限制欄寫明自動續約。",
+        text: "香港寬頻多張家居光纖卡要預繳HK$200，首4個月每月回贈HK$50。",
       },
       {
         kind: "p",
@@ -390,7 +393,7 @@ function hkbnBody(): GuideSection[] {
       { kind: "formula", text: "HK$50 × 4 = HK$200" },
       {
         kind: "p",
-        text: `寫有「本計劃為自動續約」嘅卡，完約後會按電訊商當時條款續。${link(zeroFlash)} 嘅限制欄冇寫自動續約，唔好用同一句套落去。續約價以電訊商確認為準。`,
+        text: `${link(dual98)} 同 ${link(flash63)} 嘅限制欄寫「本計劃為自動續約」。寫有呢句先當會自動續；冇寫就唔好套落其他卡。${link(zeroFlash)} 嘅限制欄冇寫自動續約。續約價以電訊商確認為準。`,
       },
     ]),
     section(
@@ -446,7 +449,7 @@ function hkbnBody(): GuideSection[] {
           "[轉台：先裝後停](/guides/switch-broadband)",
           "[村屋光纖](/guides/village)",
           "[合約總成本點計](/guides/broadband-total-cost)",
-          "[月費以外的安裝費同預繳](/guides/contract-fees)",
+          "[月費以外：安裝費、預繳、合約](/guides/contract-fees)",
           "[新入伙屋苑](/new-intake)",
           "[通訊事務管理局辦公室](https://www.ofca.gov.hk/)",
           "[香港房屋委員會](https://www.housingauthority.gov.hk/)",
@@ -555,7 +558,7 @@ function hkbnBodyEn(): GuideSection[] {
     section("Prepaid rebate and auto-renewal", [
       {
         kind: "p",
-        text: "Many HKBN cards require HK$200 prepaid, with HK$50 credited back in each of the first four months. The limits line says the plan auto-renews.",
+        text: "Many HKBN home-fibre cards require HK$200 prepaid, with HK$50 credited back in each of the first four months.",
       },
       {
         kind: "p",
@@ -564,7 +567,7 @@ function hkbnBodyEn(): GuideSection[] {
       { kind: "formula", text: "HK$50 × 4 = HK$200" },
       {
         kind: "p",
-        text: `Cards whose limits say the plan auto-renews, including both HK$${flash36.monthlyFee} flash cards, renew on the carrier’s then-current terms. The HK$${zeroFlash.monthlyFee} named-estate card does not use that sentence.`,
+        text: `${link(dual98)} and ${link(flash63)} say 「本計劃為自動續約」 in their limits. Only a card whose limits contain that sentence should be read that way. The named-estate HK$${zeroFlash.monthlyFee} card does not use that sentence. The renewal fee is whatever the carrier charges then.`,
       },
     ]),
     section(
@@ -706,11 +709,11 @@ function nvBody(): GuideSection[] {
       },
       {
         kind: "p",
-        text: `搬遷費津貼 HK$1,000 見於 ${link(nv108)} 同四張村屋卡，亦見於獨家私人樓宇 2500M。${link(nvPublic108)}、${link(nvPrivate108)} 同 ${link(nv2500Private)} 寫嘅係豁免搬遷費，唔係 HK$1,000 津貼。租戶搬屋要睇自己嗰張卡。`,
+        text: `唔係每張都有。18 張公開參考卡入面，14 張禮遇寫搬遷費津貼 HK$1,000。寫豁免搬遷費、唔係 HK$1,000 津貼嘅係 3 張：${link(nvPublic108)} 牌面 HK$${nvPublic108.monthlyFee}、${link(nvPrivate108)} 牌面 HK$${nvPrivate108.monthlyFee}、${link(nv2500Private)} 牌面 HK$${nv2500Private.monthlyFee}。${link(nv10000)} 禮遇欄未寫搬遷安排。`,
       },
       {
         kind: "p",
-        text: `「先安裝後啟動」係卡上寫可先上門安裝，最長 365 日後先開始計服務，${link(nv108)} 嘅限制欄有呢句。轉台嘅「先裝後停」係另一件事：新線裝好、測到上網，先停舊線，避免中間無網。兩件事可以先後發生，但唔係同一個條款。見 [轉台寬頻](/guides/switch-broadband)。`,
+        text: `「先安裝後啟動」係卡上寫可先上門安裝，最長 365 日後先開始計服務，${link(nv108)} 嘅限制欄有呢句。轉台嘅「先裝後停」係另一件事：新線裝好、測到上網，先停舊線，避免中間無網。兩件事可以先後發生，但唔係同一個條款。見[轉台寬頻](/guides/switch-broadband)。`,
       },
     ]),
     section(
@@ -848,7 +851,7 @@ function nvBodyEn(): GuideSection[] {
       },
       {
         kind: "p",
-        text: `The HK$1,000 subsidy is on ${link(nv108)}, the four village cards, and the exclusive private 2500M cards. ${link(nvPublic108)}, ${link(nvPrivate108)} and ${link(nv2500Private)} say the relocation fee is waived instead. That is not the HK$1,000 subsidy.`,
+        text: `Not every public card has it. Of the 18 public reference cards, 14 list a relocation subsidy of HK$1,000. Three say the relocation fee is waived, which is not the HK$1,000 subsidy: ${link(nvPublic108)} labelled HK$${nvPublic108.monthlyFee}, ${link(nvPrivate108)} labelled HK$${nvPrivate108.monthlyFee}, and ${link(nv2500Private)} labelled HK$${nv2500Private.monthlyFee}. ${link(nv10000)} does not mention relocation.`,
       },
       {
         kind: "p",
@@ -931,7 +934,7 @@ const hkbnFaq = [
   },
   {
     q: "香港寬頻呢啲計劃完約會點？",
-    a: "多張家居光纖卡嘅限制欄寫本計劃為自動續約，包括兩張 HK$98 快閃卡。完約後月費以電訊商當時條款為準。指定屋苑 HK$0 嗰張卡嘅限制欄冇寫自動續約。",
+    a: `常規卡「${dual98.name}」牌面 HK$${dual98.monthlyFee}、${dual98.contractMonths} 個月，同指定屋苑卡「${flash63.name}」牌面 HK$${flash63.monthlyFee}，限制欄寫本計劃為自動續約。寫有呢句先當會自動續；冇寫就唔好套落其他卡。指定屋苑 HK$${zeroFlash.monthlyFee}、${zeroFlash.contractMonths} 個月嗰張卡嘅限制欄冇寫自動續約。完約後月費以電訊商當時條款為準。`,
   },
 ];
 
@@ -958,7 +961,7 @@ const hkbnFaqEn = [
   },
   {
     q: "What happens when these HKBN plans end?",
-    a: "Many home-fibre cards, including both HK$98 flash cards, say the plan auto-renews. The renewal fee is whatever the carrier charges then. The named-estate HK$0 card does not use that sentence.",
+    a: `The regular card “${dual98.name}”, labelled HK$${dual98.monthlyFee} for ${dual98.contractMonths} months, and the named-estate card “${flash63.name}”, labelled HK$${flash63.monthlyFee}, say the plan auto-renews. Only a card whose limits contain that sentence should be read that way. The named-estate HK$${zeroFlash.monthlyFee} card does not. The renewal fee is whatever the carrier charges then.`,
   },
 ];
 
@@ -973,7 +976,7 @@ const nvFaq = [
   },
   {
     q: "網上行搬遷費津貼 HK$1,000 係咪每張卡都有？",
-    a: `唔係。公屋、居屋、私樓 1000M 連 Wi-Fi 7 嗰張，同四張村屋卡，禮遇寫搬遷費津貼 HK$1,000。私人樓宇 2500M 牌面 HK$${nv2500Private.monthlyFee} 嗰張寫豁免搬遷費，唔係 HK$1,000 津貼。`,
+    a: `唔係每張都有。18 張公開參考卡入面，14 張禮遇寫搬遷費津貼 HK$1,000。寫豁免搬遷費、唔係 HK$1,000 津貼嘅係 3 張：公居屋 1000M 牌面 HK$${nvPublic108.monthlyFee}、私樓 1000M 牌面 HK$${nvPrivate108.monthlyFee}、私樓 2500M 牌面 HK$${nv2500Private.monthlyFee}。10000M 卡禮遇欄未寫搬遷安排。`,
   },
   {
     q: "網上行先安裝後啟動，同轉台先裝後停，係咪同一件事？",
@@ -1000,7 +1003,7 @@ const nvFaqEn = [
   },
   {
     q: "Does every Netvigator card include the HK$1,000 relocation subsidy?",
-    a: `No. The 1000M Wi-Fi 7 card and the four village cards include an HK$1,000 relocation subsidy. The private 2500M card labelled HK$${nv2500Private.monthlyFee} says the relocation fee is waived, which is not the HK$1,000 subsidy.`,
+    a: `Not every public card has it. Of the 18 public reference cards, 14 list a relocation subsidy of HK$1,000. Three say the relocation fee is waived, which is not the HK$1,000 subsidy: public/HOS 1000M labelled HK$${nvPublic108.monthlyFee}, private 1000M labelled HK$${nvPrivate108.monthlyFee}, and private 2500M labelled HK$${nv2500Private.monthlyFee}. The 10000M card does not mention relocation.`,
   },
   {
     q: "Is Netvigator’s delayed start the same as switching the line?",
@@ -1022,8 +1025,8 @@ export const CARRIER_PLAN_GUIDES: Guide[] = [
     minutes: 16,
     category: "fiber",
     seoTitle: HKBN_GUIDE_TITLE,
-    h1: HKBN_GUIDE_TITLE,
-    title: HKBN_GUIDE_TITLE,
+    h1: HKBN_VISIBLE_TITLE,
+    title: HKBN_VISIBLE_TITLE,
     description: hkbnDescription,
     excerpt: hkbnDescription,
     titleEn: "2027 HKBN monthly fees: 1000M, dual 1000M and 2500M terms",
@@ -1087,8 +1090,8 @@ export const CARRIER_PLAN_GUIDES: Guide[] = [
     minutes: 15,
     category: "fiber",
     seoTitle: NETVIGATOR_GUIDE_TITLE,
-    h1: NETVIGATOR_GUIDE_TITLE,
-    title: NETVIGATOR_GUIDE_TITLE,
+    h1: NETVIGATOR_VISIBLE_TITLE,
+    title: NETVIGATOR_VISIBLE_TITLE,
     description: nvDescription,
     excerpt: nvDescription,
     titleEn: "2027 Netvigator monthly fees: 1000M, 2500M and village fibre",
