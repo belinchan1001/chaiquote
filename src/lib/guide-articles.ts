@@ -1079,13 +1079,10 @@ export const GUIDE_ARTICLES: Guide[] = [
       "Hong Kong shops and offices need business fibre. Address, static IP, install window and support differ from home plans. Confirm against the commercial address.",
     h1En: "Hong Kong business broadband: shops and offices should not use home plans",
     published: "2026-09-09",
-    modified: "2026-09-15",
-    related: ["shop-broadband", "contract-fees", "fiber", "switch-broadband"],
+    modified: "2026-12-03",
+    related: ["contract-fees", "fiber", "switch-broadband"],
     plans: [{ href: "/plans?cat=business", label: "去商業寬頻格價" }],
-    estates: [
-      { href: "/estates", label: "屋苑目錄" },
-      { href: "/guides/shop-broadband", label: "店舖申請清單" },
-    ],
+    estates: [{ href: "/estates", label: "屋苑目錄" }],
     inquiry: { estate: "商業寬頻" },
     body: [
       {
@@ -1098,7 +1095,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       {
         heading: "店舖、寫字樓、工作室",
         paragraphs: [
-          "營業地址先決定入線同管理處批文。住宅地下改舖、工廈、商場舖，手續都可以唔同。報價一定要寫營業地址，而唔係老闆屋企。清單見 [店舖申請商業寬頻要準備咩](/guides/shop-broadband)。",
+          "營業地址先決定入線同管理處批文。住宅地下改舖、工廈、商場舖，手續都可以唔同。報價一定要寫營業地址，而唔係老闆屋企。申請文件見下面「報價前準備」。",
         ],
         table: {
           caption: "商用地址點分",
@@ -1107,17 +1104,17 @@ export const GUIDE_ARTICLES: Guide[] = [
             {
               label: "店舖／商場舖",
               value: "管理處批文、安裝窗口、非辦公時間可能另計。",
-              href: "/guides/shop-broadband",
+              href: "/guides/business#報價前準備",
             },
             {
               label: "寫字樓",
               value: "大廈電訊房、固定 IP、辦公時間支援較常見。",
-              href: "/guides/shop-broadband",
+              href: "/guides/business#固定IP、安裝、支援",
             },
             {
               label: "工作室／工廈",
               value: "入線同用途限制視大廈。先查覆蓋再補文件。",
-              href: "/guides/shop-broadband",
+              href: "/guides/business#報價前準備",
             },
           ],
         },
@@ -1134,13 +1131,13 @@ export const GUIDE_ARTICLES: Guide[] = [
           rows: [
             {
               label: "固定 IP",
-              value: "收銀、VPN、鏡頭需唔需要。家居動態 IP 未必夠。",
-              href: "/guides/shop-broadband",
+              value: "收銀、VPN、鏡頭、郵件伺服器需唔需要。家居動態 IP 未必夠。",
+              href: "/guides/business#固定IP、安裝、支援",
             },
             {
               label: "安裝窗口",
               value: "可唔可以配合非辦公時間，大廈／商場點批。",
-              href: "/guides/shop-broadband",
+              href: "/guides/business#固定IP、安裝、支援",
             },
             {
               label: "合約同終止",
@@ -1153,7 +1150,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       {
         heading: "報價前準備",
         paragraphs: [
-          "準備工商地址、商業登記或舖租資料，問清楚需唔需要固定 IP、安裝期、故障支援時間。未齊件可以先查覆蓋，簽約前通常要補齊。",
+          "申請前常見會問工商地址、商業登記、租約或者業權、負責人身分證明。實際清單視供應商。未齊件可以先查覆蓋，簽約前通常要補齊。同時問清楚需唔需要固定 IP、安裝期同故障支援時間。",
         ],
       },
       {
@@ -1174,7 +1171,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       {
         heading: "Shops, offices, studios",
         paragraphs: [
-          "Quote against the trading address. See the [shop checklist](/guides/shop-broadband).",
+          "Quote against the trading address. The application documents are in “Before you quote” below.",
         ],
         table: {
           caption: "Business addresses",
@@ -1183,17 +1180,17 @@ export const GUIDE_ARTICLES: Guide[] = [
             {
               label: "Shop",
               value: "Building access and install windows, especially in malls.",
-              href: "/guides/shop-broadband",
+              href: "/guides/business#Beforeyouquote",
             },
             {
               label: "Office",
               value: "Telecom room, static IP, support during office hours.",
-              href: "/guides/shop-broadband",
+              href: "/guides/business#StaticIP,install,support",
             },
             {
               label: "Studio / industrial",
               value: "Use limits vary by building. Check coverage first.",
-              href: "/guides/shop-broadband",
+              href: "/guides/business#Beforeyouquote",
             },
           ],
         },
@@ -1201,7 +1198,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       {
         heading: "Static IP, install, support",
         paragraphs: [
-          "Tills, VPN and cameras may need a static IP. Ask about install windows and fault support.",
+          "Tills, VPN, cameras and mail servers may need a static IP. A home dynamic IP may not do. Ask about install windows and fault support. Out-of-hours visits may cost extra when the building or mall has to approve access.",
         ],
         table: {
           caption: "Ask before you sign",
@@ -1209,13 +1206,13 @@ export const GUIDE_ARTICLES: Guide[] = [
           rows: [
             {
               label: "Static IP",
-              value: "Needed for tills, VPN or cameras. Home dynamic IPs may not do.",
-              href: "/guides/shop-broadband",
+              value: "Needed for tills, VPN, cameras or a mail server. Home dynamic IPs may not do.",
+              href: "/guides/business#StaticIP,install,support",
             },
             {
               label: "Install window",
               value: "Can they work outside office hours? Who approves access?",
-              href: "/guides/shop-broadband",
+              href: "/guides/business#StaticIP,install,support",
             },
             {
               label: "Contract",
@@ -1228,7 +1225,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       {
         heading: "Before you quote",
         paragraphs: [
-          "Have the business address and registration or lease ready. Coverage can be checked first; documents are usually needed to sign.",
+          "Have the business address, business registration, lease or title, and the responsible person’s ID ready. The exact list depends on the carrier. Coverage can be checked first; documents are usually needed to sign. Also ask about a static IP, the install window and fault support.",
         ],
       },
       {
@@ -1241,7 +1238,7 @@ export const GUIDE_ARTICLES: Guide[] = [
     faq: [
       {
         q: "舖頭可唔可以用家居寬頻計劃？",
-        a: "多數唔得。家居公屋／居屋價綁住宅用途，舖頭要用商業寬頻。詳見 [店舖申請清單](/guides/shop-broadband)。",
+        a: "多數唔得。家居公屋／居屋價綁住宅用途，舖頭要用商業寬頻。",
       },
       {
         q: "商業寬頻要唔要固定 IP？",
@@ -1249,7 +1246,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       },
       {
         q: "申請前要準備咩？",
-        a: "工商地址、商業登記或舖租、負責人身分證明係常見清單。實際視供應商。見 [店舖申請清單](/guides/shop-broadband)。",
+        a: "工商地址、商業登記、租約或者業權、負責人身分證明係常見清單。實際清單視供應商。",
       },
       {
         q: "店舖 1000M 夠唔夠？",
@@ -1263,15 +1260,15 @@ export const GUIDE_ARTICLES: Guide[] = [
     faqEn: [
       {
         q: "Can a shop use a home broadband plan?",
-        a: "Usually no. Home rates are tied to residential use. See the [shop checklist](/guides/shop-broadband).",
+        a: "Usually no. Home rates are tied to residential use. A shop needs a business broadband plan.",
       },
       {
         q: "Do I need a static IP?",
-        a: "Tills, VPN and cameras often do. Ask when you quote.",
+        a: "Tills, VPN, cameras and mail servers may need one. A home dynamic IP may not do. Ask when you quote.",
       },
       {
         q: "What should I prepare?",
-        a: "Business address, registration or lease, and ID are common. See the [shop checklist](/guides/shop-broadband).",
+        a: "A business address, business registration, lease or title, and the responsible person’s ID are common. The exact list depends on the carrier.",
       },
       {
         q: "Is 1000M enough for a shop?",

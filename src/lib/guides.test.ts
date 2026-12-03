@@ -32,6 +32,7 @@ import {
   rowDisplayText,
   splitTrailingFigure,
 } from "./guides.ts";
+import { GUIDE_REDIRECTS } from "./guide-redirects.ts";
 import { SITEMAP_PAGES, guideJsonLd, sitemapLastmod } from "./seo.ts";
 import { descriptionFromDocument, grokOgHeadTags } from "../../scripts/grok-pwa-shared.mjs";
 
@@ -1886,10 +1887,28 @@ describe("2027 pin and approved guide redirects", () => {
     assert.match(vercel, /"source": "\/guides\/is-1000m-enough"/);
     assert.match(vercel, /"destination": "\/guides\/1000m-or-2500m"/);
     assert.equal(vercel.includes('"/guides/home-broadband-2026"'), false);
+    assert.match(
+      vercel,
+      /"source": "\/guides\/shop-broadband",\s*"destination": "\/guides\/business",\s*"statusCode": 301/,
+    );
     for (const source of ["village-fees", "village-cmhk", "village-onsite", "village-5g-test"]) {
       assert.match(vercel, new RegExp(`"source": "/guides/${source}"`));
     }
     assert.match(vercel, /"destination": "\/guides\/village"/);
+    const business = getGuide("business");
+    assert.ok(business);
+    const checklist = business.body.find((section) => section.heading === "報價前準備")?.paragraphs.join("\n") ?? "";
+    assert.match(checklist, /商業登記/);
+    assert.match(checklist, /租約或者業權/);
+    assert.match(checklist, /負責人身分證明/);
+    assert.match(checklist, /固定 IP/);
+    const fixedIp = business.body.find((section) => section.heading === "固定 IP、安裝、支援");
+    assert.match(fixedIp?.paragraphs.join("\n") ?? "", /收銀機、VPN、鏡頭、郵件伺服器/);
+    assert.match(fixedIp?.paragraphs.join("\n") ?? "", /家居動態 IP/);
+    assert.equal(GUIDE_REDIRECTS["shop-broadband"], "/guides/business");
+    assert.equal(GUIDE_REDIRECTS["home-broadband-2026"], undefined);
+    assert.equal(getGuide("home-broadband-2026")?.slug, "home-broadband-2026");
+    assert.equal(getGuide("shop-broadband")?.slug, "shop-broadband");
   });
 });
 
