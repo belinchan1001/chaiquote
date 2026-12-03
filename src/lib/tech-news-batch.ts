@@ -3,6 +3,66 @@ import type { TechNewsArticle } from "./tech-news.ts";
 /** Extra news pieces. GTA 6 still lives in TECH_NEWS_ARTICLES. */
 export const TECH_NEWS_BATCH: readonly TechNewsArticle[] = [
 {
+    slug: "honor-x9e-pro-hk-launch-dec2026",
+    category: "phones",
+    minutes: 4,
+    published: "2026-12-03",
+    seoTitle: "HONOR X9e Pro 香港開售｜HK$3,999、12月9日｜齊Quote",
+    h1: "HONOR X9e Pro 香港上市：建議零售價 HK$3,999、12月9日開賣",
+    description: "HONOR 2026年12月2日在香港發表 X9e Pro，香港只提供 8GB+256GB 版本，建議零售價 HK$3,999。即日起至12月8日接受預訂，12月9日正式開賣。內容僅供參考，以官方及平台商店確認為準。",
+    excerpt: "12月2日香港發表：8GB+256GB 建議零售價 HK$3,999，預訂至12月8日，12月9日開賣。以官方及平台商店確認為準。",
+    seoTitleEn: "HONOR X9e Pro Hong Kong launch: HK$3,999 on 9 Dec | 齊Quote",
+    h1En: "HONOR X9e Pro arrives in Hong Kong: HK$3,999, on sale 9 December",
+    descriptionEn: "HONOR launched the X9e Pro in Hong Kong on 2 December 2026. Only the 8GB+256GB version is offered, at a recommended retail price of HK$3,999. Pre-orders run until 8 December; official sale starts 9 December. Confirm with official and store pages.",
+    excerptEn: "Launched in Hong Kong 2 Dec: 8GB+256GB at HK$3,999 recommended retail. Pre-order until 8 Dec, on sale 9 Dec. Confirm with official stores.",
+    bullets: [
+      "2026年12月2日，HONOR 在香港發表 X9e Pro，香港只提供 8GB + 256GB 單一版本。",
+      "建議零售價 HK$3,999，四色：深紫色、日出金、紅褐色、幻夜黑。",
+      "即日起至 2026年12月8日接受預訂；2026年12月9日正式開賣。",
+      "主打 11,000mAh 青海湖電池、80W 有線快充，以及抗跌防水規格。預訂禮遇詳情以官方店為準。",
+    ],
+    bulletsEn: [
+      "On 2 December 2026 HONOR launched the X9e Pro in Hong Kong; only the 8GB + 256GB version is offered.",
+      "Recommended retail price HK$3,999 in four colours: deep purple, sunrise gold, reddish brown, phantom black.",
+      "Pre-orders accepted from today until 8 December 2026; official sale on 9 December 2026.",
+      "Highlights include an 11,000mAh Qinghai Lake battery, 80W wired charging, and drop/water resistance. Pre-order gifts follow the official store.",
+    ],
+    body: [
+      {
+        heading: "官方寫死咗咩新事實",
+        headingEn: "What the Hong Kong launch stated",
+        paragraphs: [
+          "2026年12月2日，HONOR 在香港正式發表中階機 X9e Pro。香港市場只提供 8GB + 256GB 單一規格，建議零售價為 HK$3,999。配色有深紫色、日出金、紅褐色同幻夜黑四款。",
+          "預訂由即日（12月2日）開始，至12月8日止；正式開賣日期是12月9日。預訂渠道包括 HONOR 官方體驗店、特約零售商同各大網店。產品專頁同網店預售頁已標示相同售價。",
+        ],
+        paragraphsEn: [
+          "On 2 December 2026 HONOR launched the mid-range X9e Pro in Hong Kong. Only the 8GB + 256GB configuration is offered, at a recommended retail price of HK$3,999. Colours are deep purple, sunrise gold, reddish brown and phantom black.",
+          "Pre-orders started on 2 December and run until 8 December; the official on-sale date is 9 December. Channels include HONOR official experience stores, authorised retailers and online stores. The product page and store pre-order page list the same price.",
+        ],
+      },
+      {
+        heading: "對想出機或者換機嘅人有咩影響",
+        headingEn: "What it means if you are looking at a handset",
+        paragraphs: [
+          "呢個係新 SKU、新官方建議零售價同新開賣日期，讀者未喺齊Quote 見過。想核對實際成交價、有冇現貨或者預訂禮遇點兌換，直接去 HONOR 官方店或你常去嘅零售商頁面，唔好當呢篇係合約報價。",
+          "電訊商出機計劃會另外計月費同預繳，呢篇唔會自創任何港幣月費。想對手機月費，用齊Quote [手機月費](/plans?cat=mobile) 篩選，再問電訊商確認覆蓋同條款。",
+        ],
+        paragraphsEn: [
+          "This is a new SKU, a new official recommended retail price and a new on-sale date that readers have not seen on ChaiQuote. To check street price, stock or how to redeem pre-order gifts, go to the HONOR official store or your usual retailer; do not treat this as a contract quote.",
+          "Carrier handset plans have their own monthly fees and prepaid amounts. This piece does not invent any HKD monthly fee. Compare mobile plans on [mobile quotes](/plans?cat=mobile) and confirm coverage and terms with the carrier.",
+        ],
+      },
+    ],
+    tags: ["HONOR", "X9e Pro", "手機", "香港開售", "建議零售價"],
+    tagsEn: ["HONOR", "X9e Pro", "handset", "Hong Kong launch", "recommended retail price"],
+    editorNote: "旗艦手機專區今次唔係再講一次 Magic9 Pro Max。新事實係 2026年12月2日香港正式發表 X9e Pro，寫死 8GB+256GB 建議零售價 HK$3,999，預訂至12月8日、12月9日開賣。\\n\\n我唔會代填任何月費或者作出任何聲稱。價錢、規格同日期係發佈會同官方店頁轉述。想出機或者對覆蓋，對官方店同電訊商，唔好當呢篇係合約報價。",
+    editorNoteEn: "This is not a repeat of the Magic9 Pro Max launch. The new fact is that HONOR launched the X9e Pro in Hong Kong on 2 December 2026, with a hard recommended retail price of HK$3,999 for the only 8GB+256GB version, pre-order until 8 December and on sale 9 December.\\n\\nNo monthly fee is filled in and no value claim is made. Price, specs and dates are restated from the launch and official store pages. For a handset or coverage check, go to the official store and the carrier rather than treating this as a contract quote.",
+    sourceUrl: "https://www.honor.com/hk/phones/honor-x9e-pro",
+    image: "/images/news-honor-x9e-pro-hk.jpg",
+    imageAlt: "HONOR X9e Pro 深紫色機身，顯示圓形相機模組同 HONOR 標誌",
+    imageCredit: "GSMArena / HONOR",
+  },
+{
     slug: "smartone-outage-10gb-nov27",
     category: "telecom",
     minutes: 4,
