@@ -85,7 +85,7 @@ export const GUIDE_2027: Guide[] = [
         flow: [
           {
             kind: "p",
-            text: "香港電訊市場並無全港劃一價目表。同一速度嘅寬頻，要先分**樓宇類別（公屋、居屋、私樓、村屋）**同**合約長度（24 至 48 個月）**。樓類或合約期唔同時，牌面月費合計可以相差幾千元，但牌面合計唔等於合約期內真實總開支。本頁係 2027 系列總樞紐。[2026 家居寬頻 1000M 六大電訊表](/guides/home-broadband-2026) 仍然係六大電訊 1000M 牌面月費快照，兩頁分開睇。",
+            text: "香港電訊市場並無全港劃一價目表。同一速度嘅寬頻，要先分**樓宇類別（公屋、居屋、私樓、村屋）**同**合約長度（24 至 48 個月）**。樓類或合約期唔同時，牌面月費合計可以相差幾千元，但牌面合計唔等於合約期內真實總開支。本頁係 2027 系列總樞紐。[2026 家居寬頻 1000M 六大電訊表](/guides/home-broadband-2026) 仍然係六大電訊 1000M 牌面月費快照。",
           },
           {
             kind: "ul",
@@ -308,7 +308,7 @@ export const GUIDE_2027: Guide[] = [
         flow: [
           {
             kind: "p",
-            text: "唔想逐間電訊商官網翻細字嘅話，可以先喺齊Quote 按樓類篩選。現網首頁顯示，站內可以一次過睇 **8 間電訊商、204 個參考計劃同 3,732 個屋苑**。目錄有兩種讀法：首頁計數同公開可篩選數未必相同。經本站查詢或轉介申請唔會另收費；營運方或會就部分轉介獲得報酬，細節見頁尾。你亦可撳下面 WhatsApp，話我哋知住址樓類同到期或入伙月份，幫你核對而家目錄入面嘅參考計劃。",
+            text: "唔想逐間電訊商官網翻細字嘅話，可以先喺齊Quote 按樓類篩選。現網首頁顯示，站內可以一次過睇 **8 間電訊商、209 個參考計劃同 3,732 個屋苑**。目錄有兩種讀法：209 係計劃表總數，196 個可公開篩選。經本站查詢或轉介申請唔會另收費；營運方或會就部分轉介獲得報酬，細節見頁尾。你亦可撳下面 WhatsApp，話我哋知住址樓類同到期或入伙月份，幫你核對而家目錄入面嘅參考計劃。",
           },
           {
             kind: "ul",
@@ -331,7 +331,7 @@ export const GUIDE_2027: Guide[] = [
             kind: "ul",
             items: [
               "[寬頻合約總成本點計](/guides/broadband-total-cost)",
-              "[香港光纖點揀](/guides/fiber) ｜ [2026 家居寬頻 1000M 六大電訊表](/guides/home-broadband-2026)。《2026 家居寬頻 1000M 六大電訊表》係年份快照，本頁係 2027 系列總樞紐，兩頁分開。",
+              "[香港光纖點揀](/guides/fiber) ｜ [2026 家居寬頻 1000M 六大電訊表](/guides/home-broadband-2026)。《2026 家居寬頻 1000M 六大電訊表》係年份快照，本頁係 2027 系列總樞紐。",
               "[公屋／居屋 1000M 參考月費](/guides/public-hos-fees) ｜ [公屋同居屋有咩分別](/guides/public-vs-hos) ｜ [私樓 1000M 參考月費](/guides/private-1000-fees)",
               "[1000M 同 2500M 點揀](/guides/1000m-or-2500m)",
               "[村屋光纖點算](/guides/village)",
@@ -395,11 +395,11 @@ export const GUIDE_2027: Guide[] = [
       {
         heading: "What to separate in 60 seconds",
         flow: [
-          { kind: "p", text: "Copy revised 29 November 2026 (Hong Kong time). For renewals, switches and new-home planning from late 2026 into 2027. Figures follow the locked on-site price bands and the wording already written. This is a copy-revision date, not a full-catalogue verification date. Re-check the figures against the live plan catalogue before publish." },
+          { kind: "p", text: "For renewals, switches and new-home planning from late 2026 into 2027." },
           { kind: "p", text: METHOD_EN },
           {
             kind: "p",
-            text: "Hong Kong telecoms has no territory-wide price list. The same speed can differ by housing type (public, HOS, private, village) and by contract length (often 24 to 48 months). Labelled-fee totals can differ by thousands of dollars when the housing type or the term differs, but a labelled-fee total is not the true in-contract spend. This page is the series hub. The [2026 six-carrier 1000M table](/guides/home-broadband-2026) stays the 1000M snapshot. Read the two pages separately.",
+            text: "Hong Kong telecoms has no territory-wide price list. The same speed can differ by housing type (public, HOS, private, village) and by contract length (often 24 to 48 months). Labelled-fee totals can differ by thousands of dollars when the housing type or the term differs, but a labelled-fee total is not the true in-contract spend. This page is the series hub. The [2026 six-carrier 1000M table](/guides/home-broadband-2026) stays the 1000M snapshot.",
           },
           {
             kind: "ul",
@@ -589,7 +589,7 @@ export const GUIDE_2027: Guide[] = [
       {
         heading: "Check coverage and the listed plans",
         paragraphs: [
-          "On 29 November 2026 the homepage showed **8 carriers, 204 reference plans and 3,732 estates**. The catalogue can be counted more than one way (the homepage count and the number of plans you can filter are not always the same). Recount before you cite it. That sentence records what the homepage showed. It is not a full-table verification. Enquiries and referred applications through this site are not charged an extra fee; the operator may receive remuneration for some referrals. Details are in the footer.",
+          "On 29 November 2026 the homepage showed **8 carriers, 204 reference plans and 3,732 estates**. The catalogue now lists 209 reference plans, of which 196 are publicly listable, and 3,732 estates. The catalogue can be counted more than one way: 209 is the plan-table total, and 196 is the publicly listable count. That 29 November sentence records what the homepage showed then. It is not a full-table verification. Enquiries and referred applications through this site are not charged an extra fee; the operator may receive remuneration for some referrals. Details are in the footer.",
           "Home or village: send the estate or village, the housing type, and the month the contract ends or you move in. 5G home or mobile: send the district, whether you need a router, and the term you want to compare. Admin fees apply only where the mobile plan says so.",
           "[Open WhatsApp 6309 9966](https://wa.me/85263099966?text=%E4%BD%A0%E5%A5%BD%E9%BD%8AQuote%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A22027%E9%9B%BB%E8%A8%8A%E6%9C%88%E8%B2%BB%E6%AF%94%E8%BC%83%EF%BC%9A%E3%80%90%E5%B1%8B%E8%8B%91%EF%BC%8F%E5%9C%B0%E5%8D%80%EF%BC%8B%E6%A8%93%E9%A1%9E%E3%80%91%EF%BC%8C%E9%A0%90%E8%A8%88%E3%80%90%E6%9C%88%E4%BB%BD%E3%80%91%E6%9C%8D%E5%8B%99%E5%88%B0%E6%9C%9F%EF%BC%8F%E5%85%A5%E4%BC%99%E3%80%82) (email: info@chaiquote.hk).",
         ],
@@ -893,7 +893,7 @@ export const GUIDE_2027: Guide[] = [
       {
         heading: "Two points in 60 seconds",
         paragraphs: [
-          "Teaching copy revised 29 November 2026. Some completion dates, flat counts and relocation fees were not independently re-checked, or an official completion report has already moved on. The table below is not a fully verified list and not a handover guarantee.",
+          "Some completion dates, flat counts and relocation fees were not independently re-checked, or an official completion report has already moved on. The table below is not a fully verified list and not a handover guarantee.",
           METHOD_EN.replace("Fees, coverage and terms", "Intake and handover dates follow the official or developer notice. Coverage, fees and terms"),
           "Around 2027, public housing, HOS, Green Form, Housing Society and private projects hand over in stages. First, a “key date” does not mean every carrier has the building live, and it is not your personal handover day. Early on, often only the first one or two carriers can install. Named new-intake plans apply only to estates on the carrier’s list. Names and named offers are on the [new-intake page](/new-intake). Second, when a whole block moves in together, install slots get tight. About 30 to 45 days before the key letter, check coverage for that block, and run the in-flat fibre during inspection and renovation.",
           "Listed 1000M labelled fees, on [how to choose fibre](/guides/fiber): public housing and HOS about HK$58–98 a month, private estates about HK$88–109 a month. HK$58 is i-Cable’s named-estate 48-month plan, listed for public housing, HOS and private estates. It is not a public-housing flat price. In-contract spend is on [total contract cost](/guides/broadband-total-cost). The series hub is the [2027 fee comparison](/guides/hk-telecom-broadband-price-comparison).",
@@ -906,7 +906,7 @@ export const GUIDE_2027: Guide[] = [
         ],
         matrix: {
           caption:
-            "Focus projects around 2027. Public sources plus planning notes. Copy revised 29 November 2026. Not a handover guarantee.",
+            "Focus projects around 2027. Public sources plus planning notes. Not a handover guarantee.",
           headers: ["Project", "District", "Public source (not a handover guarantee)", "On the site list", "Broadband note"],
           rows: [
             [

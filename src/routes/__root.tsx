@@ -22,6 +22,7 @@ import {
   documentFallbackTitle,
   documentRobots,
   isNotFoundDocument,
+  organizationJsonLd,
 } from "@/lib/canonical";
 import appCss from "../styles.css?url";
 
@@ -72,6 +73,12 @@ export const Route = createRootRoute({
         { rel: "stylesheet", href: appCss },
         { rel: "manifest", href: "/manifest.webmanifest" },
         { rel: "manifest", href: "/__grok/manifest.webmanifest" },
+      ],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({ "@context": "https://schema.org", ...organizationJsonLd() }),
+        },
       ],
     };
   },

@@ -465,8 +465,8 @@ function GuideMatrixTable({ matrix }: { matrix: GuideMatrix }) {
             </tr>
           </thead>
           <tbody>
-            {matrix.rows.map((row) => (
-              <tr key={row[0]} className="border-b border-border last:border-b-0">
+            {matrix.rows.map((row, rowIndex) => (
+              <tr key={`${row[0]}-${row[1] ?? rowIndex}`} className="border-b border-border last:border-b-0">
                 {row.map((cellText, index) =>
                   index === 0 ? (
                     <th
@@ -575,13 +575,12 @@ function GuideToc({
           <li key={item.id}>
             <a
               href={`#${item.id}`}
-              className="block min-h-11 py-2.5 text-sm text-fg hover:text-accent"
+              className="flex min-h-11 items-baseline gap-3 py-2.5 text-sm text-fg hover:text-accent"
             >
-              <span className="mr-3 inline-block w-6 tabular-nums text-subtle">
+              <span className="shrink-0 border-r border-border pr-3 tabular-nums text-subtle">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              {" "}
-              <span>{item.label}</span>
+              <span className="min-w-0">{item.label}</span>
             </a>
           </li>
         ))}
@@ -1124,7 +1123,7 @@ function GuidePage() {
               ) : null}
             </div>
           </section>
-          {related.length > 0 && (answerLed || costGuide) ? (
+          {related.length > 0 && (answerLed || costGuide) && guide.slug !== "fiber" ? (
             <section className="mt-8" aria-labelledby="guide-related-heading">
               <h2 id="guide-related-heading" className="text-sm font-medium text-subtle">
                 {t("relatedHeading")}

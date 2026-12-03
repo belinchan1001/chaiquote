@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { hongKongCalendarDate } from "./catalogue-date.ts";
+import { getPlan } from "./plans.ts";
 import {
   CATALOGUE_CONTENT_STAMP,
   SITE,
@@ -108,7 +109,7 @@ describe("village guide cite", () => {
   const cite = `${villageFee}唔好用太古城、嘉湖或公屋價去估。有冇線睇條村、條街，列出嘅月費係參考例子。覆蓋要填完整地址。`;
   const who =
     "站內列出嘅村屋光纖計劃，包括中國移動香港、香港寬頻、網上行同 HGC。有線同數碼通嘅家居光纖計劃唔適用村屋。";
-  const fees = `${linkCmhkVillageAmounts(villageFee)}香港寬頻特選村屋 2000M（24 個月）HK$229。網上行村屋 1000M（36 個月）HK$278。HGC 村屋 1G 連電話（24 個月）HK$319。四間固網商牌面月費見上面個表。`;
+  const fees = `${linkCmhkVillageAmounts(villageFee)}香港寬頻特選村屋 2000M（24 個月）HK$229。網上行村屋 1000M（36 個月）HK$278。網上行村屋 2500M HK$376（24 個月同 36 個月）。HGC 村屋 1G 連電話（24 個月）HK$319。四間固網商牌面月費見上面個表。`;
 
   it("locks the specified-address cite, and keeps CMHK in the provider list", () => {
     const guide = getGuide("village");
@@ -140,6 +141,7 @@ describe("village guide cite", () => {
         ["中國移動香港（正價）", "HK$378／月", "24 個月"],
         ["香港寬頻", "HK$229／月", "24 個月"],
         ["網上行", "HK$278／月", "36 個月"],
+        ["網上行", "HK$376／月", "24 個月／36 個月"],
         ["HGC", "HK$319／月", "24 個月"],
       ],
     );
@@ -180,7 +182,7 @@ describe("village guide cite", () => {
     );
     assert.equal(
       guide.bodyEn[1]?.paragraphs[0],
-      "Village houses have a specified-address promo of [HK$218/month](/plans/cmhk-ftth-1000-village-24m-218) (CMHK village 1000M, 24 months, installation waived from HK$680). That promo is not the price at every village house; the list price in the same series is [HK$378](/plans/cmhk-ftth-1000-village-24m-378). HKBN selected village 2000M (24 months) is HK$229. Netvigator village 1000M (36 months) is HK$278. HGC village 1G with a phone line (24 months) is HK$319. The four-carrier table is above.",
+      "Village houses have a specified-address promo of [HK$218/month](/plans/cmhk-ftth-1000-village-24m-218) (CMHK village 1000M, 24 months, installation waived from HK$680). That promo is not the price at every village house; the list price in the same series is [HK$378](/plans/cmhk-ftth-1000-village-24m-378). HKBN selected village 2000M (24 months) is HK$229. Netvigator village 1000M (36 months) is HK$278. Netvigator village 2500M is HK$376 for both 24 and 36 months. HGC village 1G with a phone line (24 months) is HK$319. The four-carrier table is above.",
     );
     assert.equal(guidePlainText(opening).includes("["), false);
     assert.equal(guidePlainText(opening).includes("村屋有指定地址優惠 HK$218／月"), true);
@@ -1384,7 +1386,7 @@ describe("2026-11-24 GEO citation copy", () => {
     assert.equal(home5g.related?.[0], "home5g-data-cap");
     assert.match(
       home5g.body.find((section) => section.heading === "數據上限同速度")?.paragraphs[1] ?? "",
-      /詳情見 \[月費以外\]\(\/guides\/contract-fees\)。用量用完之後點算，見 \[5G 家居數據上限同公平使用\]\(\/guides\/home5g-data-cap\)。/,
+      /詳情見 \[月費以外\]\(\/guides\/contract-fees\)。五間電訊商各一張代表計劃卡，同計劃卡同一行，見 \[5G 家居數據上限同公平使用\]\(\/guides\/home5g-data-cap\)。/,
     );
     const homeFaq = home5g.faq?.find((item) => item.q === "5G 家居寬頻幾錢？邊間好？");
     assert.equal(homeFaq?.q, "5G 家居寬頻幾錢？邊間好？");
@@ -1699,8 +1701,12 @@ describe("internal editorial notes stay off cleaned Chinese guide copy", () => {
     const early = getGuide("early-termination");
     assert.ok(hub && intake && home5g && year && early);
     const hubText = chinesePublicText(hub.slug);
-    assert.match(hubText, /現網首頁顯示，站內可以一次過睇 \*\*8 間電訊商、204 個參考計劃同 3,732 個屋苑\*\*/);
-    assert.match(hubText, /目錄有兩種讀法：首頁計數同公開可篩選數未必相同/);
+    assert.match(hubText, /現網首頁顯示，站內可以一次過睇 \*\*8 間電訊商、209 個參考計劃同 3,732 個屋苑\*\*/);
+    assert.match(hubText, /目錄有兩種讀法：209 係計劃表總數，196 個可公開篩選/);
+    assert.doesNotMatch(hubText, /204 個參考計劃/);
+    const hubEn = JSON.stringify(hub.bodyEn);
+    assert.match(hubEn, /On 29 November 2026 the homepage showed \*\*8 carriers, 204 reference plans and 3,732 estates\*\*/);
+    assert.match(hubEn, /The catalogue now lists 209 reference plans, of which 196 are publicly listable/);
     assert.match(hubText, /現網首頁顯示 3,732 個屋苑/);
     assert.doesNotMatch(hubText, /2026-11-30/);
     assert.doesNotMatch(hubText, /195 個公開參考計劃/);
@@ -1830,16 +1836,50 @@ describe("2027 pin and approved guide redirects", () => {
     const hubText = JSON.stringify(hub);
     const intakeText = JSON.stringify(intake);
     assert.equal(hubText.includes("兩頁唔合併"), false);
-    assert.match(hubText, /兩頁分開睇/);
+    assert.equal(hubText.includes("兩頁分開睇"), false);
+    assert.equal(hubText.includes("兩頁分開"), false);
     assert.equal(intakeText.includes("唔好同朗然或樂啟軒當成同一個盤"), false);
     assert.match(intakeText, /朗然同樂啟軒係另外兩個屋苑/);
     assert.match(intakeText, /樂啟軒同「樂啟都匯」出租部分唔係同一個項目/);
     assert.equal(switched.faq?.[1]?.a.includes("本頁唔會寫死"), false);
     const index = readFileSync(join(here, "../routes/guides.tsx"), "utf8");
     assert.match(index, /2027 核心格價及轉台必讀總表/);
+    assert.match(index, /2027 core comparison and switching/);
+    assert.equal(index.includes("2027 核心必讀總表"), false);
+    const cardsAt = index.indexOf("guide-hub-fiber");
+    const pinAt = index.indexOf("2027 核心格價及轉台必讀總表");
+    const listAt = index.indexOf("mt-14 divide-y");
+    assert.ok(cardsAt > 0 && pinAt > cardsAt && listAt > pinAt);
+    assert.ok(index.indexOf("<GuideCardDate guide={guide} />") > pinAt);
+    assert.equal(switched.modified, "2026-11-20");
     assert.match(index, /hk-telecom-broadband-price-comparison/);
     assert.match(index, /new-estate-intake-broadband-timeline/);
     assert.match(index, /switch-broadband/);
+    const cap = getGuide("home5g-data-cap");
+    assert.ok(cap);
+    const matrix = cap.body.find((section) => section.heading === "五間電訊商代表計劃")?.matrix;
+    assert.ok(matrix);
+    assert.equal(matrix.headers.length, 7);
+    assert.deepEqual(
+      matrix.rows.map((row) => row[2]),
+      [
+        "HK$138／月",
+        "HK$88／月",
+        "HK$118／月（卡寫所示月費為平均月費，已包租借路由器）",
+        "HK$108／月",
+        "HK$168／月",
+      ],
+    );
+    assert.match(matrix.rows[1]?.[5] ?? "", /128kbps/);
+    assert.match(JSON.stringify(matrix), /cmhk-home5g-350-48-88/);
+    assert.match(JSON.stringify(matrix), /three-home5g-unlimited-48-138-public/);
+    assert.match(JSON.stringify(matrix), /smartone-home5g-w6-36-118/);
+    assert.match(JSON.stringify(matrix), /csl-home5g-wifi6/);
+    assert.match(JSON.stringify(matrix), /hkbn-home5g/);
+    assert.equal(getPlan("cmhk-home5g-350-48-88")?.monthlyFee, 88);
+    assert.equal(getPlan("cmhk-home5g-350-48-88")?.contractMonths, 48);
+    assert.equal(getPlan("cmhk-home5g-350-48-88")?.highSpeedGb, 350);
+    assert.match(getPlan("cmhk-home5g-350-48-88")?.fupNote ?? "", /128kbps/);
     const vercel = readFileSync(join(here, "../../vercel.json"), "utf8");
     assert.match(vercel, /"source": "\/guides\/is-1000m-enough"/);
     assert.match(vercel, /"destination": "\/guides\/1000m-or-2500m"/);
@@ -1854,10 +1894,10 @@ describe("2027 pin and approved guide redirects", () => {
 describe("guide table of contents", () => {
   it("puts a real space between the number and the heading, and renders one nav", () => {
     const page = readFileSync(join(here, "../routes/guides_.$slug.tsx"), "utf8");
-    assert.match(
-      page,
-      /\{String\(index \+ 1\)\.padStart\(2, "0"\)\}\s*<\/span>\s*\{" "\}\s*<span>\{item\.label\}<\/span>/,
-    );
+    assert.match(page, /shrink-0 border-r border-border pr-3 tabular-nums/);
+    assert.match(page, /flex min-h-11 items-baseline gap-3/);
+    assert.doesNotMatch(page, /inline-block w-6/);
+    assert.match(page, /guide\.slug !== "fiber"/);
     assert.equal((page.match(/<GuideToc /g) ?? []).length, 2);
     assert.doesNotMatch(page, /lg:hidden/);
     assert.doesNotMatch(page, /sticky top-24/);

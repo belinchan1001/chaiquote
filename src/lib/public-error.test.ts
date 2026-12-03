@@ -23,6 +23,8 @@ import {
 const here = dirname(fileURLToPath(import.meta.url));
 const CHUNK_URL = "https://www.chaiquote.hk/assets/home-news-rail-CpRXvUoE.js";
 const CHUNK_ERROR = `Failed to fetch dynamically imported module: ${CHUNK_URL}`;
+const CORE_URL = "https://www.chaiquote.hk/assets/index-k3P9sQ.js";
+const CORE_ERROR = `Failed to fetch dynamically imported module: ${CORE_URL}`;
 const COMPARE_URL = "https://www.chaiquote.hk/assets/compare-bar-Q7n3kLm2.js";
 const COMPARE_ERROR = `Failed to fetch dynamically imported module: ${COMPARE_URL}`;
 
@@ -322,8 +324,9 @@ describe("chunk reload guard", () => {
       true,
     );
     assert.equal(isNonCoreWidgetChunk(new Error(COMPARE_ERROR)), true);
-    assert.equal(isNonCoreWidgetChunk(new Error(CHUNK_ERROR)), false);
-    for (const stem of ["pwa-install-tip", "ai-staff", "first-visit-tour"]) {
+    assert.equal(isNonCoreWidgetChunk(new Error(CHUNK_ERROR)), true);
+    assert.equal(isNonCoreWidgetChunk(new Error(CORE_ERROR)), false);
+    for (const stem of ["pwa-install-tip", "ai-staff", "first-visit-tour", "home-news-rail"]) {
       assert.equal(
         isNonCoreWidgetChunk(
           new Error(
@@ -347,7 +350,9 @@ describe("chunk reload guard", () => {
     );
     assert.equal(silentReloads, 0);
     assert.equal(silent.getItem("chaiquote-chunk-reload"), null);
-    assert.equal(reloadOnceForChunkError(new Error(CHUNK_ERROR), deps), true);
+    assert.equal(reloadOnceForChunkError(new Error(CHUNK_ERROR), deps), false);
+    assert.equal(reloads, 0);
+    assert.equal(reloadOnceForChunkError(new Error(CORE_ERROR), deps), true);
     assert.equal(reloads, 1);
     assert.equal(reloadOnceForChunkError(new Error(COMPARE_ERROR), deps), false);
     assert.equal(reloads, 1);
@@ -361,7 +366,7 @@ describe("chunk reload guard", () => {
       },
     };
     assert.equal(
-      reloadOnceForChunkError(new Error(CHUNK_ERROR), { storage: blocked, reload: deps.reload }),
+      reloadOnceForChunkError(new Error(CORE_ERROR), { storage: blocked, reload: deps.reload }),
       false,
     );
     assert.equal(reloads, 1);
@@ -377,7 +382,7 @@ describe("chunk reload guard", () => {
       },
     };
     const first = new Event("vite:preloadError", { cancelable: true });
-    Object.assign(first, { payload: new Error(CHUNK_ERROR) });
+    Object.assign(first, { payload: new Error(CORE_ERROR) });
     const logged: unknown[] = [];
     const original = console.error;
     console.error = (...args: unknown[]) => {
@@ -391,7 +396,7 @@ describe("chunk reload guard", () => {
     assert.equal(first.defaultPrevented, false);
     assert.equal(reloads, 1);
     assert.equal(
-      logged.some((entry) => entry instanceof Error && entry.message === CHUNK_ERROR),
+      logged.some((entry) => entry instanceof Error && entry.message === CORE_ERROR),
       true,
     );
 
@@ -414,7 +419,9 @@ describe("chunk reload guard", () => {
     quiet(() => onVitePreloadError(widget, widgetDeps));
     assert.equal(widget.defaultPrevented, false);
     assert.equal(widgetReloads, 0);
-    assert.equal(reloadOnceForChunkError(new Error(CHUNK_ERROR), widgetDeps), true);
+    assert.equal(reloadOnceForChunkError(new Error(CHUNK_ERROR), widgetDeps), false);
+    assert.equal(widgetReloads, 0);
+    assert.equal(reloadOnceForChunkError(new Error(CORE_ERROR), widgetDeps), true);
     assert.equal(widgetReloads, 1);
 
     const other = new Event("vite:preloadError", { cancelable: true });

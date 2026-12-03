@@ -46,6 +46,7 @@ const NON_CORE_WIDGET_CHUNKS = [
   "pwa-install-tip",
   "ai-staff",
   "first-visit-tour",
+  "home-news-rail",
 ] as const;
 
 export function isNonCoreWidgetChunk(error: unknown): boolean {

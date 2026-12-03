@@ -8,7 +8,10 @@ import { useI18n, usePageTitle } from "@/lib/i18n";
 import type { MessageKey } from "@/lib/messages";
 import {
   intakeListDescription,
+  isPrivateNoProjectPrice,
   newIntakeCards,
+  PRIVATE_NO_PROJECT_PRICE_EN,
+  PRIVATE_NO_PROJECT_PRICE_ZH,
   publicIntakeAlsoLine,
   type NewIntakeCard,
 } from "@/lib/new-intake-page";
@@ -18,7 +21,8 @@ import { cn } from "@/lib/utils";
 
 const HEADING = "新入伙屋苑寬頻：有冇指定優惠？";
 const HEADING_EN = "New move-in estate broadband: is there a named offer?";
-const TITLE = "新入伙屋苑寬頻｜齊Quote";
+const TITLE =
+  "2026–2027 新入伙屋苑寬頻優惠｜公屋、居屋、私樓及簡約公屋覆蓋查詢｜齊Quote";
 const DESCRIPTION =
   "呢頁幫你對近年入伙或者即將入伙嘅屋苑，有冇指定新入伙優惠。指定新入伙計劃只適用於電訊商名單內嘅新入伙屋苑，其他普通屋苑唔可以用呢啲指定計劃。";
 const FAQ_HEADING = "指定新入伙屋苑優惠常見問題";
@@ -102,7 +106,7 @@ function NewIntakePage() {
     return CARDS.filter((card) => {
       if (housing && card.housing !== housing) return false;
       if (district && card.district !== district) return false;
-      if (simpleOnly && !card.simplePublic) return false;
+      if (simpleOnly && !(card.simplePublic || card.transitional)) return false;
       if (offerOnly && card.offers.length === 0) return false;
       if (!q) return true;
       return compact(card.name).includes(q);
@@ -197,6 +201,11 @@ function NewIntakePage() {
         {locale === "en" ? t("newIntakeLead") : DESCRIPTION}
       </p>
       <p className="mt-3 max-w-[42rem] text-sm leading-relaxed text-muted">
+        {locale === "en"
+          ? "This page lists 145 new-intake estates. 44 of them have a named new-intake plan. The counts are the current estate list and the named plan cards."
+          : "本頁列 145 個新入伙屋苑，其中 44 個有指定新入伙計劃。數目按而家屋苑表同指定計劃卡點算。"}
+      </p>
+      <p className="mt-3 max-w-[42rem] text-sm leading-relaxed text-muted">
         {locale === "en" ? (
           <>
             For the handover timeline and cabling notes, see{" "}
@@ -265,7 +274,7 @@ function NewIntakePage() {
               setSimpleOnly((on) => !on);
             }}
           >
-            {t("newIntakeSimple")}
+            {locale === "en" ? "Light Public Housing / transitional housing" : "簡約公屋／過渡屋"}
           </FilterChip>
           <FilterChip
             on={offerOnly}
@@ -432,9 +441,13 @@ function NewIntakePage() {
                         ? locale === "en"
                           ? "No named transitional-housing offer is listed. Compare only after the carrier confirms the address."
                           : "未有列出過渡性房屋指定優惠。要電訊商確認地址，先至比較。"
-                        : card.housing
-                          ? t("newIntakeNoOffer", { housing: housingLabel(card.housing) })
-                          : t("newIntakeFindLead")}
+                        : isPrivateNoProjectPrice(card)
+                          ? locale === "en"
+                            ? PRIVATE_NO_PROJECT_PRICE_EN
+                            : PRIVATE_NO_PROJECT_PRICE_ZH
+                          : card.housing
+                            ? t("newIntakeNoOffer", { housing: housingLabel(card.housing) })
+                            : t("newIntakeFindLead")}
                     </p>
                   </>
                 )}

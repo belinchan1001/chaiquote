@@ -7,7 +7,9 @@ import { ESTATES } from "./estates.ts";
 import { getPlan } from "./plans.ts";
 import {
   intakeListDescription,
+  isPrivateNoProjectPrice,
   newIntakeCards,
+  PRIVATE_NO_PROJECT_PRICE_ZH,
   publicIntakeAlsoLine,
   publicIntakeFace,
   publicIntakeLeadLine,
@@ -244,7 +246,15 @@ describe("new intake landing", () => {
 
     const page = readFileSync(join(here, "../routes/new-intake.tsx"), "utf8");
     assert.match(page, /const HEADING = "新入伙屋苑寬頻：有冇指定優惠？"/);
-    assert.match(page, /const TITLE = "新入伙屋苑寬頻｜齊Quote"/);
+    assert.match(
+      page,
+      /const TITLE =\n  "2026–2027 新入伙屋苑寬頻優惠｜公屋、居屋、私樓及簡約公屋覆蓋查詢｜齊Quote";/,
+    );
+    assert.match(page, /簡約公屋／過渡屋/);
+    assert.match(page, /card\.simplePublic \|\| card\.transitional/);
+    assert.match(page, /PRIVATE_NO_PROJECT_PRICE_ZH/);
+    assert.match(page, /name: item\.q/);
+    assert.match(page, /text: item\.a/);
     assert.match(page, /"@type": "ItemList"/);
     assert.ok(page.includes(OPENING));
     assert.match(page, /new-estate-intake-broadband-timeline/);
@@ -289,5 +299,39 @@ describe("new intake landing", () => {
     const faqAt = page.indexOf(FAQ_HEADING);
     assert.ok(faqAt > 0 && listAt > faqAt);
     assert.equal(page.indexOf(FAQ_HEADING, listAt), -1);
+  });
+
+  it("labels every private card with no project price, and retags transitional housing", () => {
+    const cards = newIntakeCards();
+    const privateCards = cards.filter((card) => isPrivateNoProjectPrice(card));
+    assert.equal(cards.length, 145);
+    assert.equal(cards.filter((card) => card.offers.length > 0).length, 44);
+    assert.equal(privateCards.length, 84);
+    const intakePage = readFileSync(join(here, "../routes/new-intake.tsx"), "utf8");
+    assert.match(intakePage, /本頁列 145 個新入伙屋苑，其中 44 個有指定新入伙計劃。/);
+    assert.equal(
+      PRIVATE_NO_PROJECT_PRICE_ZH,
+      "私樓 1000M 參考 HK$88–109／月。可預查機房開通及延遲生效期",
+    );
+    for (const card of privateCards) {
+      assert.equal(card.offers.length, 0, card.name);
+      assert.equal(card.transitional, false, card.name);
+    }
+    for (const name of ["善樓", "樂善村", "悅安居", "光廈", "邑庭居", "路德會雙魚薈", "路德會七星薈", "新田部屋", "博愛昇平村"]) {
+      const card = cards.find((item) => item.name === name);
+      assert.ok(card, name);
+      assert.equal(card.transitional, true, name);
+      assert.equal(card.housing, undefined, name);
+      assert.equal(isPrivateNoProjectPrice(card), false, name);
+    }
+    for (const name of ["富蝶邨", "業旺邨", "顯發邨"]) {
+      const card = cards.find((item) => item.name === name);
+      assert.ok(card, name);
+      assert.equal(card.housing, "public", name);
+      assert.equal(card.transitional, false, name);
+    }
+    const hos = cards.find((card) => card.name === "朗然");
+    assert.equal(hos?.housing, "hos");
+    assert.equal(hos?.transitional, false);
   });
 });
