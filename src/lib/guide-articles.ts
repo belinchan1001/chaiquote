@@ -560,7 +560,7 @@ export const GUIDE_ARTICLES: Guide[] = [
         heading: "數據上限同速度",
         paragraphs: [
           "部分計劃有高速數據上限，用完會降速或者降低優先權。繁忙時間、附近用戶多、室內擺位差，體感都會變。廣告上嘅「最高速度」唔等於你屋企每個鐘都係嗰個數。",
-          "比較時一齊睇：月費、合約、高速數據用量、包定租路由器、冷靜期。詳情見 [月費以外](/guides/contract-fees)。用量用完之後點算，見 [5G 家居數據上限同公平使用](/guides/home5g-data-cap)。",
+          "比較時一齊睇：月費、合約、高速數據用量、包定租路由器、冷靜期。詳情見 [月費以外](/guides/contract-fees)。五間電訊商各一張代表計劃卡，同計劃卡同一行，見 [5G 家居數據上限同公平使用](/guides/home5g-data-cap)。",
         ],
       },
       {
@@ -692,7 +692,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       {
         heading: "What to separate when you compare in 2027",
         paragraphs: [
-          "Teaching copy revised 29 November 2026. Labelled examples must be checked against the catalogue again before publication. This is not a fully verified price table.",
+          "This is not a fully verified price table.",
           "ChaiQuote is not a carrier website, subsidiary or official customer service. It arranges public market information to one standard so you can compare and choose. Enquiries and referred applications through this site are not charged an extra fee; remuneration disclosure is in the footer. Listed fees, data caps and contract terms are for reference only. The carrier’s notice and the contract you sign prevail.",
           "5G home needs no cable and works when you plug it in. It fits where fibre is not ready, for a rental, when you are in a hurry, or as a backup while you wait. Speed depends on the signal on site. It is not a substitute for fixed fibre. The same carrier can offer a SIM-only plan and a router bundle, and terms of 24 to 48 months are common. It is not a no-contract monthly fee. Data caps: [5G home data cap and fair use](/guides/home5g-data-cap). Compare labelled fees on [5G home plans](/plans?cat=home5g). If a line can be pulled in, also see [how to choose fibre](/guides/fiber) and [fibre plans](/plans?cat=broadband).",
           "Read the labelled fee, the term, the high-speed allowance, whether the router is yours, rented or gifted, and what the contract says after the allowance. Plan cards quote the labelled fee. Free months, rebates and prepayment go into your own average on [total contract cost](/guides/broadband-total-cost). That average does not replace the labelled fee.",
@@ -4403,6 +4403,64 @@ export const GUIDE_ARTICLES: Guide[] = [
         ],
       },
       {
+        heading: "五間電訊商代表計劃",
+        paragraphs: [
+          "下表每間電訊商一張代表計劃，月費、合約、高速數據、用完之後同路由器字眼都抄自該張計劃卡。數碼通嗰張卡自己寫「所示月費為平均月費，已包租借路由器」，唔好再計多一次平均月費。計劃卡冇寫嘅欄就寫冇寫，唔補數。",
+        ],
+        matrix: {
+          caption:
+            "5G 家居代表計劃。牌面或計劃卡月費、合約、數據上限同路由器條款以該張卡為準，實際以電訊商確認為準。",
+          headers: ["電訊商", "代表計劃", "計劃卡月費", "合約", "高速數據", "用完之後", "路由器同按金"],
+          rows: [
+            [
+              "3香港",
+              "[5G 家居寬頻真無限（48 個月・公屋居屋）](/plans/three-home5g-unlimited-48-138-public)",
+              "HK$138／月",
+              "48 個月",
+              "計劃卡寫真無限，冇列 GB 上限",
+              "計劃卡寫「真無限上網」，冇另列用完之後速度",
+              "呢張卡冇寫路由器送出、租借或按金。只限公屋及居屋",
+            ],
+            [
+              "中國移動香港",
+              "[5G 家居 350GB（48 個月，租借 Wi-Fi 7）](/plans/cmhk-home5g-350-48-88)",
+              "HK$88／月",
+              "48 個月",
+              "350GB",
+              "其後按公平使用政策；P2P 及 Thunder 下載限速至 128kbps",
+              "租借 Wi-Fi 7 路由器。以信用卡自動轉賬可豁免按金 HK$1,500",
+            ],
+            [
+              "數碼通",
+              "[5G 家居 Wi-Fi 6 雙頻 200GB（36 個月）](/plans/smartone-home5g-w6-36-118)",
+              "HK$118／月（卡寫所示月費為平均月費，已包租借路由器）",
+              "36 個月",
+              "200GB",
+              "200GB 後仍可上網，按公平使用政策降低優先次序，不設另行限速",
+              "租借 Wi-Fi 6 雙頻路由器（月費已包）。須以信用卡自動轉賬，否則按金 HK$1,500",
+            ],
+            [
+              "csl",
+              "[5G 家居寬頻包 Wi-Fi 6 路由器](/plans/csl-home5g-wifi6)",
+              "HK$108／月",
+              "36 個月",
+              "計劃卡冇列高速 GB 上限",
+              "計劃卡冇另列用完之後速度",
+              "包指定 Wi-Fi 6 路由器。豁免第一個月月費",
+            ],
+            [
+              "香港寬頻",
+              "[5G 家居寬頻連路由器](/plans/hkbn-home5g)",
+              "HK$168／月",
+              "30 個月",
+              "300GB",
+              "其後無限任用，惟降低網絡優先權",
+              "計劃包含指定路由器。必須信用卡付款。7 日免費試用",
+            ],
+          ],
+        },
+      },
+      {
         heading: "用完之後可能降速",
         paragraphs: [
           "常見寫法係：高速用量用完，其後降速、降低優先，或者繁忙時間先受限。字眼每份合約唔同，唔好用另一間電訊商嘅例子套落自己張單。",
@@ -4474,6 +4532,64 @@ export const GUIDE_ARTICLES: Guide[] = [
         ],
       },
       {
+        heading: "One listed plan from each of five carriers",
+        paragraphs: [
+          "One listed plan per carrier. The fee, term, high-speed allowance, post-cap wording and router line are copied from that plan card. The SmarTone card itself calls the figure an average monthly fee that already includes the rented router. Where the card is silent, the cell says so.",
+        ],
+        matrix: {
+          caption:
+            "Representative 5G home plans. The fee, term, data cap and router terms are the plan card’s. The carrier confirms them.",
+          headers: ["Carrier", "Plan", "Card fee", "Term", "High-speed data", "After the allowance", "Router and deposit"],
+          rows: [
+            [
+              "3 Hong Kong",
+              "[Unlimited 5G home (48 months, public / HOS)](/plans/three-home5g-unlimited-48-138-public)",
+              "HK$138/month",
+              "48 months",
+              "Card says unlimited. No GB cap is listed",
+              "Card says unlimited data. No separate post-cap speed",
+              "This card does not state a router gift, rental or deposit. Public housing and HOS only",
+            ],
+            [
+              "CMHK",
+              "[5G home 350GB (48 months, Wi-Fi 7 rental)](/plans/cmhk-home5g-350-48-88)",
+              "HK$88/month",
+              "48 months",
+              "350GB",
+              "Fair-use policy afterwards; P2P and Thunder downloads limited to 128kbps",
+              "Wi-Fi 7 router on rental. Credit-card autopay can waive the HK$1,500 deposit",
+            ],
+            [
+              "SmarTone",
+              "[5G home Wi-Fi 6 dual-band 200GB (36 months)](/plans/smartone-home5g-w6-36-118)",
+              "HK$118/month (the card calls this an average fee, router rental included)",
+              "36 months",
+              "200GB",
+              "After 200GB, service continues at lower priority under fair use. No separate speed cap",
+              "Wi-Fi 6 dual-band router rental, included in the fee. Credit-card autopay, or a HK$1,500 deposit",
+            ],
+            [
+              "csl",
+              "[5G home with Wi-Fi 6 router](/plans/csl-home5g-wifi6)",
+              "HK$108/month",
+              "36 months",
+              "Card does not list a high-speed GB cap",
+              "Card does not list a post-cap speed",
+              "Named Wi-Fi 6 router included. First month’s fee waived",
+            ],
+            [
+              "HKBN",
+              "[5G home with router](/plans/hkbn-home5g)",
+              "HK$168/month",
+              "30 months",
+              "300GB",
+              "Unlimited afterwards, at lower network priority",
+              "Named router included. Credit-card payment required. 7-day free trial",
+            ],
+          ],
+        },
+      },
+      {
         heading: "Speed can change after the allowance",
         paragraphs: [
           "Typical wording is a slower speed, lower priority, or a limit only at busy times. The words differ by contract. Do not copy another carrier’s example onto your own bill.",
@@ -4483,7 +4599,7 @@ export const GUIDE_ARTICLES: Guide[] = [
       {
         heading: "How to estimate usage, and why the after-cap wording differs",
         paragraphs: [
-          "Teaching copy revised 29 November 2026. This is how catalogue wording differs. It is not a fully checked price table and not a ranking.",
+          "This is how catalogue wording differs. It is not a fully checked price table and not a ranking.",
           "Everyday browsing, video calls and HD streaming can use far less than daily 4K, cloud backup or large game downloads. Whether an allowance is enough depends on the high-speed cap on the card you will sign. Do not assume 250GB or 350GB is always enough, or never enough. This page does not turn “gigabytes per hour” into a guaranteed figure.",
           "What happens after the allowance differs by plan. Do not copy one carrier’s sentence onto every plan. Catalogue wording includes: fair-use policy afterwards, lower network priority, data that continues, or a separate limit on P2P or Thunder downloads. Actual speed, and whether there is a separate Mbps cap, follows the contract and the carrier. Long-running P2P or BT, or business use, is restricted on many plans. Ask before you sign.",
           "An admin fee of HK$18 or HK$28 appears only on some mobile plans. Do not treat it as a standard 5G home charge. Overview: [how to choose 5G home](/guides/home5g). Waiting for fibre in a new estate: [new-intake estates](/new-intake) and the [2027 intake timeline](/guides/new-estate-intake-broadband-timeline). Series hub: [2027 fee comparison](/guides/hk-telecom-broadband-price-comparison).",

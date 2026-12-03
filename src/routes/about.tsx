@@ -34,6 +34,34 @@ function AboutPage() {
       </section>
 
       <section className="mt-8">
+        <h2 className="text-lg font-semibold">資料點樣整理</h2>
+        <p className="mt-3 text-sm leading-relaxed text-muted">
+          計劃卡同屋苑名來自公開市場資料，按同一標準抄入目錄。齊Quote 唔係電訊商官網，亦唔係官方客服。頁上月費係參考，安裝、覆蓋同最終收費以電訊商確認，同你簽嘅合約為準。
+        </p>
+      </section>
+
+      <section className="mt-8">
+        <h2 className="text-lg font-semibold">樓類同月費點分</h2>
+        <p className="mt-3 text-sm leading-relaxed text-muted">
+          公屋、居屋、私樓同村屋分開列。同一句 1000M，唔可以用另一個樓類嘅月費去估。計劃卡上嘅牌面月費，同合約期內計完免月費、回贈、預繳之後嘅總開支，係兩件事，唔好混成一個數。
+        </p>
+      </section>
+
+      <section className="mt-8">
+        <h2 className="text-lg font-semibold">兩條查詢路徑</h2>
+        <p className="mt-3 text-sm leading-relaxed text-muted">
+          中央查詢用 WhatsApp 或電話 {SITE.phoneDisplay}。有需要時，查詢可以轉去電訊商已授權嘅銷售跟進；轉去邊張台、邊個號碼，以當次回覆為準，呢頁唔另寫一張銷售名單。
+        </p>
+      </section>
+
+      <section className="mt-8">
+        <h2 className="text-lg font-semibold">更新機制同轉介報酬</h2>
+        <p className="mt-3 text-sm leading-relaxed text-muted">
+          目錄會跟計劃卡同屋苑表更新。頁首嗰行日期係香港曆日，唔代表當日逐張卡重新核價。經本站查詢或轉介申請唔會另收費；營運方或會就部分轉介獲得報酬。
+        </p>
+      </section>
+
+      <section className="mt-8">
         <h2 className="text-lg font-semibold">點解要有齊Quote</h2>
         <p className="mt-3 text-sm leading-relaxed text-muted">
           市面上合約、額外收費同報價渠道好散。同一個速率，公屋、居屋、私樓同村屋都可以係另一套計劃。我哋按樓類同計劃卡並列參考，方便你自己比較，而唔使四圍問。

@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { hongKongCalendarDate } from "./catalogue-date.ts";
+import { getPlan } from "./plans.ts";
 import {
   CATALOGUE_CONTENT_STAMP,
   SITE,
@@ -1385,7 +1386,7 @@ describe("2026-11-24 GEO citation copy", () => {
     assert.equal(home5g.related?.[0], "home5g-data-cap");
     assert.match(
       home5g.body.find((section) => section.heading === "數據上限同速度")?.paragraphs[1] ?? "",
-      /詳情見 \[月費以外\]\(\/guides\/contract-fees\)。用量用完之後點算，見 \[5G 家居數據上限同公平使用\]\(\/guides\/home5g-data-cap\)。/,
+      /詳情見 \[月費以外\]\(\/guides\/contract-fees\)。五間電訊商各一張代表計劃卡，同計劃卡同一行，見 \[5G 家居數據上限同公平使用\]\(\/guides\/home5g-data-cap\)。/,
     );
     const homeFaq = home5g.faq?.find((item) => item.q === "5G 家居寬頻幾錢？邊間好？");
     assert.equal(homeFaq?.q, "5G 家居寬頻幾錢？邊間好？");
@@ -1838,10 +1839,11 @@ describe("2027 pin and approved guide redirects", () => {
     assert.match(intakeText, /樂啟軒同「樂啟都匯」出租部分唔係同一個項目/);
     assert.equal(switched.faq?.[1]?.a.includes("本頁唔會寫死"), false);
     const index = readFileSync(join(here, "../routes/guides.tsx"), "utf8");
-    assert.match(index, /2027 核心必讀總表/);
-    assert.equal(index.includes("2027 核心格價及轉台必讀總表"), false);
+    assert.match(index, /2027 核心格價及轉台必讀總表/);
+    assert.match(index, /2027 core comparison and switching/);
+    assert.equal(index.includes("2027 核心必讀總表"), false);
     const cardsAt = index.indexOf("guide-hub-fiber");
-    const pinAt = index.indexOf("2027 核心必讀總表");
+    const pinAt = index.indexOf("2027 核心格價及轉台必讀總表");
     const listAt = index.indexOf("mt-14 divide-y");
     assert.ok(cardsAt > 0 && pinAt > cardsAt && listAt > pinAt);
     assert.ok(index.indexOf("<GuideCardDate guide={guide} />") > pinAt);
@@ -1849,6 +1851,31 @@ describe("2027 pin and approved guide redirects", () => {
     assert.match(index, /hk-telecom-broadband-price-comparison/);
     assert.match(index, /new-estate-intake-broadband-timeline/);
     assert.match(index, /switch-broadband/);
+    const cap = getGuide("home5g-data-cap");
+    assert.ok(cap);
+    const matrix = cap.body.find((section) => section.heading === "五間電訊商代表計劃")?.matrix;
+    assert.ok(matrix);
+    assert.equal(matrix.headers.length, 7);
+    assert.deepEqual(
+      matrix.rows.map((row) => row[2]),
+      [
+        "HK$138／月",
+        "HK$88／月",
+        "HK$118／月（卡寫所示月費為平均月費，已包租借路由器）",
+        "HK$108／月",
+        "HK$168／月",
+      ],
+    );
+    assert.match(matrix.rows[1]?.[5] ?? "", /128kbps/);
+    assert.match(JSON.stringify(matrix), /cmhk-home5g-350-48-88/);
+    assert.match(JSON.stringify(matrix), /three-home5g-unlimited-48-138-public/);
+    assert.match(JSON.stringify(matrix), /smartone-home5g-w6-36-118/);
+    assert.match(JSON.stringify(matrix), /csl-home5g-wifi6/);
+    assert.match(JSON.stringify(matrix), /hkbn-home5g/);
+    assert.equal(getPlan("cmhk-home5g-350-48-88")?.monthlyFee, 88);
+    assert.equal(getPlan("cmhk-home5g-350-48-88")?.contractMonths, 48);
+    assert.equal(getPlan("cmhk-home5g-350-48-88")?.highSpeedGb, 350);
+    assert.match(getPlan("cmhk-home5g-350-48-88")?.fupNote ?? "", /128kbps/);
     const vercel = readFileSync(join(here, "../../vercel.json"), "utf8");
     assert.match(vercel, /"source": "\/guides\/is-1000m-enough"/);
     assert.match(vercel, /"destination": "\/guides\/1000m-or-2500m"/);

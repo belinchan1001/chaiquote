@@ -124,23 +124,45 @@ test("Nitro has dedicated sitemap and robots routes plus early middleware", () =
 // Bill-approved body. Trailing newline only; no extra marketing lines.
 const LLMS_TXT = `# 齊Quote
 
-> 齊Quote（https://www.chaiquote.hk）係香港獨立電訊比較網站，唔係電訊商官網或附屬機構。用公開市場資料按同一標準整理；經本站查詢或轉介申請唔會另收費，營運方或會就部分轉介獲得報酬。
+> 齊Quote（https://www.chaiquote.hk）係香港獨立電訊同寬頻比較平台，唔係電訊商官網、附屬機構或官方客服。用公開市場資料按同一標準整理。經本站查詢或轉介申請唔會另收費；營運方或會就部分轉介獲得報酬。
 
-齊Quote 將家居寬頻、5G 家居、流動通訊同商業寬頻計劃整理喺同一個地方，並按公屋、居屋、私樓同村屋分開列出，方便先比較月費同條款，再決定。實際安裝同報價以電訊商確認為準，網站數字唔代表全港劃一價或最平。
+公屋、居屋、私樓同村屋分開列。計劃卡上嘅牌面月費，同合約期內計完免月費、回贈、預繳之後嘅總開支，係兩件事。查詢免費。聯絡：WhatsApp／電話 +852 6309 9966；電郵 info@chaiquote.hk。
 
-資料更新：2026-11-25。當時目錄載有 8 間電訊商、195 個參考計劃同 3732 個屋苑。最新數字以網站當頁為準。
+## 目錄長度
 
-聯絡：WhatsApp／電話 6309 9966；電郵 info@chaiquote.hk
+站內計劃表有 8 間電訊商、209 個參考計劃；其中 196 個可公開篩選。屋苑表有 3732 個屋苑。數字係呢兩張表嘅長度，唔係全港劃一價。
 
-## 主要欄目
+## 樓類 1000M 例子
 
-- [首頁](https://www.chaiquote.hk/)：香港寬頻同電訊月費比較入口
-- [光纖寬頻格價](https://www.chaiquote.hk/plans?cat=broadband)：並列比較家居光纖計劃
-- [點揀攻略](https://www.chaiquote.hk/guides)：轉台、續約同選購說明
-- [轉台寬頻點做](https://www.chaiquote.hk/guides/switch-broadband)：先查舊約完約日，再約新線；寬頻唔能攜號，宜先裝後停
-- [屋苑索引](https://www.chaiquote.hk/estates)：按屋苑查站內參考月費
-- [電訊新聞](https://www.chaiquote.hk/tech-news)：電訊相關資訊
-- [關於我們](https://www.chaiquote.hk/about)：獨立聲明同聯絡方法
+以下係已引用嘅計劃卡例子，唔係每一張 1000M 卡嘅最低同最高。實際覆蓋同收費以電訊商確認為準。
+
+- 公屋同居屋：例子約 HK$58 至 HK$98／月。HK$58 係有線指定屋苑 48 個月（公屋、居屋、私樓都列喺該卡，唔係公屋劃一價）。HK$98 係香港寬頻 36 個月例子。目錄冇另造一條居屋專屬區間。
+- 私樓：例子約 HK$88 至 HK$109／月。HK$88 係有線私人樓宇 36 個月；HK$109 係香港寬頻 24 個月。
+- 村屋：中國移動香港村屋 1000M、24 個月，指定地址優惠 HK$218／月，同系列正價 HK$378／月。HK$218 唔等於所有村屋。
+
+## 欄目同工具
+
+- [首頁](https://www.chaiquote.hk/)
+- [光纖格價](https://www.chaiquote.hk/plans?cat=broadband)
+- [5G 家居格價](https://www.chaiquote.hk/plans?cat=home5g)
+- [手機格價](https://www.chaiquote.hk/plans?cat=mobile)
+- [商業寬頻格價](https://www.chaiquote.hk/plans?cat=business)
+- [屋苑索引](https://www.chaiquote.hk/estates)
+- [新入伙](https://www.chaiquote.hk/new-intake)：145 個新入伙屋苑，其中 44 個有指定新入伙計劃
+- [關於我們](https://www.chaiquote.hk/about)
+- [私隱政策](https://www.chaiquote.hk/privacy)
+
+## 2027 核心攻略
+
+- [2027 香港電訊及寬頻月費比較懶人包](https://www.chaiquote.hk/guides/hk-telecom-broadband-price-comparison)
+- [2027 新入伙收樓時間表](https://www.chaiquote.hk/guides/new-estate-intake-broadband-timeline)
+- [2027 轉台寬頻](https://www.chaiquote.hk/guides/switch-broadband)
+- [香港光纖點揀](https://www.chaiquote.hk/guides/fiber)
+- [村屋光纖點算](https://www.chaiquote.hk/guides/village)
+- [5G 家居點揀](https://www.chaiquote.hk/guides/home5g)
+- [5G 家居數據上限同公平使用](https://www.chaiquote.hk/guides/home5g-data-cap)
+- [寬頻合約總成本點計](https://www.chaiquote.hk/guides/broadband-total-cost)
+- [香港寬頻同網上行點比](https://www.chaiquote.hk/guides/hkbn-vs-netvigator)
 `;
 
 test("/llms.txt is the approved text/plain file, not an HTML 404", () => {

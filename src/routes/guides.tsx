@@ -134,7 +134,7 @@ function GuidesPage() {
 
       <section className="mt-8" aria-labelledby="guide-pin-2027">
         <h2 id="guide-pin-2027" className="text-lg font-semibold">
-          {locale === "en" ? "2027 core reading list" : "2027 核心必讀總表"}
+          {locale === "en" ? "2027 core comparison and switching" : "2027 核心格價及轉台必讀總表"}
         </h2>
         <ul className="mt-3 grid gap-3 sm:grid-cols-3">
           {(

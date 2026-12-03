@@ -304,7 +304,11 @@ describe("new intake landing", () => {
   it("labels every private card with no project price, and retags transitional housing", () => {
     const cards = newIntakeCards();
     const privateCards = cards.filter((card) => isPrivateNoProjectPrice(card));
+    assert.equal(cards.length, 145);
+    assert.equal(cards.filter((card) => card.offers.length > 0).length, 44);
     assert.equal(privateCards.length, 84);
+    const intakePage = readFileSync(join(here, "../routes/new-intake.tsx"), "utf8");
+    assert.match(intakePage, /本頁列 145 個新入伙屋苑，其中 44 個有指定新入伙計劃。/);
     assert.equal(
       PRIVATE_NO_PROJECT_PRICE_ZH,
       "私樓 1000M 參考 HK$88–$109／月起・可預查機房開通及延遲生效期",

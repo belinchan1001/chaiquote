@@ -395,7 +395,7 @@ export const GUIDE_2027: Guide[] = [
       {
         heading: "What to separate in 60 seconds",
         flow: [
-          { kind: "p", text: "Copy revised 29 November 2026 (Hong Kong time). For renewals, switches and new-home planning from late 2026 into 2027. Figures follow the locked on-site price bands and the wording already written. This is a copy-revision date, not a full-catalogue verification date. Re-check the figures against the live plan catalogue before publish." },
+          { kind: "p", text: "For renewals, switches and new-home planning from late 2026 into 2027." },
           { kind: "p", text: METHOD_EN },
           {
             kind: "p",
@@ -893,7 +893,7 @@ export const GUIDE_2027: Guide[] = [
       {
         heading: "Two points in 60 seconds",
         paragraphs: [
-          "Teaching copy revised 29 November 2026. Some completion dates, flat counts and relocation fees were not independently re-checked, or an official completion report has already moved on. The table below is not a fully verified list and not a handover guarantee.",
+          "Some completion dates, flat counts and relocation fees were not independently re-checked, or an official completion report has already moved on. The table below is not a fully verified list and not a handover guarantee.",
           METHOD_EN.replace("Fees, coverage and terms", "Intake and handover dates follow the official or developer notice. Coverage, fees and terms"),
           "Around 2027, public housing, HOS, Green Form, Housing Society and private projects hand over in stages. First, a “key date” does not mean every carrier has the building live, and it is not your personal handover day. Early on, often only the first one or two carriers can install. Named new-intake plans apply only to estates on the carrier’s list. Names and named offers are on the [new-intake page](/new-intake). Second, when a whole block moves in together, install slots get tight. About 30 to 45 days before the key letter, check coverage for that block, and run the in-flat fibre during inspection and renovation.",
           "Listed 1000M labelled fees, on [how to choose fibre](/guides/fiber): public housing and HOS about HK$58–98 a month, private estates about HK$88–109 a month. HK$58 is i-Cable’s named-estate 48-month plan, listed for public housing, HOS and private estates. It is not a public-housing flat price. In-contract spend is on [total contract cost](/guides/broadband-total-cost). The series hub is the [2027 fee comparison](/guides/hk-telecom-broadband-price-comparison).",
@@ -906,7 +906,7 @@ export const GUIDE_2027: Guide[] = [
         ],
         matrix: {
           caption:
-            "Focus projects around 2027. Public sources plus planning notes. Copy revised 29 November 2026. Not a handover guarantee.",
+            "Focus projects around 2027. Public sources plus planning notes. Not a handover guarantee.",
           headers: ["Project", "District", "Public source (not a handover guarantee)", "On the site list", "Broadband note"],
           rows: [
             [

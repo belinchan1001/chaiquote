@@ -583,6 +583,11 @@ describe("about page Organization JSON-LD", () => {
     assert.equal(aboutOrg.url, SITE.url);
     assert.equal(aboutOrg.email, SITE.leadEmail);
     assert.equal(aboutOrg.telephone, `+${SITE.whatsappE164}`);
+    assert.equal(aboutOrg.contactPoint.telephone, "+852-6309-9966");
+    assert.equal(aboutOrg.contactPoint.email, SITE.leadEmail);
+    assert.deepEqual(aboutOrg.significantLink, [`${SITE.url}/about`, `${SITE.url}/privacy`]);
+    assert.equal(aboutOrg.alternateName.includes("ChaiQuote"), true);
+    assert.match(readFileSync(join(here, "../routes/__root.tsx"), "utf8"), /organizationJsonLd\(\)/);
     assert.equal(aboutOrg.description, SITE.description);
     assert.equal(ABOUT_SEO.title, "齊Quote｜關於我們");
     assert.equal(
