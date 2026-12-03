@@ -23,6 +23,8 @@ export type GuideSection = {
   table?: GuideTable;
   /** Multi-column HTML table. Used when a two-column card list is not enough to extract. */
   matrix?: GuideMatrix;
+  /** Pre-filter links rendered immediately after this section's table. */
+  jumps?: GuideLink[];
 };
 export type GuideCategory = "fiber" | "home5g" | "mobile" | "business";
 
@@ -41,6 +43,14 @@ export type GuideLink = { href: string; label: string; labelEn?: string };
 export type GuideOpeningLine = {
   text: string;
   caveat?: string;
+};
+
+/** Top-of-page compliance bar. One place for the update date, independence, sales note, and remuneration. */
+export type GuideCompliance = {
+  updated: string;
+  position: string;
+  sales?: string;
+  remuneration: string;
 };
 
 /** Scannable answer placed above the long article: short lead, cite sentence, housing-fee table. */
@@ -105,6 +115,14 @@ export type Guide = {
   /** Cite + fee table rendered before the TOC and the long body. */
   answer?: GuideAnswer;
   answerEn?: GuideAnswer;
+  /** English article opening. Chinese stays on `opening`. */
+  openingEn?: GuideOpeningLine[];
+  /** Top compliance bar. Remuneration stays here, not in the body. */
+  compliance?: GuideCompliance;
+  complianceEn?: GuideCompliance;
+  /** First sentence under the FAQ heading. */
+  faqLead?: string;
+  faqLeadEn?: string;
   /** One closing note. Not repeated through the body. */
   disclaimer?: string;
   disclaimerEn?: string;
@@ -648,7 +666,9 @@ export function guideCopy(guide: Guide, locale: "zh" | "en") {
       ctaButton: guide.cta?.buttonEn,
       waText: guide.cta?.waTextEn,
       faq: guide.faqEn ?? [],
-      opening: undefined,
+      opening: guide.openingEn,
+      compliance: guide.complianceEn,
+      faqLead: guide.faqLeadEn,
     };
   }
   return {
@@ -664,6 +684,8 @@ export function guideCopy(guide: Guide, locale: "zh" | "en") {
     ctaButton: guide.cta?.button,
     waText: guide.cta?.waText,
     faq: guide.faq ?? [],
+    compliance: guide.compliance,
+    faqLead: guide.faqLead,
   };
 }
 

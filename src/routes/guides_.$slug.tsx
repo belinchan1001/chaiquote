@@ -432,7 +432,37 @@ function GuideTitle({ text, split }: { text: string; split: boolean }) {
   );
 }
 
-function GuideMatrixTable({ matrix }: { matrix: GuideMatrix }) {
+function GuideJumpRow({
+  jumps,
+  locale,
+}: {
+  jumps: GuideLink[];
+  locale: "zh" | "en";
+}) {
+  return (
+    <div className="mt-3 flex flex-wrap gap-2">
+      {jumps.map((item) => (
+        <a
+          key={item.href}
+          href={item.href}
+          className="inline-flex min-h-11 items-center rounded-full bg-card px-4 text-sm font-medium text-fg shadow-[var(--shadow-border)] hover:text-accent"
+        >
+          {guideLinkLabel(item, locale)}
+        </a>
+      ))}
+    </div>
+  );
+}
+
+function GuideMatrixTable({
+  matrix,
+  jumps,
+  locale,
+}: {
+  matrix: GuideMatrix;
+  jumps?: GuideLink[];
+  locale: "zh" | "en";
+}) {
   // Wide Chinese matrices were breaking inside words. keep-all plus a
   // content-sized table lets those columns scroll instead. Four-column
   // tables, and the six-column 2026 snapshot, stay on the previous layout.
@@ -487,6 +517,7 @@ function GuideMatrixTable({ matrix }: { matrix: GuideMatrix }) {
           </tbody>
         </table>
       </div>
+      {jumps?.length ? <GuideJumpRow jumps={jumps} locale={locale} /> : null}
       {matrix.notes?.length ? (
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
           {matrix.notes.map((note) => (
@@ -840,7 +871,11 @@ function GuidePage() {
   const firstTableHeading = copy.body.find((section) => section.table || section.matrix)?.heading;
   const wide = copy.body.some((section) => section.matrix);
   const answerLed = Boolean(copy.answer);
-  const article = guide.slug === "hkbn-vs-netvigator" || guide.slug === "village-cmhk";
+  const article =
+    guide.slug === "hkbn-vs-netvigator" ||
+    guide.slug === "village-cmhk" ||
+    guide.slug === "hkbn-broadband-plans" ||
+    guide.slug === "netvigator-broadband-plans";
   const costGuide =
     guide.slug === "broadband-total-cost" ||
     guide.slug === "contract-fees" ||
@@ -883,6 +918,19 @@ function GuidePage() {
           </li>
         </ol>
       </nav>
+      {copy.compliance ? (
+        <aside
+          data-compliance-bar=""
+          className="mt-6 rounded-xl bg-card px-4 py-3 text-sm leading-relaxed text-fg shadow-[var(--shadow-border)]"
+        >
+          <p>
+            {locale === "en" ? `Updated ${copy.compliance.updated}. ` : `資料更新 ${copy.compliance.updated}。`}
+            {copy.compliance.position}
+          </p>
+          {copy.compliance.sales ? <p className="mt-2">{copy.compliance.sales}</p> : null}
+          <p className="mt-2">{copy.compliance.remuneration}</p>
+        </aside>
+      ) : null}
       <div>
         <div>
           <p className="mt-6 text-xs text-subtle">
@@ -978,7 +1026,9 @@ function GuidePage() {
                   </p>
                 ))
               )}
-              {section.matrix ? <GuideMatrixTable matrix={section.matrix} /> : null}
+              {section.matrix ? (
+                <GuideMatrixTable matrix={section.matrix} jumps={section.jumps} locale={locale} />
+              ) : null}
               {section.table ? (
                 <GuideCompareCards table={section.table} seeDetail={t("seeDetail")} />
               ) : null}
@@ -1004,6 +1054,11 @@ function GuidePage() {
               >
                 {t("faqHeading")}
               </h2>
+              {copy.faqLead ? (
+                <p className={`mt-3 text-base leading-relaxed ${article ? "text-fg" : "text-muted"}`}>
+                  {copy.faqLead}
+                </p>
+              ) : null}
               <div className="mt-3 divide-y divide-border rounded-xl bg-card px-4 shadow-[var(--shadow-border)]">
                 {copy.faq.map((item) => (
                   <details key={item.q} className="group py-3">

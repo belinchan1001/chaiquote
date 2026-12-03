@@ -156,6 +156,8 @@ export const GUIDE_ARTICLE_KEYWORDS: Record<string, string> = {
     "2027香港電訊月費,家居寬頻月費比較,公屋居屋私樓村屋寬頻,5G家居寬頻,攜號轉台,大灣區數據計劃",
   "new-estate-intake-broadband-timeline": "2027新入伙屋苑,收樓寬頻,拉線,公屋居屋入伙,簡約公屋寬頻",
   "hkbn-vs-netvigator": "香港寬頻,網上行,HKT家居寬頻,1000M月費,2500M,公屋寬頻,私樓寬頻,村屋光纖",
+  "hkbn-broadband-plans": "香港寬頻,HKBN,1000M月費,2×1000M,2500M,BE220,BE230,公屋居屋私樓村屋",
+  "netvigator-broadband-plans": "網上行,Netvigator,1000M月費,2500M,村屋光纖,Wi-Fi 7,搬遷費津貼",
   "estate-filter": "屋苑篩,齊Quote屋苑,寬頻覆蓋查核",
   "switch-broadband": "轉寬頻,轉台寬頻,先裝後停",
   "tin-shui-wai": "天水圍寬頻,天耀邨寬頻,嘉湖山莊寬頻,天水圍光纖",
