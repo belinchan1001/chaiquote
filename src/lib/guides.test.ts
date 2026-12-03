@@ -1741,7 +1741,7 @@ describe("internal editorial notes stay off cleaned Chinese guide copy", () => {
       home5g.body.find((section) => section.heading === "2027 格價時要分清嘅幾件事")?.paragraphs.includes(method),
       false,
     );
-    assert.match(chinesePublicText(home5g.slug), /見 \[村屋光纖點算\]\(\/guides\/village\)/);
+    assert.match(chinesePublicText(home5g.slug), /見\[村屋光纖點算\]\(\/guides\/village\)/);
     assert.match(chinesePublicText(home5g.slug), /系列總樞紐見 \[2027 香港電訊及寬頻月費比較\]/);
     assert.equal(
       home5g.body.at(-1)?.paragraphs.at(-1),
