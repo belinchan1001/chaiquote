@@ -5,6 +5,7 @@ export const NEW_INTAKE: { name: string; group: string }[] = [
   { name: "翔東邨", group: "東涌" },
   { name: "裕興苑", group: "東涌" },
   { name: "錦柏苑", group: "馬鞍山" },
+  { name: "麗玥苑", group: "九龍" },
   { name: "恆光街項目", group: "馬鞍山" },
   { name: "青福里項目", group: "屯門" },
   { name: "欣寶路項目", group: "屯門" },
