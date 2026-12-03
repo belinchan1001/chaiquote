@@ -194,9 +194,10 @@ describe("estate index page", () => {
     ].join("\n");
     assert.doesNotMatch(blob, BANNED);
     assert.match(blob, /公居屋 1000M 約 HK\$58–\$98/);
-    assert.match(blob, /指定新入伙 HK\$75 起/);
+    assert.match(blob, /指定新入伙牌面 HK\$75／月/);
     assert.match(blob, /私樓 1000M 約 HK\$88–\$109/);
-    assert.match(blob, /村屋指定地址優惠 HK\$218 起/);
+    assert.match(blob, /村屋指定地址優惠牌面 HK\$218／月/);
+    assert.doesNotMatch(blob, /HK\$75 起|HK\$218 起|from HK\$|starts from/);
     assert.equal(WA_FALLBACK_ZH, "搵唔到你座單幢樓、唐樓或村屋門牌？WhatsApp 6309 9966 報地址免費查覆蓋");
     assert.equal(ESTATE_INDEX_FAQ_ZH.length, 4);
     assert.equal(ESTATE_INDEX_FAQ_EN.length, 4);

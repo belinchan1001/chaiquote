@@ -42,8 +42,8 @@ import { AppErrorInner } from "@/lib/error-component";
 import { cn } from "@/lib/utils";
 
 const TITLE = "香港屋苑寬頻比較｜齊Quote";
-const DESCRIPTION = `按地區瀏覽香港${ESTATES.length}個屋苑寬頻比較。公居屋 1000M 約 HK$58–$98；指定新入伙 HK$75 起；私樓 1000M 約 HK$88–$109；村屋指定地址優惠 HK$218 起。實際覆蓋同安裝期以電訊商確認為準。`;
-const DESCRIPTION_EN = `Browse ${ESTATES.length} Hong Kong estates by district. Public and HOS 1000M about HK$58–$98; named new-intake from HK$75; private 1000M about HK$88–$109; village specified-address promo from HK$218. Coverage and installation are confirmed by the carrier.`;
+const DESCRIPTION = `按地區瀏覽香港${ESTATES.length}個屋苑寬頻比較。公居屋 1000M 約 HK$58–$98；指定新入伙牌面 HK$75／月；私樓 1000M 約 HK$88–$109；村屋指定地址優惠牌面 HK$218／月。實際覆蓋同安裝期以電訊商確認為準。`;
+const DESCRIPTION_EN = `Browse ${ESTATES.length} Hong Kong estates by district. Public and HOS 1000M about HK$58–$98; named new-intake listed rate HK$75/month; private 1000M about HK$88–$109; village specified-address listed promotional rate HK$218/month. Coverage and installation are confirmed by the carrier.`;
 
 const ALL_DISTRICTS = estateIndexDistricts("all");
 

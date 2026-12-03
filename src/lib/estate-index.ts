@@ -13,14 +13,14 @@ import { isTransitionalHousingEstate } from "./transitional-housing.ts";
  * are ignored when deciding whether a named new-intake baseline applies.
  */
 export const PUBLIC_HOS_BAND_ZH = "公居屋 1000M 約 HK$58–$98";
-export const INTAKE_BAND_ZH = "指定新入伙 HK$75 起";
+export const INTAKE_BAND_ZH = "指定新入伙牌面 HK$75／月";
 export const PRIVATE_BAND_ZH = "私樓 1000M 約 HK$88–$109";
-export const VILLAGE_BAND_ZH = "村屋指定地址優惠 HK$218 起";
+export const VILLAGE_BAND_ZH = "村屋指定地址優惠牌面 HK$218／月";
 
 export const PUBLIC_HOS_BAND_EN = "Public and HOS 1000M about HK$58–$98";
-export const INTAKE_BAND_EN = "Named new-intake from HK$75";
+export const INTAKE_BAND_EN = "Named new-intake listed rate HK$75/month";
 export const PRIVATE_BAND_EN = "Private 1000M about HK$88–$109";
-export const VILLAGE_BAND_EN = "Village specified-address promo from HK$218";
+export const VILLAGE_BAND_EN = "Village specified-address listed promotional rate HK$218/month";
 
 export const WA_FALLBACK_ZH =
   "搵唔到你座單幢樓、唐樓或村屋門牌？WhatsApp 6309 9966 報地址免費查覆蓋";
@@ -174,15 +174,15 @@ export type EstateIndexFaq = { q: string; a: string };
 export const ESTATE_INDEX_FAQ_ZH: readonly EstateIndexFaq[] = [
   {
     q: "同一個屋苑點解用參考帶，而唔係一個最低月費？",
-    a: "公屋、居屋、私樓同村屋唔可以共用一個價。公開參考帶係：公居屋 1000M 約 HK$58–$98；指定新入伙 HK$75 起；私樓 1000M 約 HK$88–$109；村屋指定地址優惠 HK$218 起。呢啲係樓類參考，唔係你座樓的保證價。實際覆蓋、合約期同安裝以電訊商確認為準。",
+    a: "公屋、居屋、私樓同村屋唔可以共用一個價。公開參考帶係：公居屋 1000M 約 HK$58–$98；指定新入伙牌面 HK$75／月；私樓 1000M 約 HK$88–$109；村屋指定地址優惠牌面 HK$218／月。呢啲係樓類參考，唔係你座樓嘅保證價。實際覆蓋、合約期同安裝以電訊商確認為準。",
   },
   {
-    q: "指定新入伙 HK$75 起係咪所有新樓都有？",
-    a: "唔係。指定新入伙 HK$75 起只適用於電訊商名單內的新入伙屋苑，月費通常會平過同一樓類的一般計劃。名單以外的屋苑用返所屬樓類的參考帶，唔會借用其他屋苑的月費。",
+    q: "指定新入伙牌面 HK$75／月係咪所有新樓都有？",
+    a: "唔係。指定新入伙牌面 HK$75／月只適用於電訊商名單內嘅新入伙屋苑，月費通常會平過同一樓類嘅一般計劃。名單以外嘅屋苑用返所屬樓類嘅參考帶，唔會借用其他屋苑嘅月費。",
   },
   {
     q: "村屋、單幢樓同唐樓搵唔到門牌，點查覆蓋？",
-    a: "可以 WhatsApp 6309 9966 報地址免費查覆蓋。村屋要核對門牌，先知道計唔計到指定地址優惠。村屋指定地址優惠 HK$218 起，唔等於所有村屋都係呢個價。",
+    a: "可以 WhatsApp 6309 9966 報地址免費查覆蓋。村屋要核對門牌，先知道計唔計到指定地址優惠。村屋指定地址優惠牌面 HK$218／月，唔等於所有村屋都係呢個價。",
   },
   {
     q: "公屋一座樓點解喺地區名單睇唔到？",
@@ -193,15 +193,15 @@ export const ESTATE_INDEX_FAQ_ZH: readonly EstateIndexFaq[] = [
 export const ESTATE_INDEX_FAQ_EN: readonly EstateIndexFaq[] = [
   {
     q: "Why does an estate show a reference band instead of one lowest monthly fee?",
-    a: "Public housing, HOS, private estates and village houses do not share one fee. The public reference bands are: public and HOS 1000M about HK$58–$98; named new-intake from HK$75; private 1000M about HK$88–$109; village specified-address promo from HK$218. These are housing-type references, not a guaranteed fee for your building. Coverage, contract length and installation are confirmed by the carrier.",
+    a: "Public housing, HOS, private estates and village houses do not share one fee. The public reference bands are: public and HOS 1000M about HK$58–$98; named new-intake listed rate HK$75/month; private 1000M about HK$88–$109; village specified-address listed promotional rate HK$218/month. These are housing-type references, not a guaranteed fee for your building. Coverage, contract length and installation are confirmed by the carrier.",
   },
   {
-    q: "Does named new-intake from HK$75 apply to every new estate?",
-    a: "No. Named new-intake from HK$75 applies only to estates on the carrier's list, and the fee is often lower than the ordinary plan for the same housing type. Estates outside that list use their own housing-type band. A fee is not borrowed from another estate.",
+    q: "Does the named new-intake listed rate of HK$75/month apply to every new estate?",
+    a: "No. The named new-intake listed rate of HK$75/month applies only to estates on the carrier's list, and the fee is often lower than the ordinary plan for the same housing type. Estates outside that list use their own housing-type band. A fee is not borrowed from another estate.",
   },
   {
     q: "How do I check coverage for a village house, a single block or a tenement?",
-    a: "WhatsApp 6309 9966 and send the address for a free coverage check. A village address has to be checked before anyone can say whether the specified-address promo applies. The village specified-address promo from HK$218 is not the fee at every village house.",
+    a: "WhatsApp 6309 9966 and send the address for a free coverage check. A village address has to be checked before anyone can say whether the specified-address promo applies. The village specified-address listed promotional rate of HK$218/month is not the fee at every village house.",
   },
   {
     q: "Why is a single public-housing block missing from the district list?",
@@ -352,8 +352,8 @@ export const ESTATE_SHOWCASES: readonly ShowcaseGroup[] = [
     "village",
     "村屋光纖熱點",
     "Village fibre spots",
-    "村屋用指定地址優惠參考帶。HK$218 唔等於所有村屋都係呢個價，要報門牌先核對。",
-    "Village houses use the specified-address reference band. HK$218 is not the fee at every village house. The address has to be checked.",
+    "村屋用指定地址優惠參考帶。村屋指定地址優惠牌面 HK$218／月，唔等於所有村屋都係呢個價，要報門牌先核對。",
+    "Village houses use the specified-address reference band. The listed promotional rate HK$218/month is not the fee at every village house. The address has to be checked.",
     VILLAGE_NAMES,
   ),
 ];
@@ -422,13 +422,13 @@ export function geoEstateRows(locale: Locale = "zh"): GeoEstateRow[] {
 }
 
 export const GEO_CONCLUSION_ZH =
-  "香港家居光纖冇一條適用所有樓類的月費。公居屋 1000M 約 HK$58–$98；指定新入伙 HK$75 起，只限電訊商名單內的新入伙屋苑；私樓 1000M 約 HK$88–$109；村屋指定地址優惠 HK$218 起，唔等於所有村屋都係呢個價。下表係目錄入面的例子，連去該屋苑同相關攻略。";
+  "香港家居光纖冇一條適用所有樓類嘅月費。公居屋 1000M 約 HK$58–$98；指定新入伙牌面 HK$75／月，只限電訊商名單內嘅新入伙屋苑；私樓 1000M 約 HK$88–$109；村屋指定地址優惠牌面 HK$218／月，唔等於所有村屋都係呢個價。下表係目錄入面嘅例子，連去該屋苑同相關攻略。";
 
 export const GEO_CONCLUSION_EN =
-  "Hong Kong home fibre does not have one fee for every housing type. Public and HOS 1000M is about HK$58–$98. Named new-intake starts from HK$75 and only covers estates on a carrier list. Private 1000M is about HK$88–$109. Village houses have a specified-address promo from HK$218, which is not the fee at every village house. The table below is a sample from the directory, with links to the estate and the related guide.";
+  "Hong Kong home fibre does not have one fee for every housing type. Public and HOS 1000M is about HK$58–$98. The named new-intake listed rate is HK$75/month and only covers estates on a carrier list. Private 1000M is about HK$88–$109. Village houses have a listed promotional rate of HK$218/month, which is not the fee at every village house. The table below is a sample from the directory, with links to the estate and the related guide.";
 
 export const GEO_CAVEAT_ZH =
-  "合約期唔係一律 24 個月。公居屋帶入面，有一條有線指定屋苑例子係 HK$58／月、48 個月，另有香港寬頻 36 個月 HK$98。私樓帶入面，有一條有線私人樓宇例子係 HK$88／月、36 個月，另有香港寬頻 24 個月 HK$109。村屋指定地址優惠係中國移動香港村屋 1000M、24 個月 HK$218，同系列正價為 HK$378。以上只係站內列出的參考，唔係排名，亦唔代表你座樓一定有。";
+  "合約期唔係一律 24 個月。公居屋帶入面，有一條有線指定屋苑例子係 HK$58／月、48 個月，另有香港寬頻 36 個月 HK$98。私樓帶入面，有一條有線私人樓宇例子係 HK$88／月、36 個月，另有香港寬頻 24 個月 HK$109。村屋指定地址優惠係中國移動香港村屋 1000M、24 個月牌面 HK$218／月，同系列正價為 HK$378。以上只係站內列出嘅參考，唔係排名，亦唔代表你座樓一定有。";
 
 export const GEO_CAVEAT_EN =
   "Contract length is not always 24 months. Inside the public and HOS band, one listed i-CABLE designated-estate example is HK$58 a month for 48 months, and HKBN is HK$98 for 36 months. Inside the private band, one listed i-CABLE private-building example is HK$88 a month for 36 months, and HKBN is HK$109 for 24 months. The village specified-address promo is CMHK village 1000M at HK$218 for 24 months; the list price in the same series is HK$378. These are examples listed on this site, not a ranking, and they do not mean your building has them.";
