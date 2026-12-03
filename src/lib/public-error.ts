@@ -37,6 +37,31 @@ export function isChunkLoadError(error: unknown): boolean {
   return CHUNK_MESSAGE_PREFIXES.some((prefix) => message.startsWith(prefix));
 }
 
+/**
+ * Optional widgets. A missing chunk hides that widget. It must not reload the
+ * document: a reload is what replaces the page and can surface the error title.
+ */
+const NON_CORE_WIDGET_CHUNKS = [
+  "compare-bar",
+  "pwa-install-tip",
+  "ai-staff",
+  "first-visit-tour",
+] as const;
+
+export function isNonCoreWidgetChunk(error: unknown): boolean {
+  const message = errorMessage(error);
+  return NON_CORE_WIDGET_CHUNKS.some(
+    (name) => message.includes(`/${name}-`) || message.includes(`/${name}.`),
+  );
+}
+
+/** Global error screen. Same robots token as the other soft-noindex documents. */
+export const ERROR_PAGE_ROBOTS = "noindex,follow" as const;
+
+function shouldReloadForChunk(error: unknown): boolean {
+  return isChunkLoadError(error) && !isNonCoreWidgetChunk(error);
+}
+
 function storageFrom(deps?: ReloadDeps): Pick<Storage, "getItem" | "setItem"> | null {
   if (deps && "storage" in deps) return deps.storage ?? null;
   if (typeof sessionStorage === "undefined") return null;
@@ -59,7 +84,7 @@ export function consumeChunkReload(deps?: ReloadDeps): boolean {
 }
 
 export function reloadOnceForChunkError(error: unknown, deps?: ReloadDeps): boolean {
-  if (!isChunkLoadError(error)) return false;
+  if (!shouldReloadForChunk(error)) return false;
   return consumeChunkReload(deps);
 }
 
@@ -71,7 +96,7 @@ export function reloadOnceForChunkError(error: unknown, deps?: ReloadDeps): bool
 export function onVitePreloadError(event: Event, deps?: ReloadDeps): void {
   const payload = "payload" in event ? (event as Event & { payload?: unknown }).payload : undefined;
   console.error(payload ?? event);
-  if (isChunkLoadError(payload)) consumeChunkReload(deps);
+  if (shouldReloadForChunk(payload)) consumeChunkReload(deps);
 }
 
 /** Copy the root error screen is allowed to show. The thrown value is not an input. */

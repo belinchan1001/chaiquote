@@ -11,7 +11,9 @@ import ts from "typescript";
 import { MESSAGES } from "./messages.ts";
 import { LazyIsland } from "./lazy-island.ts";
 import {
+  ERROR_PAGE_ROBOTS,
   isChunkLoadError,
+  isNonCoreWidgetChunk,
   onVitePreloadError,
   reloadOnceForChunkError,
   rootErrorFields,
@@ -174,6 +176,8 @@ describe("root error UI", () => {
     assert.equal(html.includes(MESSAGES.zh.errorTitle), true);
     assert.equal(html.includes(MESSAGES.zh.errorLead), true);
     assert.equal(html.includes(MESSAGES.zh.backHome), true);
+    assert.equal(html.includes(ERROR_PAGE_ROBOTS), true);
+    assert.match(html, /name="robots"/);
     assert.equal(html.includes(CHUNK_URL), false);
     assert.equal(html.includes("Failed to fetch dynamically imported module"), false);
     assert.equal(html.includes("home-news-rail"), false);
@@ -191,6 +195,9 @@ describe("root error UI", () => {
     assert.match(source, /\{fields\.title\}/);
     assert.match(source, /\{fields\.lead\}/);
     assert.match(source, /console\.error\(error\)/);
+    assert.match(source, /ERROR_PAGE_ROBOTS/);
+    assert.match(source, /<meta name="robots" content=\{ERROR_PAGE_ROBOTS\} \/>/);
+    assert.doesNotMatch(source, /usePageTitle|document\.title/);
     assert.doesNotMatch(source, /error\.message/);
     assert.doesNotMatch(source, /error\.stack/);
     assert.doesNotMatch(source, /Failed to fetch/);
@@ -272,10 +279,16 @@ describe("lazy island failures", () => {
     assertInsideLazyIsland(service, "HousingGuessNote");
     assertInsideLazyIsland(estate, "EstateSuggestAsync");
     assert.match(root, /<ChunkLoadRecovery \/>/);
+    assert.match(root, /documentRobots\(matches\)/);
+    assert.doesNotMatch(root, /noindex/);
+    assert.doesNotMatch(island, /document\.title/);
     assert.match(island, /IslandErrorBoundary/);
     assert.match(island, /export function PartialBoundary/);
     const planCard = readFileSync(join(here, "../components/plan-card.tsx"), "utf8");
-    assert.match(planCard, /<PartialBoundary>\s*<OfferCountdown plan=\{plan\} \/>\s*<\/PartialBoundary>/);
+    assert.match(
+      planCard,
+      /<PartialBoundary>\s*<OfferCountdown plan=\{plan\} \/>\s*<\/PartialBoundary>/,
+    );
     const plans = readFileSync(join(here, "../routes/plans.tsx"), "utf8");
     const go = readFileSync(join(here, "../routes/go_.$dest.tsx"), "utf8");
     const guides = readFileSync(join(here, "../routes/guides.tsx"), "utf8");
@@ -308,6 +321,32 @@ describe("chunk reload guard", () => {
       ),
       true,
     );
+    assert.equal(isNonCoreWidgetChunk(new Error(COMPARE_ERROR)), true);
+    assert.equal(isNonCoreWidgetChunk(new Error(CHUNK_ERROR)), false);
+    for (const stem of ["pwa-install-tip", "ai-staff", "first-visit-tour"]) {
+      assert.equal(
+        isNonCoreWidgetChunk(
+          new Error(
+            `Failed to fetch dynamically imported module: https://www.chaiquote.hk/assets/${stem}-Ab12.js`,
+          ),
+        ),
+        true,
+        stem,
+      );
+    }
+    const silent = memoryStorage();
+    let silentReloads = 0;
+    assert.equal(
+      reloadOnceForChunkError(new Error(COMPARE_ERROR), {
+        storage: silent,
+        reload: () => {
+          silentReloads += 1;
+        },
+      }),
+      false,
+    );
+    assert.equal(silentReloads, 0);
+    assert.equal(silent.getItem("chaiquote-chunk-reload"), null);
     assert.equal(reloadOnceForChunkError(new Error(CHUNK_ERROR), deps), true);
     assert.equal(reloads, 1);
     assert.equal(reloadOnceForChunkError(new Error(COMPARE_ERROR), deps), false);
@@ -361,6 +400,22 @@ describe("chunk reload guard", () => {
     quiet(() => onVitePreloadError(second, deps));
     assert.equal(second.defaultPrevented, false);
     assert.equal(reloads, 1);
+
+    const widgetOnly = memoryStorage();
+    let widgetReloads = 0;
+    const widgetDeps: ReloadDeps = {
+      storage: widgetOnly,
+      reload: () => {
+        widgetReloads += 1;
+      },
+    };
+    const widget = new Event("vite:preloadError", { cancelable: true });
+    Object.assign(widget, { payload: new Error(COMPARE_ERROR) });
+    quiet(() => onVitePreloadError(widget, widgetDeps));
+    assert.equal(widget.defaultPrevented, false);
+    assert.equal(widgetReloads, 0);
+    assert.equal(reloadOnceForChunkError(new Error(CHUNK_ERROR), widgetDeps), true);
+    assert.equal(widgetReloads, 1);
 
     const other = new Event("vite:preloadError", { cancelable: true });
     Object.assign(other, { payload: new Error("render blew up") });
