@@ -1221,7 +1221,7 @@ describe("search query tails, simplified, english", () => {
     assert.equal(isNewIntakeEstate("兆翠苑"), true);
     assert.equal(isNewIntakeEstate("啟悅苑"), true);
     assert.equal(isNewIntakeEstate("瑜一"), true);
-    assert.equal(isNewIntakeEstate("樂啟軒"), false);
+    assert.equal(isNewIntakeEstate("樂啟軒"), true);
     assert.equal(isNewIntakeEstate("滶晨"), true);
     assert.equal(isNewIntakeEstate("安秀苑"), true);
     assert.equal(isNewIntakeEstate("安柏苑"), true);
@@ -1313,7 +1313,7 @@ describe("search query tails, simplified, english", () => {
     assert.equal(isNewIntakeEstate("One Innovale"), false);
     assert.equal(estate("雲向")?.coverageCheck, true);
     assert.equal(matchKnownEstate("CLOUDVIEW")?.name, "雲向");
-    assert.equal(isNewIntakeEstate("雲向"), false);
+    assert.equal(isNewIntakeEstate("雲向"), true);
     assert.equal(estate("滶蘊")?.coverageCheck, true);
     assert.equal(matchKnownEstate("Pavilia Rosa")?.name, "滶蘊");
     assert.equal(estate("海瑅灣")?.coverageCheck, true);
@@ -1436,7 +1436,7 @@ describe("search query tails, simplified, english", () => {
     assert.equal(isNewIntakeEstate("影輝苑"), false);
     assert.equal(isNewIntakeEstate("匯熙苑"), false);
     assert.equal(isNewIntakeEstate("朗風苑"), false);
-    assert.equal(isNewIntakeEstate("裕豐苑"), false);
+    assert.equal(isNewIntakeEstate("裕豐苑"), true);
     assert.equal(matchKnownEstate("Grand Jete")?.name, "飛揚");
     assert.equal(estate("飛揚")?.street, "青山公路－大欖段170號");
     assert.equal(matchKnownEstate("MORI")?.name, "凱和山");
