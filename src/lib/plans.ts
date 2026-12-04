@@ -142,7 +142,8 @@ const LIMITS_CMHK_HOME5G =
 const PERK_CMHK_HOME_ROUTER = "租借 Wi-Fi 7 路由器";
 const PERK_CMHK_HOME_COOL = "7 日冷靜期（服務啟用後連續使用 7 日）";
 const PERK_CMHK_HOME_DEPOSIT = "以信用卡自動轉賬可豁免按金 HK$1,500";
-const PERK_CMHK_RELOCATION = "首次辦理寬頻搬遷服務，可豁免搬遷費 HK$680 及 HK$400";
+const PERK_CMHK_RELOCATION =
+  "首次辦理寬頻搬遷服務，可豁免搬遷費 HK$680 及 HK$400。豁免搬遷費只適用於同網搬遷（因應中國移動背後所提供的家居網絡供應商）。";
 const PERK_NETVIGATOR_NOWTV =
   "Now TV 體驗組合或國際新聞組合（智能電視版）；可加 HK$38 升級機頂盒";
 const PERK_NETVIGATOR_MOVE = "搬遷費津貼 HK$1,000";

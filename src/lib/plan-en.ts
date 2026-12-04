@@ -39,8 +39,8 @@ const EXACT: Record<string, string> = {
     "This mobile plan uses the China Mobile Hong Kong (CMHK) network. 24-month contract. The 100GB is shared between Mainland China and Hong Kong, and excludes Macau. Listed fee HK$229; existing designated home-broadband customers get HK$20 off each month. After 100GB, local speed is capped at 1Mbps, and further Mainland data is HK$0.5 per MB. 500 minutes of Mainland calls each month, for calls from the Mainland to Mainland and Hong Kong numbers, and for answering Mainland and Hong Kong numbers while in the Mainland. A new number has an HK$18 monthly admin fee; port-in waives the admin fee during the contract. A new number can delay activation by 30 days, and port-in by 180 days. After the contract the fee is HK$329, with an HK$18 monthly admin fee. 500 on-net SMS, then HK$0.3 each; off-net SMS HK$0.6 each. Includes voicemail, caller ID, call forwarding, call waiting, call hold, conference, and overseas incoming-call rejection or barring. Fees and terms are confirmed by the carrier.",
   "僅適用於指定屋苑。須繳付安裝費。實際覆蓋同安裝期以電訊商確認為準。":
     "Selected estates only. Installation fee applies. Coverage and install dates are confirmed by the carrier.",
-  "首次辦理寬頻搬遷服務，可豁免搬遷費 HK$680 及 HK$400":
-    "First-time broadband relocation: the HK$680 and HK$400 relocation fees are waived",
+  "首次辦理寬頻搬遷服務，可豁免搬遷費 HK$680 及 HK$400。豁免搬遷費只適用於同網搬遷（因應中國移動背後所提供的家居網絡供應商）。":
+    "First-time broadband relocation: the HK$680 and HK$400 relocation fees are waived. The waiver applies only to a move on the same network, depending on the home-network provider behind China Mobile.",
   "僅適用於指定屋苑。24 個月月費 HK$0，豁免安裝費，不須預繳 HK$780。送 myTV SUPER 智能電視版 12 個月。名額有限。實際覆蓋同安裝期以電訊商確認為準。":
     "Selected estates only. HK$0 for 24 months, installation waived, and no HK$780 prepayment. Includes 12 months of myTV SUPER smart-TV pack. Quota is limited. Coverage and install dates are confirmed by the carrier.",
   "1000M 獨立光纖（24 個月）送 myTV SUPER 智能電視版一年":

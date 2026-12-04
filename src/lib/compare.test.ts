@@ -1677,11 +1677,13 @@ describe("CMHK 1000M FTTH $98 36-month", () => {
     assert.deepEqual(row.perks, ["第 2、第 5 及第 7 個月免月費"]);
     assert.equal(
       planPerks(row).at(-1),
-      "首次辦理寬頻搬遷服務，可豁免搬遷費 HK$680 及 HK$400",
+      "首次辦理寬頻搬遷服務，可豁免搬遷費 HK$680 及 HK$400。豁免搬遷費只適用於同網搬遷（因應中國移動背後所提供的家居網絡供應商）。",
     );
     assert.equal(
-      toEnglish("首次辦理寬頻搬遷服務，可豁免搬遷費 HK$680 及 HK$400"),
-      "First-time broadband relocation: the HK$680 and HK$400 relocation fees are waived",
+      toEnglish(
+        "首次辦理寬頻搬遷服務，可豁免搬遷費 HK$680 及 HK$400。豁免搬遷費只適用於同網搬遷（因應中國移動背後所提供的家居網絡供應商）。",
+      ),
+      "First-time broadband relocation: the HK$680 and HK$400 relocation fees are waived. The waiver applies only to a move on the same network, depending on the home-network provider behind China Mobile.",
     );
     assert.equal(planPerks(plan("cmhk-home5g-350-48-88")).some((perk) => perk.includes("搬遷費 HK$680")), false);
     assert.equal(toEnglish(row.perks[0]), "Months 2, 5 and 7 free");
