@@ -198,8 +198,14 @@ test("/llms.txt is the approved text/plain file, not an HTML 404", () => {
   const vercel = JSON.parse(readFileSync(join(ROOT, "vercel.json"), "utf8"));
   const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
   const workflow = readFileSync(join(ROOT, ".github/workflows/messages-catalogue.yml"), "utf8");
-  assert.match(pkg.scripts.build, /scripts\/write-llms-txt\.ts &&/);
-  assert.match(vercel.buildCommand, /scripts\/write-llms-txt\.ts &&/);
+  const sitemapWriter = readFileSync(join(ROOT, "scripts/write-sitemap.ts"), "utf8");
+  assert.match(sitemapWriter, /writeLlmsTxt/);
+  assert.match(pkg.scripts.build, /scripts\/write-sitemap\.ts &&/);
+  assert.match(vercel.buildCommand, /scripts\/write-sitemap\.ts &&/);
+  assert.ok(
+    vercel.buildCommand.length <= 256,
+    `buildCommand is ${vercel.buildCommand.length} characters; Vercel allows 256`,
+  );
   assert.match(workflow, /scripts\/write-llms-txt\.ts --check/);
   const headers = (vercel.headers ?? []).find((rule) => rule.source === "/llms.txt");
   assert.equal(
