@@ -5,6 +5,8 @@
  * The Vercel function cannot read public/ at runtime, and a path with no
  * Nitro route falls through TanStack Start as an HTML 404 with noindex.
  * Bundle these exact bytes with `?raw`.
+ * scripts/write-llms-txt.ts fills the plan-count sentence from the catalogue
+ * before that bundle, so those two integers are not hand-edited.
  */
 import llmsTxt from "../public/llms.txt?raw";
 

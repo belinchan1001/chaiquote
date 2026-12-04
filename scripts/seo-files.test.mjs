@@ -121,7 +121,16 @@ test("Nitro has dedicated sitemap and robots routes plus early middleware", () =
   assert.match(canonical, /status:\s*301/);
 });
 
-// Bill-approved body. Trailing newline only; no extra marketing lines.
+// Approved body. The two plan integers are filled from the catalogue; this
+// snapshot pins everything else. Trailing newline only; no extra marketing lines.
+const LLMS_COUNT_SENTENCE = /站內計劃表有 8 間電訊商、\d+ 個參考計劃；其中 \d+ 個可公開篩選。/;
+const LLMS_COUNT_PLACEHOLDER =
+  "站內計劃表有 8 間電訊商、COUNT 個參考計劃；其中 LISTED 個可公開篩選。";
+
+function normalizeLlmsCounts(text) {
+  return text.replace(LLMS_COUNT_SENTENCE, LLMS_COUNT_PLACEHOLDER);
+}
+
 const LLMS_TXT = `# 齊Quote
 
 > 齊Quote（https://www.chaiquote.hk）係香港獨立電訊同寬頻比較平台，唔係電訊商官網、附屬機構或官方客服。用公開市場資料按同一標準整理。經本站查詢或轉介申請唔會另收費；營運方或會就部分轉介獲得報酬。
@@ -130,7 +139,7 @@ const LLMS_TXT = `# 齊Quote
 
 ## 目錄長度
 
-站內計劃表有 8 間電訊商、209 個參考計劃；其中 196 個可公開篩選。屋苑表有 3732 個屋苑。數字係呢兩張表嘅長度，唔係全港劃一價。
+站內計劃表有 8 間電訊商、COUNT 個參考計劃；其中 LISTED 個可公開篩選。屋苑表有 3732 個屋苑。數字係呢兩張表嘅長度，唔係全港劃一價。
 
 ## 樓類 1000M 例子
 
@@ -172,7 +181,8 @@ const LLMS_TXT = `# 齊Quote
 
 test("/llms.txt is the approved text/plain file, not an HTML 404", () => {
   const file = readFileSync(join(ROOT, "public/llms.txt"), "utf8");
-  assert.equal(file, LLMS_TXT);
+  assert.match(file, LLMS_COUNT_SENTENCE);
+  assert.equal(normalizeLlmsCounts(file), LLMS_TXT);
   assert.equal(file.endsWith("\n"), true);
   assert.equal(file.includes("\r"), false);
 
@@ -186,6 +196,11 @@ test("/llms.txt is the approved text/plain file, not an HTML 404", () => {
   assert.match(middleware, /path === "\/llms\.txt"/);
 
   const vercel = JSON.parse(readFileSync(join(ROOT, "vercel.json"), "utf8"));
+  const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
+  const workflow = readFileSync(join(ROOT, ".github/workflows/messages-catalogue.yml"), "utf8");
+  assert.match(pkg.scripts.build, /scripts\/write-llms-txt\.ts &&/);
+  assert.match(vercel.buildCommand, /scripts\/write-llms-txt\.ts &&/);
+  assert.match(workflow, /scripts\/write-llms-txt\.ts --check/);
   const headers = (vercel.headers ?? []).find((rule) => rule.source === "/llms.txt");
   assert.equal(
     headers?.headers?.find((header) => header.key === "Content-Type")?.value,
