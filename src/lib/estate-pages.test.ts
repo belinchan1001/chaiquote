@@ -537,7 +537,7 @@ describe("estate SEO pages", () => {
     assert.equal(zero.install, "豁免安裝費");
     assert.equal(zero.prepaid, undefined);
     assert.match(zero.limits ?? "", /不須預繳 HK\$780/);
-    assert.ok(zero.perks.includes("送 myTV SUPER 智能電視版 12 個月"));
+    assert.doesNotMatch(`${zero.name} ${zero.perks.join(" ")} ${zero.limits}`, /myTV/i);
     assert.ok(zero.perks.includes("名額有限"));
     assert.ok(zero.onlyEstates?.includes("長沙灣邨"));
     assert.ok(zero.onlyEstates?.includes("白田邨"));

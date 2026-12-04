@@ -41,11 +41,9 @@ const EXACT: Record<string, string> = {
     "Selected estates only. Installation fee applies. Coverage and install dates are confirmed by the carrier.",
   "首次辦理寬頻搬遷服務，可豁免搬遷費 HK$680 及 HK$400。豁免搬遷費只適用於同網搬遷（因應中國移動背後所提供的家居網絡供應商）。":
     "First-time broadband relocation: the HK$680 and HK$400 relocation fees are waived. The waiver applies only to a move on the same network, depending on the home-network provider behind China Mobile.",
-  "僅適用於指定屋苑。24 個月月費 HK$0，豁免安裝費，不須預繳 HK$780。送 myTV SUPER 智能電視版 12 個月。名額有限。實際覆蓋同安裝期以電訊商確認為準。":
-    "Selected estates only. HK$0 for 24 months, installation waived, and no HK$780 prepayment. Includes 12 months of myTV SUPER smart-TV pack. Quota is limited. Coverage and install dates are confirmed by the carrier.",
-  "1000M 獨立光纖（24 個月）送 myTV SUPER 智能電視版一年":
-    "1000M dedicated fibre (24 months) with 12 months of myTV SUPER smart-TV pack",
-  "送 myTV SUPER 智能電視版 12 個月": "12 months of myTV SUPER smart-TV pack",
+  "僅適用於指定屋苑。24 個月月費 HK$0，豁免安裝費，不須預繳 HK$780。名額有限。實際覆蓋同安裝期以電訊商確認為準。":
+    "Selected estates only. HK$0 for 24 months, installation waived, and no HK$780 prepayment. Quota is limited. Coverage and install dates are confirmed by the carrier.",
+  "1000M 獨立光纖（24 個月）": "1000M dedicated fibre (24 months)",
   "僅適用於指定屋苑。本計劃為自動續約。可選擇延遲服務生效日（最長 365 日）。實際覆蓋同安裝期以電訊商確認為準。":
     "Selected estates only. This plan auto-renews. Service start can be deferred up to 365 days. Coverage and install dates are confirmed by the carrier.",
   "僅適用於指定屋苑。本計劃為自動續約。免 3 個月月費。實際覆蓋同安裝期以電訊商確認為準。":
