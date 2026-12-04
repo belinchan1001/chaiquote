@@ -1675,6 +1675,15 @@ describe("CMHK 1000M FTTH $98 36-month", () => {
     assert.equal(row.speedMbps, 1000);
     assert.equal(row.install, "豁免安裝費");
     assert.deepEqual(row.perks, ["第 2、第 5 及第 7 個月免月費"]);
+    assert.equal(
+      planPerks(row).at(-1),
+      "首次辦理寬頻搬遷服務，可豁免搬遷費 HK$680 及 HK$400",
+    );
+    assert.equal(
+      toEnglish("首次辦理寬頻搬遷服務，可豁免搬遷費 HK$680 及 HK$400"),
+      "First-time broadband relocation: the HK$680 and HK$400 relocation fees are waived",
+    );
+    assert.equal(planPerks(plan("cmhk-home5g-350-48-88")).some((perk) => perk.includes("搬遷費 HK$680")), false);
     assert.equal(toEnglish(row.perks[0]), "Months 2, 5 and 7 free");
     assert.doesNotMatch(row.perks.join(" "), /首/);
     assert.equal(row.quotePick, true);

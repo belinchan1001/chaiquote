@@ -142,6 +142,7 @@ const LIMITS_CMHK_HOME5G =
 const PERK_CMHK_HOME_ROUTER = "租借 Wi-Fi 7 路由器";
 const PERK_CMHK_HOME_COOL = "7 日冷靜期（服務啟用後連續使用 7 日）";
 const PERK_CMHK_HOME_DEPOSIT = "以信用卡自動轉賬可豁免按金 HK$1,500";
+const PERK_CMHK_RELOCATION = "首次辦理寬頻搬遷服務，可豁免搬遷費 HK$680 及 HK$400";
 const PERK_NETVIGATOR_NOWTV =
   "Now TV 體驗組合或國際新聞組合（智能電視版）；可加 HK$38 升級機頂盒";
 const PERK_NETVIGATOR_MOVE = "搬遷費津貼 HK$1,000";
@@ -4704,6 +4705,13 @@ export function formatPrepaidShort(prepaid: string) {
 export function planPerks(plan: Plan) {
   const extra: string[] = [];
   if (plan.providerId === "hgc" && !plan.perks.includes("豁免搬遷費")) extra.push("豁免搬遷費");
+  if (
+    plan.providerId === "cmhk" &&
+    plan.category === "broadband" &&
+    !plan.perks.some((perk) => perk.includes("搬遷費 HK$680"))
+  ) {
+    extra.push(PERK_CMHK_RELOCATION);
+  }
   if (
     plan.providerId === "hkbn" &&
     plan.category === "broadband" &&
