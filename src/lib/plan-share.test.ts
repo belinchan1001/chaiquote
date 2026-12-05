@@ -192,9 +192,11 @@ describe("plan card share control", () => {
     const messages = readFileSync(join(here, "messages.ts"), "utf8");
     const share = readFileSync(join(here, "plan-share.ts"), "utf8");
 
-    assert.equal([...card.matchAll(/<PlanShareButton plan=\{plan\} iconOnly \/>/g)].length, 1);
-    assert.match(card, /<PlanShareButton plan=\{plan\} iconOnly \/>[\s\S]*<QuoteLink plan=\{plan\}/);
-    assert.match(card, /aria-label=\{inSaved \? t\("unsave"\) : t\("save"\)\}/);
+    assert.equal([...card.matchAll(/<PlanShareButton/g)].length, 1);
+    assert.match(card, /<PlanShareButton[\s\S]*<QuoteLink plan=\{plan\}/);
+    assert.match(card, /分享呢個計劃/);
+    assert.match(card, /aria-pressed=\{inSaved\}/);
+    assert.match(card, /收藏計劃/);
     assert.doesNotMatch(card, /<PlanBadges plan=\{plan\} \/>\s*<PlanShareButton/);
     assert.match(card, /bg-\[#16A34A\]/);
     assert.doesNotMatch(card, /window\.location/);

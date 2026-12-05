@@ -17,10 +17,12 @@ export function ProviderLogo({
   id,
   size = "md",
   priority = false,
+  className,
 }: {
   id: ProviderId;
   size?: "sm" | "md" | "lg";
   priority?: boolean;
+  className?: string;
 }) {
   const logo = LOGO[id];
   return (
@@ -30,6 +32,7 @@ export function ProviderLogo({
         size === "sm" && "size-7",
         size === "md" && "size-10",
         size === "lg" && "size-12",
+        className,
         !logo.fill && size === "sm" && "p-0.5",
         !logo.fill && size !== "sm" && "p-1",
       )}

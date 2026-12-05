@@ -1126,6 +1126,7 @@
   .plan-card-shine.ai-filter-shine {
     animation: none;
   }
+
   @media (hover: hover) {
     .plan-card-shine.ai-filter-shine:hover,
     .plan-card-shine.ai-filter-shine:focus-within {
@@ -1373,4 +1374,9 @@ body:has(.plans-layout) {
   .lead-band .lead-copy {
     max-width: none;
   }
+}
+
+/* The V2 1px utility border must not cover the quote-pick holo edge. */
+article[data-plan-card].plan-card-shine {
+  border: 3px solid transparent;
 }

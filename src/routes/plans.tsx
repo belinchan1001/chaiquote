@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { useDesk, useHydrateDesk } from "@/lib/desk";
+import { cn } from "@/lib/utils";
 import { useI18n, usePageTitle } from "@/lib/i18n";
 import { formatFee, getPlan, type Category, type Housing, type PlansSearch, type ProviderId } from "@/lib/plans";
 import {
@@ -61,8 +62,8 @@ const PAGE_SIZE = 12;
 
 function quickPill(selected: boolean) {
   return selected
-    ? "h-8 shrink-0 border border-[#0F172A] bg-[#0F172A] px-2.5 text-xs font-medium text-white shadow-none hover:bg-[#0F172A]"
-    : "h-8 shrink-0 border border-[#CBD5E1] bg-white px-2.5 text-xs font-medium text-[#334155] shadow-none hover:bg-white";
+    ? "h-9 shrink-0 rounded-full border border-[#2563EB] bg-[#2563EB] px-3.5 text-xs font-semibold text-white shadow-sm hover:bg-[#2563EB]"
+    : "h-9 shrink-0 rounded-full border border-slate-200 bg-white px-3.5 text-xs font-medium text-slate-700 shadow-none hover:border-slate-300 hover:bg-white";
 }
 
 function PlansLeadCopy({ lead }: { lead: string }) {
@@ -630,7 +631,7 @@ function PlansPage() {
         <label htmlFor="plans-estate" className="sr-only">
           {search.cat === "broadband" ? t("estateLabel") : t("intakeAddressOptional")}
         </label>
-        <div className="relative h-11">
+        <div className="relative h-11 rounded-xl focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/15">
           <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
           <EstateSuggest
             id="plans-estate"
@@ -639,7 +640,7 @@ function PlansPage() {
                 ? "Enter an estate, building or street to check coverage…"
                 : "輸入屋苑、大廈或街道查覆蓋…"
             }
-            inputClassName="h-11 rounded-xl border border-slate-200 bg-white pl-9 shadow-none placeholder:text-slate-400"
+            inputClassName="h-11 rounded-xl border border-slate-200 bg-white px-3.5 pl-9 pr-9 text-sm shadow-none placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
             value={estateDraft}
             onChange={setEstateDraft}
             onSelect={(item) => {
@@ -657,8 +658,21 @@ function PlansPage() {
               });
             }}
           />
+          {estateDraft ? (
+            <button
+              type="button"
+              aria-label={locale === "en" ? "Clear address" : "清除地址"}
+              className="absolute top-1/2 right-2 flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-sm text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              onClick={() => {
+                setEstateDraft("");
+                patch({ estate: undefined });
+              }}
+            >
+              ×
+            </button>
+          ) : null}
         </div>
-        <div className="no-scrollbar -mx-3 flex h-[38px] items-center gap-1.5 overflow-x-auto px-3 whitespace-nowrap" data-scenario-chips>
+        <div className="no-scrollbar -mx-3 flex h-9 items-center gap-1.5 overflow-x-auto px-3 whitespace-nowrap" data-scenario-chips>
           <FilterLink selected={!scenarioOn} search={allSearch} className={quickPill(!scenarioOn)}>
             {locale === "en" ? "All" : "全部"}
           </FilterLink>
@@ -772,22 +786,25 @@ function PlansPage() {
             </div>
           </div>
         </details>
-        <div className="flex h-10 items-center justify-between gap-2">
+        <div className="flex h-9 items-center justify-between gap-2">
           <p className="min-w-0 truncate text-sm text-slate-600" aria-live="polite">
             {t("foundPlans", { n: rows.length })}
           </p>
           <div className="flex shrink-0 items-center gap-1.5">
             <button
               type="button"
-              className="inline-flex h-8 items-center gap-1 rounded-full border border-[#CBD5E1] bg-white px-2.5 text-xs font-medium text-[#334155]"
+              className={cn(
+                "inline-flex h-9 items-center gap-1.5 rounded-lg border bg-white px-3 text-xs font-medium text-slate-700",
+                drawerCount > 0 ? "border-[#2563EB]" : "border-slate-200",
+              )}
               aria-expanded={moreOpen}
               data-filters-active={moreFiltersActive ? "1" : undefined}
               onClick={() => setMoreOpen((open) => !open)}
             >
-              <span aria-hidden="true">⚙️</span>
+              {drawerCount > 0 ? <span className="size-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" /> : null}
               {filterButtonLabel}
             </button>
-            <label className="relative inline-flex h-8 items-center gap-1 rounded-full border border-[#CBD5E1] bg-white px-2.5 text-xs font-medium text-[#334155]">
+            <label className="relative inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700">
               <span aria-hidden="true">⇅ {locale === "en" ? "Sort" : "排序"} ▾</span>
               <select
                 className="absolute inset-0 cursor-pointer opacity-0"
@@ -803,7 +820,7 @@ function PlansPage() {
             </label>
           </div>
         </div>
-        <p data-control-notice className="rounded-lg bg-slate-100 px-3 py-1.5 text-[11px] leading-tight text-slate-500">
+        <p data-control-notice className="rounded-lg border border-slate-200/60 bg-slate-100/80 px-3 py-1.5 text-[11px] leading-snug text-slate-500">
           {locale === "en"
             ? "ⓘ Listed fees and averages are a reference only. Coverage, installation and terms are confirmed by the carrier."
             : "ⓘ 所列牌面及均價僅供參考，實際覆蓋、安裝及條款以電訊商確認為準"}

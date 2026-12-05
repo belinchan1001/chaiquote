@@ -1,77 +1,32 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Bookmark, Replace } from "lucide-react";
-import { PlanBadges } from "@/components/plan-badges";
 import { OfferCountdown } from "@/components/offer-countdown";
 import { PartialBoundary } from "@/lib/lazy-island";
 import { CertifiedStaffNote } from "@/components/certified-staff-note";
-import { ProviderMark } from "@/components/provider-mark";
+import { ProviderLogo } from "@/components/provider-mark";
 import { PlanShareButton } from "@/components/plan-share-button";
 import { QuoteLink } from "@/components/quote-link";
 import { useDesk } from "@/lib/desk";
+import { cardSpecLines, selectFaceChips } from "@/lib/face-chips";
 import { registerFoilCard } from "@/lib/foil-scroll";
 import { useI18n } from "@/lib/i18n";
 import { limitDisplayLines } from "@/lib/limit-lines";
 import {
   averageFee,
   cardHeadlineFee,
-  formatPlanSpeed,
   formatFee,
-  formatInstall,
   formatPrepaidShort,
   isNetvigatorVillage,
-  planPerks,
   type Plan,
-  type ProviderId,
 } from "@/lib/plans";
 import { parseEstateParam, parseHousingParam } from "@/lib/related-plans";
 import { cn } from "@/lib/utils";
 
-const CARRIER_EDGE: Record<ProviderId, string> = {
-  hkbn: "border-l-[#0077C8]",
-  netvigator: "border-l-[#F59E0B]",
-  csl: "border-l-[#F59E0B]",
-  cmhk: "border-l-[#0284C7]",
-  hgc: "border-l-[#DC2626]",
-  icable: "border-l-[#BE123C]",
-  smartone: "border-l-[#EF4444]",
-  three: "border-[#D4C8F8] border-l-[#7050D0]",
-};
-
-function cardSpecLines(plan: Plan) {
-  const lines: string[] = [];
-  const offerFirst = Boolean(plan.double11Offer);
-  if (!offerFirst && (plan.category === "home5g" || plan.speedMbps)) lines.push(formatPlanSpeed(plan));
-  if (!offerFirst && plan.category !== "mobile" && plan.install) lines.push(formatInstall(plan));
-  if (plan.highSpeedGb || plan.dataGb) lines.push(`${plan.highSpeedGb ?? plan.dataGb}GB`);
-  if (plan.voice) lines.push(plan.voice);
-  const perks = planPerks(plan);
-  if (offerFirst) {
-    for (const perk of perks.slice(0, 2)) lines.push(perk);
-    if (plan.install) lines.push(formatInstall(plan));
-    for (const perk of perks.slice(2)) lines.push(perk);
-  } else {
-    for (const perk of perks) lines.push(perk);
-  }
-  if (plan.portInPerk) lines.push(plan.portInPerk);
-  const seen = new Set<string>();
-  return lines.filter((line) => {
-    const key = line.trim();
-    if (!key || seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
-}
-
-function faceBadge(plan: Plan, locale: "zh" | "en") {
-  if (plan.quotePick) return locale === "en" ? "👍 Pick" : "👍 推介";
-  if (plan.newIntakeOffer) return locale === "en" ? "New move-in" : "新入伙";
-  if (plan.hot) return locale === "en" ? "Popular" : "熱門";
-  if (plan.latestOffer) return locale === "en" ? "Latest" : "最新";
-  if (plan.providerId === "three" && plan.category === "home5g") {
-    return locale === "en" ? "On-site test" : "專人上門測試";
-  }
-  return "";
+function faceBadge(plan: Plan, portFit: boolean, locale: "zh" | "en"): { label: string; tone: "pick" | "hot" | "port" } | null {
+  if (plan.quotePick) return { label: locale === "en" ? "Pick" : "精選", tone: "pick" };
+  if (plan.hot) return { label: locale === "en" ? "Popular" : "熱門", tone: "hot" };
+  if (portFit) return { label: locale === "en" ? "Port-in" : "轉台適用", tone: "port" };
+  return null;
 }
 
 function salesBadge(plan: Plan, locale: "zh" | "en") {
@@ -100,7 +55,9 @@ export function PlanCard({ plan, imagePriority = false }: { plan: Plan; imagePri
   const inSaved = saved.includes(plan.id);
   const avg = averageFee(plan);
   const headline = cardHeadlineFee(plan);
-  const { t, tx, locale } = useI18n();
+  const { t, tx, locale, providerName } = useI18n();
+  const menuRef = useRef<HTMLDivElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
   const housing = useRouterState({
     select: (s) => {
       try {
@@ -146,45 +103,59 @@ export function PlanCard({ plan, imagePriority = false }: { plan: Plan; imagePri
     return registerFoilCard(el);
   }, [plan.quotePick, plan.id]);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    function onPointer(event: PointerEvent) {
+      if (!menuRef.current?.contains(event.target as Node)) setMenuOpen(false);
+    }
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setMenuOpen(false);
+    }
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
+
   const specs = cardSpecLines(plan);
-  const face: string[] = [];
-  const more: string[] = [];
-  for (const line of specs) {
-    const shown = tx(line).trim();
-    if (shown.length > 27 || face.length >= 4) more.push(line);
-    else face.push(line);
-  }
+  const lang = locale === "en" ? "en" : "zh";
+  const { face, more } = selectFaceChips(specs, lang, (line) => tx(line));
   const terms = limitDisplayLines(tx(plan.limits ?? ""));
   const notes = [plan.prepaid ? formatPrepaidShort(plan.prepaid) : "", plan.fupNote ?? "", isNetvigatorVillage(plan) ? t("villageFeeNote") : ""].filter(Boolean);
-  const badge = faceBadge(plan, locale === "en" ? "en" : "zh");
   const showAvg = avg !== plan.monthlyFee;
   const portFit = Boolean(currentCarrier) && currentCarrier !== plan.providerId;
   const listedFee = formatFee(plan.monthlyFee);
+  const badge = faceBadge(plan, portFit, locale === "en" ? "en" : "zh");
+  const feeAmount = listedFee.replace(/^HK\$/, "");
 
   return (
     <article
       ref={shineRef}
       data-plan-card
       className={cn(
-        "relative flex h-full flex-col justify-between rounded-2xl border border-l-4 border-slate-200 bg-white p-4 shadow-sm",
-        CARRIER_EDGE[plan.providerId],
+        "relative flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all hover:border-blue-300 hover:shadow-md",
         esportsGlow && "plan-card-esports",
         plan.quotePick && "plan-card-shine",
       )}
     >
       {plan.quotePick ? <span className="foil" aria-hidden="true" /> : null}
       <div>
-        <div className="flex items-start justify-between gap-2">
+        <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-1.5">
-            <span className="min-w-0 [&_.font-medium]:text-sm [&_.font-medium]:font-semibold">
-              <ProviderMark id={plan.providerId} priority={imagePriority} size="sm" showEn={false} />
-            </span>
+            <ProviderLogo id={plan.providerId} size="sm" priority={imagePriority} className="size-6 rounded-md border border-slate-200 shadow-none" />
+            <span className="truncate text-sm font-semibold text-slate-800">{providerName(plan.providerId)}</span>
             {badge ? (
-              <span className="shrink-0 rounded-full bg-slate-900 px-1.5 py-0.5 text-[11px] font-medium text-white">{badge}</span>
-            ) : null}
-            {portFit ? (
-              <span className="shrink-0 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700">
-                {locale === "en" ? "Port-in" : "轉台適用"}
+              <span
+                className={cn(
+                  "shrink-0 rounded-md px-1.5 py-0.5 text-[11px] font-medium",
+                  badge.tone === "hot"
+                    ? "bg-slate-100 text-slate-600"
+                    : "border border-blue-100 bg-blue-50 text-blue-700",
+                )}
+              >
+                {badge.label}
               </span>
             ) : null}
           </div>
@@ -194,30 +165,58 @@ export function PlanCard({ plan, imagePriority = false }: { plan: Plan; imagePri
               aria-pressed={inCompare}
               onClick={() => toggleCompare(plan.id)}
               className={cn(
-                "inline-flex h-7 items-center rounded-full px-2 text-xs font-medium",
-                inCompare ? "bg-[#0F172A] text-white" : "border border-[#CBD5E1] bg-white text-[#334155]",
+                "inline-flex h-7 items-center rounded-lg border px-2.5 text-xs font-medium",
+                inCompare
+                  ? "border-blue-200 bg-blue-50 text-blue-700"
+                  : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50",
               )}
             >
               {inCompare ? (locale === "en" ? "✓ Added" : "✓ 已加入") : locale === "en" ? "+ Compare" : "+ 比較"}
             </button>
-            {plan.staffOffer ? null : <PlanShareButton plan={plan} iconOnly />}
-            <button
-              type="button"
-              aria-label={inSaved ? t("unsave") : t("save")}
-              aria-pressed={inSaved}
-              onClick={() => toggleSaved(plan.id)}
-              className="inline-flex size-7 items-center justify-center rounded-full text-slate-500 hover:text-slate-800"
-            >
-              <Bookmark className={cn("size-3.5", inSaved && "fill-slate-800 text-slate-800")} />
-            </button>
-            <Link
-              to="/spend"
-              search={{ usePlan: plan.id }}
-              aria-label={locale === "en" ? "Set as what I use now" : "設為我而家用緊"}
-              className="inline-flex size-7 items-center justify-center rounded-full text-slate-500 hover:text-slate-800"
-            >
-              <Replace className="size-3.5" aria-hidden="true" />
-            </Link>
+            <div className="relative" ref={menuRef}>
+              <button
+                type="button"
+                aria-expanded={menuOpen}
+                aria-haspopup="menu"
+                aria-label={locale === "en" ? "More" : "更多"}
+                onClick={() => setMenuOpen((open) => !open)}
+                className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              >
+                ⋯
+              </button>
+              {menuOpen ? (
+                <div role="menu" className="absolute right-0 z-20 mt-1 w-40 rounded-xl border border-slate-200 bg-white py-1 text-xs text-slate-700 shadow-lg">
+                  {plan.staffOffer ? null : (
+                    <PlanShareButton
+                      plan={plan}
+                      menuLabel={locale === "en" ? "Share this plan" : "分享呢個計劃"}
+                      className="h-9 w-full justify-start rounded-none border-0 bg-transparent px-3 text-xs font-medium text-slate-700 shadow-none hover:bg-slate-50"
+                    />
+                  )}
+                  <button
+                    type="button"
+                    role="menuitem"
+                    aria-pressed={inSaved}
+                    onClick={() => {
+                      toggleSaved(plan.id);
+                      setMenuOpen(false);
+                    }}
+                    className="flex h-9 w-full items-center px-3 text-left hover:bg-slate-50"
+                  >
+                    {inSaved ? (locale === "en" ? "✓ Saved" : "✓ 已收藏") : locale === "en" ? "Save plan" : "收藏計劃"}
+                  </button>
+                  <Link
+                    to="/spend"
+                    search={{ usePlan: plan.id }}
+                    role="menuitem"
+                    className="flex h-9 w-full items-center px-3 hover:bg-slate-50"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {locale === "en" ? "Set as what I use now" : "設為我而家用緊"}
+                  </Link>
+                </div>
+              ) : null}
+            </div>
           </div>
         </div>
 
@@ -225,7 +224,7 @@ export function PlanCard({ plan, imagePriority = false }: { plan: Plan; imagePri
           <OfferCountdown plan={plan} />
         </PartialBoundary>
 
-        <h3 className="mt-2 line-clamp-2 text-base font-bold leading-snug text-slate-900">
+        <h3 className="mt-2.5 line-clamp-2 text-[15px] font-bold leading-snug text-slate-900 sm:text-base">
           {plan.staffOffer ? (
             tx(plan.name)
           ) : (
@@ -243,28 +242,29 @@ export function PlanCard({ plan, imagePriority = false }: { plan: Plan; imagePri
           )}
         </h3>
 
-        <div className="my-2.5 flex items-baseline justify-between gap-2 rounded-xl bg-slate-50 p-3">
+        <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-100 pb-3">
           <p className="min-w-0">
-            <span className="text-3xl font-extrabold tabular-nums text-slate-900">{listedFee}</span>
-            <span className="text-xs text-slate-500">{t("perMonth", { n: plan.contractMonths })}</span>
+            <span className="mr-0.5 text-sm font-bold text-slate-900">HK$</span>
+            <span className="text-[28px] font-extrabold leading-none tracking-tight text-slate-900 tabular-nums sm:text-3xl">{feeAmount}</span>
+            <span className="ml-1 text-xs font-normal text-slate-500">{t("perMonth", { n: plan.contractMonths })}</span>
           </p>
           {showAvg ? (
-            <span className="shrink-0 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-700">
+            <span className="shrink-0 rounded-md border border-blue-200/70 bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700 tabular-nums">
               {locale === "en" ? `Avg ${formatFee(avg)}/mo` : `均價 ${formatFee(avg)}／月`}
             </span>
           ) : null}
         </div>
 
-        <ul className="mb-2 flex flex-wrap gap-1.5">
-          {face.map((line) => (
-            <li key={line} className="max-w-full rounded-md bg-slate-100 px-2 py-1 text-xs font-medium whitespace-nowrap text-slate-700">
-              {tx(line)}
+        <ul className="mt-3 mb-2 flex flex-wrap gap-1.5">
+          {face.map((chip) => (
+            <li key={chip.key} className="max-w-full rounded-md border border-slate-200/80 bg-slate-50 px-2 py-1 text-xs font-medium leading-tight whitespace-nowrap text-slate-700">
+              {chip.label}
             </li>
           ))}
         </ul>
 
         <details className="group">
-          <summary className="flex w-full cursor-pointer list-none items-center justify-between border-t border-slate-100 py-1.5 text-left text-xs text-slate-500 hover:text-slate-800 [&::-webkit-details-marker]:hidden">
+          <summary className="flex w-full cursor-pointer list-none items-center justify-between border-t border-slate-100 py-1.5 text-left text-xs font-medium text-slate-500 select-none hover:text-slate-800 [&::-webkit-details-marker]:hidden">
             <span>{locale === "en" ? "Details: prepay, cooling-off and terms" : "睇詳情：預繳、冷靜期及條款"}</span>
             <span aria-hidden="true">▾</span>
           </summary>
@@ -280,7 +280,6 @@ export function PlanCard({ plan, imagePriority = false }: { plan: Plan; imagePri
                 decoding="async"
               />
             ) : null}
-            <PlanBadges plan={plan} />
             {more.length ? (
               <ul className="list-disc space-y-1 pl-4">
                 {more.map((line) => (
@@ -325,11 +324,11 @@ export function PlanCard({ plan, imagePriority = false }: { plan: Plan; imagePri
       <div className="mt-auto pt-2">
         <QuoteLink plan={plan}
           variant="default"
-          className="flex h-11 w-full items-center justify-center gap-2 !rounded-xl !bg-[#16A34A] text-sm font-bold !text-white hover:!bg-[#15803D]"
+          className="mt-2 flex h-[42px] w-full items-center justify-center gap-2 !rounded-xl !bg-[#16A34A] text-sm font-semibold !text-white shadow-sm transition-all hover:!bg-[#15803D] active:scale-[0.99]"
         >
           {locale === "en" ? "WhatsApp this plan" : "WhatsApp 問呢個計劃"}
         </QuoteLink>
-        <p className="mt-1.5 text-center text-[11px] text-slate-500">{salesBadge(plan, locale === "en" ? "en" : "zh")}</p>
+        <p className="mt-1.5 text-center text-[11px] leading-tight text-slate-400">{salesBadge(plan, locale === "en" ? "en" : "zh")}</p>
       </div>
     </article>
   );
