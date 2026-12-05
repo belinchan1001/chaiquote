@@ -474,4 +474,14 @@ describe("plans filter return", () => {
       Object.defineProperty(globalThis, "sessionStorage", { configurable: true, value: previous });
     }
   });
+
+  it("keeps the homepage service sheet on the same /plans query builder", () => {
+    const service = readFileSync(join(here, "../components/service-search.tsx"), "utf8");
+    assert.match(service, /toPortInSearch\(\{/);
+    assert.match(service, /navigate\(\{ to: "\/plans", search, hash: "plan-list" \}\)/);
+    assert.match(service, /<FilterSheet/);
+    assert.match(service, /sheet/);
+    assert.match(service, /t\("intakeCta"\)/);
+    assert.doesNotMatch(service, /EsportsLineToggle|\bjelly\b|className="intake-sheet"/);
+  });
 });

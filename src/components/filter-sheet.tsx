@@ -41,26 +41,31 @@ export function FilterOptionButton({
 export function FilterSheet({
   open,
   locale,
-  activeCount,
-  saved,
-  matchCount,
+  activeCount = 0,
+  saved = false,
+  matchCount = 0,
   canReset,
   onClose,
   onToggleSaved,
   onReset,
   onConfirm,
+  presentation,
+  confirmClassName,
   children,
 }: {
   open: boolean;
   locale: "zh" | "en";
-  activeCount: number;
-  saved: boolean;
-  matchCount: number;
+  activeCount?: number;
+  saved?: boolean;
+  matchCount?: number;
   canReset: boolean;
   onClose: () => void;
-  onToggleSaved: () => void;
+  onToggleSaved?: () => void;
   onReset: () => void;
   onConfirm: () => void;
+  /** Homepage service popups keep their own title, subtitle, and CTA. */
+  presentation?: { title: string; subtitle?: string; confirmLabel: ReactNode };
+  confirmClassName?: string;
   children: ReactNode;
 }) {
   useEffect(() => {
@@ -93,42 +98,61 @@ export function FilterSheet({
           onClick={(event) => event.stopPropagation()}
         >
           <div className="mx-auto mt-2.5 mb-0.5 h-1 w-10 shrink-0 rounded-full bg-slate-200 md:hidden" />
-          <div className="flex h-[52px] shrink-0 items-center justify-between border-b border-slate-100 px-4 sm:px-5">
-            <div className="flex min-w-0 items-center">
-              <p id="filter-sheet-title" className="text-base font-bold text-slate-900">
-                {zh ? "篩選條件" : "Filters"}
-              </p>
-              {activeCount > 0 ? (
-                <span className="ml-2 rounded-md border border-blue-200/70 bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700 tabular-nums">
-                  {zh ? `已選 ${activeCount} 項` : `${activeCount} active`}
-                </span>
-              ) : null}
-            </div>
-            <div className="flex shrink-0 items-center">
-              <button
-                type="button"
-                aria-pressed={saved}
-                onClick={onToggleSaved}
-                className={cn(
-                  "inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-xs",
-                  saved
-                    ? "border-blue-200 bg-blue-50 font-semibold text-blue-700"
-                    : "border-slate-200 bg-white font-medium text-slate-600 hover:bg-slate-50",
-                )}
-              >
-                <span aria-hidden="true">♡</span>
-                {saved ? (zh ? "而家淨睇收藏" : "Showing saved") : zh ? "淨係睇收藏" : "Saved only"}
-              </button>
+          {presentation ? (
+            <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-100 bg-white px-4 pt-2.5 pb-3 sm:px-5">
+              <div className="min-w-0">
+                <p id="filter-sheet-title" className="text-base font-bold leading-snug text-slate-900">
+                  {presentation.title}
+                </p>
+                {presentation.subtitle ? <p className="mt-0.5 text-xs text-slate-500">{presentation.subtitle}</p> : null}
+              </div>
               <button
                 type="button"
                 aria-label={zh ? "關閉篩選" : "Close filters"}
                 onClick={onClose}
-                className="ml-1.5 flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
               >
                 ✕
               </button>
             </div>
-          </div>
+          ) : (
+            <div className="flex h-[52px] shrink-0 items-center justify-between border-b border-slate-100 px-4 sm:px-5">
+              <div className="flex min-w-0 items-center">
+                <p id="filter-sheet-title" className="text-base font-bold text-slate-900">
+                  {zh ? "篩選條件" : "Filters"}
+                </p>
+                {activeCount > 0 ? (
+                  <span className="ml-2 rounded-md border border-blue-200/70 bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700 tabular-nums">
+                    {zh ? `已選 ${activeCount} 項` : `${activeCount} active`}
+                  </span>
+                ) : null}
+              </div>
+              <div className="flex shrink-0 items-center">
+                <button
+                  type="button"
+                  aria-pressed={saved}
+                  onClick={onToggleSaved}
+                  className={cn(
+                    "inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-xs",
+                    saved
+                      ? "border-blue-200 bg-blue-50 font-semibold text-blue-700"
+                      : "border-slate-200 bg-white font-medium text-slate-600 hover:bg-slate-50",
+                  )}
+                >
+                  <span aria-hidden="true">♡</span>
+                  {saved ? (zh ? "而家淨睇收藏" : "Showing saved") : zh ? "淨係睇收藏" : "Saved only"}
+                </button>
+                <button
+                  type="button"
+                  aria-label={zh ? "關閉篩選" : "Close filters"}
+                  onClick={onClose}
+                  className="ml-1.5 flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+          )}
           <div className="flex-1 divide-y divide-slate-100 overflow-y-auto overscroll-contain scroll-pb-8 px-4 pt-1 pb-8 sm:px-5">{children}</div>
           <div className="flex shrink-0 items-center gap-3 border-t border-slate-100 bg-white px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-5">
             <button
@@ -141,10 +165,21 @@ export function FilterSheet({
             </button>
             <button
               type="button"
-              onClick={empty ? onReset : onConfirm}
-              className="flex h-11 flex-1 items-center justify-center rounded-xl bg-[#2563EB] text-sm font-semibold text-white shadow-sm transition-all tabular-nums hover:bg-[#1D4ED8] active:scale-[0.99]"
+              onClick={presentation || !empty ? onConfirm : onReset}
+              className={cn(
+                "flex h-11 flex-1 items-center justify-center rounded-xl bg-[#2563EB] text-sm font-semibold text-white shadow-sm transition-all tabular-nums hover:bg-[#1D4ED8] active:scale-[0.99]",
+                confirmClassName,
+              )}
             >
-              {empty ? (zh ? "無符合計劃（點擊重設）" : "No matching plans (reset)") : zh ? `睇 ${matchCount} 個計劃` : `Show ${matchCount} plans`}
+              {presentation
+                ? presentation.confirmLabel
+                : empty
+                  ? zh
+                    ? "無符合計劃（點擊重設）"
+                    : "No matching plans (reset)"
+                  : zh
+                    ? `睇 ${matchCount} 個計劃`
+                    : `Show ${matchCount} plans`}
             </button>
           </div>
         </div>
