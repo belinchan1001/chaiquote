@@ -207,13 +207,11 @@ describe("plan category hub", () => {
     assert.ok(at("categoryEntryPlan") < at('id="plans-estate"'));
     assert.ok(at('t("fromFee"') < at('id="plans-estate"'));
     assert.ok(at('id="plans-estate"') < at("data-scenario-chips"));
-    assert.ok(at("data-scenario-chips") < at('t("planType")'));
-    assert.ok(at('t("planType")') < at("<AiFilterEntry"));
-    assert.ok(at("<AiFilterEntry") < at("data-plan-more"));
-    assert.ok(at("data-plan-more") < at('t("moreFilters")'));
-    assert.ok(at('t("moreFilters")') < at('t("intakeCurrentBb")'));
-    assert.ok(at('t("intakeCurrentBb")') < at("<IntakeFields"));
+    assert.ok(at("data-scenario-chips") < at("<FilterSheet"));
+    assert.ok(at("<FilterSheet") < at('t("planType")'));
+    assert.ok(at('t("planType")') < at("<IntakeFields"));
     assert.ok(at("<IntakeFields") < at('t("foundPlans"'));
+    assert.doesNotMatch(plans, /AiFilterEntry|intakeAddressHint/);
     assert.ok(at('t("foundPlans"') < at("<PlanCard"));
     assert.ok(at("<PlanCard") < at('t("feeSummaryTitle")'));
     assert.ok(at('t("feeSummaryTitle")') < at("hubSummaryBullets(hubText)"));
@@ -241,7 +239,8 @@ describe("plan category hub", () => {
     assert.equal((plans.match(/<h1/g) ?? []).length, 1);
     assert.match(plans, /plansBroadbandHero\(locale, updated\)/);
     assert.match(plans, /broadbandHero \? broadbandHero\.h1 : categoryLabel\(search\.cat\)/);
-    assert.match(plans, /<AiFilterEntry/);
+    assert.match(plans, /<FilterSheet/);
+    assert.doesNotMatch(plans, /AiFilterEntry/);
     assert.match(card, /<QuoteLink plan=\{plan\}/);
     assert.doesNotMatch(plans, /<QuoteLink/);
     assert.match(card, /WhatsApp 問呢個計劃/);

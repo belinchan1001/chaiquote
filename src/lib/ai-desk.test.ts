@@ -300,8 +300,8 @@ describe("AI desk safety", () => {
 
     assert.match(home, /<SearchPanel \/>/);
     assert.match(search, /<AiFilterEntry className="pt-1" \/>/);
-    assert.match(plans, /<AiFilterEntry className="pt-1" \/>/);
-    assert.match(plans, /mt-3 space-y-4 rounded-lg border border-border bg-card/);
+    assert.match(plans, /<FilterSheet/);
+    assert.doesNotMatch(plans, /AiFilterEntry/);
     assert.match(header, /aria-label=\{t\("aiStaff"\)\}/);
     assert.doesNotMatch(header, /t\("aiStaffTiny"\)/);
     assert.match(root, /<DeferredWhatsApp \/>/);

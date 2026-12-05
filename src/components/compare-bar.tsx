@@ -28,7 +28,7 @@ export function CompareBar() {
       />
       <div
         className={cn(
-          "compare-dock fixed inset-x-0 bottom-0 z-40 overflow-hidden border-t border-border bg-card/95 px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-sm transition-transform duration-200 ease-out",
+          "compare-dock fixed inset-x-0 bottom-0 z-30 overflow-hidden border-t border-border bg-card/95 px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-sm transition-transform duration-200 ease-out",
           show ? "translate-y-0" : "pointer-events-none translate-y-full",
         )}
       >

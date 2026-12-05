@@ -3,15 +3,14 @@ import { useEffect, useRef, useState } from "react";
 import { Search } from "lucide-react";
 import { PlanCard } from "@/components/plan-card";
 import { PageBackButton } from "@/components/page-back";
-import { AiFilterEntry } from "@/components/ai-filter-entry";
-import { PartialBoundary } from "@/lib/lazy-island";
+import { FilterOptionButton, FilterSheet } from "@/components/filter-sheet";
+import { sheetHousingLabel } from "@/lib/filter-sheet-labels";
 import { LazyEstateSuggest as EstateSuggest } from "@/components/lazy-estate-suggest";
-import { HousingGuessNote, resolvedHousing } from "@/components/housing-guess";
-import { Chip, IntakeFields } from "@/components/intake-fields";
+import { resolvedHousing } from "@/components/housing-guess";
+import { IntakeFields } from "@/components/intake-fields";
 import { FilterLink, chipRowClass } from "@/components/filter-link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Select } from "@/components/ui/select";
 import { useDesk, useHydrateDesk } from "@/lib/desk";
 import { cn } from "@/lib/utils";
 import { useI18n, usePageTitle } from "@/lib/i18n";
@@ -682,110 +681,100 @@ function PlansPage() {
             </FilterLink>
           ))}
         </div>
-        <details className={moreOpen ? "order-5" : "hidden"} open={moreOpen} onToggle={(event) => setMoreOpen(event.currentTarget.open)}>
-          <summary className="sr-only">{locale === "en" ? "Filters" : "篩選"}</summary>
-          <div className="mt-3 space-y-4 rounded-lg border border-border bg-card p-3.5 shadow-[var(--shadow-home)]">
-            <fieldset>
-              <legend className="text-xs font-medium tracking-wider text-muted">{t("planType")}</legend>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {CATEGORY_OPTIONS.map((option) => (
-                  <FilterLink
-                    key={option.id}
-                    selected={search.cat === option.id}
-                    search={catPatch(search, option.id as Category)}
-                  >
-                    {t(CAT_KEYS[option.id as Category])}
-                  </FilterLink>
-                ))}
-              </div>
-            </fieldset>
-            <PartialBoundary>
-              <AiFilterEntry className="pt-1" />
-            </PartialBoundary>
-            <div data-plan-more className="space-y-4">
-              <p className="text-sm font-medium">{t("moreFilters")}</p>
-              <p className="text-xs text-muted">{search.cat === "mobile" ? t("intakeCurrentMobile") : t("intakeCurrentBb")}</p>
-              {showHousing ? <HousingGuessNote query={estateDraft} applied={search.housing} /> : null}
-              <p className="text-xs text-muted">
-                {search.cat === "business"
-                  ? t("intakeAddressOptionalHintBiz")
-                  : search.cat === "broadband"
-                    ? t("intakeAddressHint")
-                    : t("intakeAddressOptionalHint")}
-              </p>
-            <IntakeFields
-              cat={search.cat}
-              targetChoices={targetOptionsForPlans(
-                search.cat,
-                filterPlans({ ...search, provider: undefined, providers: undefined }, saved),
-              )}
-              housing={search.housing ?? ""}
-              onHousing={(id) => applyIntake({ housing: id })}
-              current={intake.current}
-              onCurrent={(id) => applyIntake({ current: id })}
-              targets={intake.targets}
-              onTargets={(ids) => applyIntake({ targets: ids })}
-              expiry={intake.expiry}
-              onExpiry={(id) => applyIntake({ expiry: id })}
-              fibreSpeed={intake.fibreSpeed}
-              onFibreSpeed={(id) => applyIntake({ fibreSpeed: id, esports: false })}
-              businessSpeed={intake.businessSpeed}
-              onBusinessSpeed={(id) => applyIntake({ businessSpeed: id })}
-              mobileNeed={intake.mobileNeed}
-              onMobileNeed={(id) => applyIntake({ mobileNeed: id })}
-              esports={intake.esports}
-              onEsports={(next) => applyIntake({ esports: next, fibreSpeed: next ? "2500" : "any" })}
-              extraHousing={
-                search.cat === "broadband" ? (
-                  <Chip selected={!!search.intake} onSelect={() => patch({ intake: search.intake ? undefined : true })}>
-                    {t("estatesNewIntakeTag")}
-                  </Chip>
-                ) : null
-              }
-            />
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              <label className="block text-xs text-muted">
-                {t("sort")}
-                <Select
-                  className="mt-1"
-                  value={search.sort ?? "fee"}
-                  onChange={(e) => patch({ sort: e.target.value as PlansSearch["sort"] })}
-                >
-                  <option value="fee">{t("sortFee")}</option>
-                  <option value="avg">{t("sortAvg")}</option>
-                  {search.cat !== "mobile" ? <option value="speed">{t("sortSpeed")}</option> : null}
-                  {search.cat === "mobile" || search.cat === "home5g" ? (
-                    <option value="data">{t("sortData")}</option>
-                  ) : null}
-                </Select>
-              </label>
-              <label className="block text-xs text-muted">
-                {t("searchPlan")}
-                <Input
-                  className="mt-1"
-                  value={qDraft}
-                  placeholder={t("searchPlanPh")}
-                  onChange={(e) => setQDraft(e.target.value)}
-                />
-              </label>
-              <div className="flex items-end gap-2">
-                <Link
-                  to="/plans"
-                  search={compactSearch({ ...search, saved: search.saved ? undefined : true })}
-                  resetScroll={false}
-                  className={
-                    search.saved
-                      ? "inline-flex h-11 flex-1 items-center justify-center rounded-md bg-accent px-4 text-sm font-medium text-accent-foreground"
-                      : "inline-flex h-11 flex-1 items-center justify-center rounded-md border border-border bg-card px-4 text-sm font-medium"
-                  }
-                >
-                  {search.saved ? t("savedNow") : t("savedOnly")}
-                </Link>
-              </div>
+        <FilterSheet
+          open={moreOpen}
+          locale={locale === "en" ? "en" : "zh"}
+          activeCount={drawerCount}
+          saved={Boolean(search.saved)}
+          matchCount={rows.length}
+          canReset={drawerCount > 0 || scenarioOn || Boolean(search.estate)}
+          onClose={() => setMoreOpen(false)}
+          onToggleSaved={() => patch({ saved: search.saved ? undefined : true })}
+          onReset={() => {
+            void navigate({ to: "/plans", search: compactSearch({ cat: search.cat, from: search.from, lang: search.lang }), resetScroll: false });
+          }}
+          onConfirm={() => setMoreOpen(false)}
+        >
+          <div className="py-3.5">
+            <div className="mb-2.5 flex items-center justify-between">
+              <p className="text-xs font-semibold text-slate-600">{t("planType")}</p>
             </div>
+            <div className="flex flex-wrap gap-2">
+              {CATEGORY_OPTIONS.map((option) => (
+                <FilterOptionButton
+                  key={option.id}
+                  selected={search.cat === option.id}
+                  onSelect={() => {
+                    void navigate({ to: "/plans", search: catPatch(search, option.id as Category), resetScroll: false });
+                  }}
+                >
+                  {t(CAT_KEYS[option.id as Category])}
+                </FilterOptionButton>
+              ))}
             </div>
           </div>
-        </details>
+          {showHousing ? (
+            <div className="py-3.5">
+              <div className="mb-2.5 flex items-center justify-between">
+                <p className="text-xs font-semibold text-slate-600">{locale === "en" ? "Housing type" : "樓宇類型"}</p>
+              </div>
+              <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+                <FilterOptionButton
+                  selected={!scenarioOn}
+                  onSelect={() => {
+                    void navigate({ to: "/plans", search: allSearch, resetScroll: false });
+                  }}
+                >
+                  {sheetHousingLabel("all", locale === "en" ? "en" : "zh")}
+                </FilterOptionButton>
+                {scenarioChips
+                  .filter((chip) => chip.key !== "esports" && chip.key !== "cheap")
+                  .map((chip) => (
+                    <FilterOptionButton
+                      key={chip.key}
+                      selected={chip.selected}
+                      onSelect={() => {
+                        void navigate({ to: "/plans", search: chip.search, resetScroll: false });
+                      }}
+                    >
+                      {sheetHousingLabel(chip.key, locale === "en" ? "en" : "zh")}
+                    </FilterOptionButton>
+                  ))}
+              </div>
+            </div>
+          ) : null}
+          <IntakeFields
+            sheet
+            omitHousing
+            cat={search.cat}
+            targetChoices={targetOptionsForPlans(
+              search.cat,
+              filterPlans({ ...search, provider: undefined, providers: undefined }, saved),
+            )}
+            housing={search.housing ?? ""}
+            onHousing={(id) => applyIntake({ housing: id })}
+            current={intake.current}
+            onCurrent={(id) => applyIntake({ current: id })}
+            targets={intake.targets}
+            onTargets={(ids) => applyIntake({ targets: ids })}
+            expiry={intake.expiry}
+            onExpiry={(id) => applyIntake({ expiry: id })}
+            fibreSpeed={intake.fibreSpeed}
+            onFibreSpeed={(id) => applyIntake({ fibreSpeed: id, esports: false })}
+            businessSpeed={intake.businessSpeed}
+            onBusinessSpeed={(id) => applyIntake({ businessSpeed: id })}
+            mobileNeed={intake.mobileNeed}
+            onMobileNeed={(id) => applyIntake({ mobileNeed: id })}
+            esports={intake.esports}
+            onEsports={(next) => applyIntake({ esports: next, fibreSpeed: next ? "2500" : "any" })}
+          />
+          <div className="py-3.5">
+            <label className="block text-xs font-semibold text-slate-600">
+              {t("searchPlan")}
+              <Input className="mt-2.5" value={qDraft} placeholder={t("searchPlanPh")} onChange={(e) => setQDraft(e.target.value)} />
+            </label>
+          </div>
+        </FilterSheet>
         <div className="flex h-9 items-center justify-between gap-2">
           <p className="min-w-0 truncate text-sm text-slate-600" aria-live="polite">
             {t("foundPlans", { n: rows.length })}
@@ -794,14 +783,16 @@ function PlansPage() {
             <button
               type="button"
               className={cn(
-                "inline-flex h-9 items-center gap-1.5 rounded-lg border bg-white px-3 text-xs font-medium text-slate-700",
-                drawerCount > 0 ? "border-[#2563EB]" : "border-slate-200",
+                "inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs",
+                drawerCount > 0
+                  ? "border-blue-200 bg-blue-50 font-semibold text-blue-700"
+                  : "border-slate-200 bg-white font-medium text-slate-700",
               )}
               aria-expanded={moreOpen}
+              data-open-filters=""
               data-filters-active={moreFiltersActive ? "1" : undefined}
               onClick={() => setMoreOpen((open) => !open)}
             >
-              {drawerCount > 0 ? <span className="size-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" /> : null}
               {filterButtonLabel}
             </button>
             <label className="relative inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700">
