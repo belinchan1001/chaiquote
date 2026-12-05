@@ -9,36 +9,21 @@ function parts(ms: number) {
   const h = Math.floor(total / 3600) % 24;
   const d = Math.floor(total / 86400);
   const pad = (n: number) => String(n).padStart(2, "0");
-  return { d: pad(d), h: pad(h), m: pad(m), s: pad(s) };
+  return { d, h: pad(h), m: pad(m), s: pad(s) };
 }
 
 const COPY = {
   zh: {
     ended: "快閃已完結",
     units: ["日", "時", "分", "秒"] as const,
+    left: "剩餘",
   },
   en: {
     ended: "Flash offer ended",
     units: ["days", "hrs", "min", "sec"] as const,
+    left: "left",
   },
 };
-
-function Digit({ value, label }: { value: string; label: string }) {
-  return (
-    <div className="min-w-0 flex-1 text-center">
-      <p className="digital-clock-digit">{value}</p>
-      <p className="digital-clock-unit">{label}</p>
-    </div>
-  );
-}
-
-function Colon() {
-  return (
-    <span className="digital-clock-colon" aria-hidden="true">
-      :
-    </span>
-  );
-}
 
 export function OfferCountdown({ plan }: { plan: Plan }) {
   const { locale } = useI18n();
@@ -62,27 +47,22 @@ export function OfferCountdown({ plan }: { plan: Plan }) {
       : flashBookByLabel(plan.offerEndsAt, locale === "en" ? "en" : "zh");
   const live = ms > 0;
   const clock = parts(ms);
-  const values = [clock.d, clock.h, clock.m, clock.s];
+  const remain =
+    locale === "en"
+      ? `${copy.left} ${clock.d}${copy.units[0]} ${clock.h}:${clock.m}:${clock.s}`
+      : `${copy.left} ${clock.d}日 ${clock.h}:${clock.m}:${clock.s}`;
   const aria = live
-    ? `${bookBy} ${values.map((value, i) => `${value} ${copy.units[i]}`).join(" ")}`
-    : copy.ended;
+    ? `${bookBy} ${clock.d} ${copy.units[0]} ${clock.h} ${copy.units[1]} ${clock.m} ${copy.units[2]} ${clock.s} ${copy.units[3]}`
+    : `${bookBy} ${copy.ended}`;
 
   return (
-    <div className="digital-clock mt-3" role="timer" aria-live="polite" aria-label={aria}>
-      <p className="digital-clock-caption">{bookBy}</p>
-      {live ? (
-        <div className="mt-2 flex items-start justify-center">
-          <Digit value={clock.d} label={copy.units[0]} />
-          <Colon />
-          <Digit value={clock.h} label={copy.units[1]} />
-          <Colon />
-          <Digit value={clock.m} label={copy.units[2]} />
-          <Colon />
-          <Digit value={clock.s} label={copy.units[3]} />
-        </div>
-      ) : (
-        <p className="digital-clock-ended">{copy.ended}</p>
-      )}
-    </div>
+    <p
+      className="mt-2 flex h-7 items-center truncate rounded-md border border-[#FDE68A] bg-[#FEF3C7] px-2.5 text-xs font-medium text-[#92400E]"
+      role="timer"
+      aria-live="polite"
+      aria-label={aria}
+    >
+      <span className="truncate">⏰ {bookBy} · {live ? remain : copy.ended}</span>
+    </p>
   );
 }

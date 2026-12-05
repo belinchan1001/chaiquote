@@ -66,6 +66,7 @@ export function EstateSuggest({
   skipBlockStep = false,
   presentHits,
   subtitleFor,
+  inputClassName,
 }: {
   id: string;
   value: string;
@@ -73,6 +74,7 @@ export function EstateSuggest({
   onSelect?: (hit: AddressHit) => void;
   placeholder?: string;
   name?: string;
+  inputClassName?: string;
   /** Estate-name and street picks call onSelect immediately. A building row still selects that building. */
   skipBlockStep?: boolean;
   /** Optional display pass. The estate index uses it to show a parent estate for a hidden block. */
@@ -331,6 +333,7 @@ export function EstateSuggest({
         aria-autocomplete="list"
         value={value}
         placeholder={placeholder ?? t("estatePlaceholder")}
+        className={inputClassName}
         onChange={(e) => {
           clearBlockFlow();
           onChange(e.target.value);

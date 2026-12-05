@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import { Search } from "lucide-react";
 import { PlanCard } from "@/components/plan-card";
 import { PageBackButton } from "@/components/page-back";
 import { AiFilterEntry } from "@/components/ai-filter-entry";
@@ -57,6 +58,12 @@ import {
 import type { MessageKey } from "@/lib/messages";
 
 const PAGE_SIZE = 12;
+
+function quickPill(selected: boolean) {
+  return selected
+    ? "h-8 shrink-0 border border-[#0F172A] bg-[#0F172A] px-2.5 text-xs font-medium text-white shadow-none hover:bg-[#0F172A]"
+    : "h-8 shrink-0 border border-[#CBD5E1] bg-white px-2.5 text-xs font-medium text-[#334155] shadow-none hover:bg-white";
+}
 
 function PlansLeadCopy({ lead }: { lead: string }) {
   const parts = plansBroadbandLeadParts(lead);
@@ -144,7 +151,7 @@ function PlansPage() {
       (search.cat === "business" && search.minSpeed) ||
       (search.cat === "mobile" && search.need),
   );
-  const [moreOpen, setMoreOpen] = useState(moreFiltersActive);
+  const [moreOpen, setMoreOpen] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const replayKey = planListReplayKey(search);
   const prevReplayKey = useRef(replayKey);
@@ -169,10 +176,6 @@ function PlansPage() {
   useEffect(() => {
     setQDraft(search.q ?? "");
   }, [search.q]);
-
-  useEffect(() => {
-    if (moreFiltersActive) setMoreOpen(true);
-  }, [moreFiltersActive]);
 
   useEffect(() => {
     const picked = (preferredKey ? preferredKey.split(",") : []) as ProviderId[];
@@ -437,7 +440,7 @@ function PlansPage() {
       const selected = Boolean(search.esports);
       scenarioChips.push({
         key: "esports",
-        label: t("shortcutGaming"),
+        label: "2500M+",
         selected,
         search: scenarioSearch(
           selected
@@ -574,34 +577,64 @@ function PlansPage() {
             : "";
 
   const catalogueFromFee = entry ? t("fromFee", { fee: formatFee(entry.monthlyFee) }) : null;
+  const scenarioOn = scenarioChips.some((chip) => chip.selected);
+  const clearScenario: Partial<PlansSearch> =
+    search.cat === "broadband"
+      ? { housing: undefined, intake: undefined, esports: undefined, minSpeed: search.esports ? undefined : search.minSpeed }
+      : search.cat === "home5g"
+        ? { housing: undefined, maxFee: undefined }
+        : search.cat === "mobile"
+          ? { generation: undefined, portIn: undefined, gba: undefined, need: undefined }
+          : { speed: undefined };
+  const allSearch = compactSearch({ ...search, ...clearScenario });
+  const drawerCount =
+    Number(Boolean(search.exclude)) +
+    preferred.length +
+    Number(Boolean(search.expiry)) +
+    Number(Boolean(search.q)) +
+    Number(Boolean(search.saved)) +
+    Number(Boolean(search.sort && search.sort !== "fee")) +
+    Number(search.cat === "broadband" && Boolean(search.minSpeed) && !search.esports) +
+    Number(search.cat === "business" && Boolean(search.minSpeed)) +
+    Number(search.cat === "mobile" && Boolean(search.need));
+  const visibleActive = active.filter((chip) => {
+    if (chip.key === "housing" && (search.cat === "broadband" || search.cat === "home5g")) return false;
+    if (scenarioChips.some((item) => item.key === chip.key)) return false;
+    if (chip.key === "minSpeed" || chip.key === "gen") return false;
+    if (chip.key === "speed" && search.cat === "business") return false;
+    if (chip.key === "fee" && search.cat === "home5g" && search.maxFee === 120) return false;
+    return true;
+  });
+  const filterButtonLabel =
+    locale === "en"
+      ? `Filters${drawerCount ? ` (${drawerCount})` : ""}`
+      : `篩選／現用台${drawerCount ? ` (${drawerCount})` : ""}`;
 
   return (
-    <div className="plans-layout mx-auto max-w-6xl px-4 py-4 sm:py-6">
+    <div className="plans-layout mx-auto max-w-6xl px-3 pb-6 sm:px-4 sm:py-6">
       <JsonLd data={categoryJsonLd(search.cat)} />
       <PageBackButton />
-      <p className="text-xs font-medium tracking-wider text-accent">{t("filterPlans")}</p>
-      <div className="mt-2">
-        <h1 className="text-title font-semibold">{broadbandHero ? broadbandHero.h1 : categoryLabel(search.cat)}</h1>
-        {broadbandHero ? null : (
-          <p className="mt-1 text-sm text-muted">
-            {catalogueFromFee ? (
-              <>
-                <span className="font-medium tabular-nums text-fg">{catalogueFromFee}</span>
-                <span aria-hidden="true"> · </span>
-              </>
-            ) : null}
-            <span className="text-xs text-subtle">{t("dataUpdated", { date: updated })}</span>
-          </p>
-        )}
+      <div className="flex h-7 items-center justify-between gap-2">
+        <h1 className="min-w-0 truncate text-lg font-bold leading-none text-slate-900">
+          {broadbandHero ? broadbandHero.h1 : categoryLabel(search.cat)}
+        </h1>
+        <p className="shrink-0 text-[11px] leading-none text-slate-500">
+          {catalogueFromFee ? <span className="tabular-nums">{catalogueFromFee}</span> : null}
+          {catalogueFromFee ? " · " : null}
+          {locale === "en" ? `Updated ${updated}` : `更新 ${updated}`}
+          <span className="sr-only">{t("dataUpdated", { date: updated })}</span>
+        </p>
       </div>
 
-      <div className="mt-3 space-y-4 rounded-lg border border-border bg-card p-3.5 shadow-[var(--shadow-home)] sm:p-5">
-        <div className="space-y-2">
-          <label htmlFor="plans-estate" className="text-xs font-medium tracking-wider text-muted">
-            {search.cat === "broadband" ? t("estateLabel") : t("intakeAddressOptional")}
-          </label>
+      <div className="plans-controls flex flex-col gap-px">
+        <label htmlFor="plans-estate" className="sr-only">
+          {search.cat === "broadband" ? t("estateLabel") : t("intakeAddressOptional")}
+        </label>
+        <div className="relative h-11">
+          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
           <EstateSuggest
             id="plans-estate"
+            inputClassName="h-11 rounded-xl border border-slate-200 bg-white pl-9 shadow-none"
             value={estateDraft}
             onChange={setEstateDraft}
             onSelect={(item) => {
@@ -619,60 +652,48 @@ function PlansPage() {
               });
             }}
           />
-          {showHousing ? <HousingGuessNote query={estateDraft} applied={search.housing} /> : null}
-          <p className="text-xs text-muted">
-            {search.cat === "business"
-              ? t("intakeAddressOptionalHintBiz")
-              : search.cat === "broadband"
-                ? t("intakeAddressHint")
-                : t("intakeAddressOptionalHint")}
-          </p>
         </div>
-        <fieldset>
-          <legend className="text-xs font-medium tracking-wider text-muted">{t("wantWhat")}</legend>
-          <div className={chipRowClass} data-scenario-chips>
-            {scenarioChips.map((chip) => (
-              <FilterLink key={chip.key} selected={chip.selected} search={chip.search}>
-                {chip.label}
-              </FilterLink>
-            ))}
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend className="text-xs font-medium tracking-wider text-muted">{t("planType")}</legend>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {CATEGORY_OPTIONS.map((option) => (
-              <FilterLink
-                key={option.id}
-                selected={search.cat === option.id}
-                search={catPatch(search, option.id as Category)}
-              >
-                {t(CAT_KEYS[option.id as Category])}
-              </FilterLink>
-            ))}
-          </div>
-        </fieldset>
-        <PartialBoundary>
-          <AiFilterEntry className="pt-1" />
-        </PartialBoundary>
-        <details
-          className="group"
-          data-plan-more
-          open={moreOpen}
-          onToggle={(event) => setMoreOpen(event.currentTarget.open)}
-        >
-          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-left text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg">
-            <span className="min-w-0">
-              <span>{t("moreFilters")}</span>
-              <span className="mt-0.5 block text-xs font-normal text-muted sm:mt-0 sm:ml-2 sm:inline">
-                {search.cat === "mobile" ? t("intakeCurrentMobile") : t("intakeCurrentBb")}
-              </span>
-            </span>
-            <span className="text-muted transition-transform duration-150 group-open:rotate-45" aria-hidden="true">
-              +
-            </span>
-          </summary>
-          <div className="mt-3 space-y-4">
+        <div className="no-scrollbar -mx-3 flex h-[38px] items-center gap-1.5 overflow-x-auto px-3 whitespace-nowrap" data-scenario-chips>
+          <FilterLink selected={!scenarioOn} search={allSearch} className={quickPill(!scenarioOn)}>
+            {locale === "en" ? "All" : "全部"}
+          </FilterLink>
+          {scenarioChips.map((chip) => (
+            <FilterLink key={chip.key} selected={chip.selected} search={chip.search} className={quickPill(chip.selected)}>
+              {chip.label}
+            </FilterLink>
+          ))}
+        </div>
+        <details className={moreOpen ? "order-5" : "hidden"} open={moreOpen} onToggle={(event) => setMoreOpen(event.currentTarget.open)}>
+          <summary className="sr-only">{locale === "en" ? "Filters" : "篩選"}</summary>
+          <div className="mt-3 space-y-4 rounded-lg border border-border bg-card p-3.5 shadow-[var(--shadow-home)]">
+            <fieldset>
+              <legend className="text-xs font-medium tracking-wider text-muted">{t("planType")}</legend>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {CATEGORY_OPTIONS.map((option) => (
+                  <FilterLink
+                    key={option.id}
+                    selected={search.cat === option.id}
+                    search={catPatch(search, option.id as Category)}
+                  >
+                    {t(CAT_KEYS[option.id as Category])}
+                  </FilterLink>
+                ))}
+              </div>
+            </fieldset>
+            <PartialBoundary>
+              <AiFilterEntry className="pt-1" />
+            </PartialBoundary>
+            <div data-plan-more className="space-y-4">
+              <p className="text-sm font-medium">{t("moreFilters")}</p>
+              <p className="text-xs text-muted">{search.cat === "mobile" ? t("intakeCurrentMobile") : t("intakeCurrentBb")}</p>
+              {showHousing ? <HousingGuessNote query={estateDraft} applied={search.housing} /> : null}
+              <p className="text-xs text-muted">
+                {search.cat === "business"
+                  ? t("intakeAddressOptionalHintBiz")
+                  : search.cat === "broadband"
+                    ? t("intakeAddressHint")
+                    : t("intakeAddressOptionalHint")}
+              </p>
             <IntakeFields
               cat={search.cat}
               targetChoices={targetOptionsForPlans(
@@ -743,8 +764,45 @@ function PlansPage() {
                 </Link>
               </div>
             </div>
+            </div>
           </div>
         </details>
+        <div className="flex h-10 items-center justify-between gap-2">
+          <p className="min-w-0 truncate text-sm text-slate-600" aria-live="polite">
+            {t("foundPlans", { n: rows.length })}
+          </p>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              className="inline-flex h-8 items-center gap-1 rounded-full border border-[#CBD5E1] bg-white px-2.5 text-xs font-medium text-[#334155]"
+              aria-expanded={moreOpen}
+              data-filters-active={moreFiltersActive ? "1" : undefined}
+              onClick={() => setMoreOpen((open) => !open)}
+            >
+              <span aria-hidden="true">⚙️</span>
+              {filterButtonLabel}
+            </button>
+            <label className="relative inline-flex h-8 items-center gap-1 rounded-full border border-[#CBD5E1] bg-white px-2.5 text-xs font-medium text-[#334155]">
+              <span aria-hidden="true">⇅ {locale === "en" ? "Sort" : "排序"} ▾</span>
+              <select
+                className="absolute inset-0 cursor-pointer opacity-0"
+                value={search.sort ?? "fee"}
+                aria-label={t("sort")}
+                onChange={(e) => patch({ sort: e.target.value as PlansSearch["sort"] })}
+              >
+                <option value="fee">{t("sortFee")}</option>
+                <option value="avg">{t("sortAvg")}</option>
+                {search.cat !== "mobile" ? <option value="speed">{t("sortSpeed")}</option> : null}
+                {search.cat === "mobile" || search.cat === "home5g" ? <option value="data">{t("sortData")}</option> : null}
+              </select>
+            </label>
+          </div>
+        </div>
+        <p data-control-notice className="rounded-lg bg-slate-100 px-3 py-1.5 text-[11px] leading-tight text-slate-500">
+          {locale === "en"
+            ? "ⓘ Listed fees and averages are a reference only. Coverage, installation and terms are confirmed by the carrier."
+            : "ⓘ 所列牌面及均價僅供參考，實際覆蓋、安裝及條款以電訊商確認為準"}
+        </p>
       </div>
 
       <div className="plan-results">
@@ -761,9 +819,9 @@ function PlansPage() {
         </p>
       ) : null}
 
-      {active.length ? (
+      {visibleActive.length ? (
         <div className={chipRowClass}>
-          {active.map((chip) => (
+          {visibleActive.map((chip) => (
             <FilterLink key={chip.key} selected={false} search={chip.search}>
               {chip.label}
               <span className="ml-1 text-subtle">×</span>
@@ -819,12 +877,7 @@ function PlansPage() {
         <p className="mt-4 rounded-lg bg-surface px-4 py-3 text-sm text-muted">{t("plansFlashNote")}</p>
       ) : null}
 
-      <p className="mt-4 text-sm text-muted" aria-live="polite">
-        {t("foundPlans", { n: rows.length })}
-        {showCoverageCheck ? (
-          <span className="mt-1 block text-xs text-subtle">{t("coverageCheck")}</span>
-        ) : null}
-      </p>
+      {showCoverageCheck ? <p className="mt-2 text-xs text-subtle">{t("coverageCheck")}</p> : null}
 
       {rows.length === 0 ? (
         <div id="plan-list" className="mt-4 scroll-mt-24 rounded-xl bg-card px-6 py-16 text-center shadow-[var(--shadow-border)]">
@@ -846,8 +899,9 @@ function PlansPage() {
             ref={listRef}
             className={
               (listEntering
-                ? "plan-list plan-list-enter mt-4 scroll-mt-24 grid gap-4 md:grid-cols-2"
-                : "plan-list mt-4 scroll-mt-24 grid gap-4 md:grid-cols-2") + (search.esports ? " plan-list-esports" : "")
+                ? "plan-list plan-list-enter mt-2 scroll-mt-24 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
+                : "plan-list mt-2 scroll-mt-24 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3") +
+              (search.esports ? " plan-list-esports" : "")
             }
           >
             {shown.map((plan, index) => (

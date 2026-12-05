@@ -1,12 +1,10 @@
 import { useEffect, useRef } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Bookmark, Check, GitCompareArrows } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Bookmark, Replace } from "lucide-react";
 import { PlanBadges } from "@/components/plan-badges";
 import { OfferCountdown } from "@/components/offer-countdown";
 import { PartialBoundary } from "@/lib/lazy-island";
 import { CertifiedStaffNote } from "@/components/certified-staff-note";
-import { LogoMark } from "@/components/logo";
 import { ProviderMark } from "@/components/provider-mark";
 import { PlanShareButton } from "@/components/plan-share-button";
 import { QuoteLink } from "@/components/quote-link";
@@ -21,21 +19,23 @@ import {
   formatFee,
   formatInstall,
   formatPrepaidShort,
-  hasCertifiedStaff,
   isNetvigatorVillage,
   planPerks,
-  type Category,
   type Plan,
+  type ProviderId,
 } from "@/lib/plans";
 import { parseEstateParam, parseHousingParam } from "@/lib/related-plans";
-import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const SERVICE_TONE: Record<Category, string> = {
-  broadband: "bg-[#EFF6FF] text-[#1D4ED8]",
-  home5g: "bg-[#FAF5FF] text-[#7E22CE]",
-  mobile: "bg-[#F0FDF4] text-[#15803D]",
-  business: "bg-[#FFF7ED] text-[#C2410C]",
+const CARRIER_EDGE: Record<ProviderId, string> = {
+  hkbn: "border-l-[#0077C8]",
+  netvigator: "border-l-[#F59E0B]",
+  csl: "border-l-[#F59E0B]",
+  cmhk: "border-l-[#0284C7]",
+  hgc: "border-l-[#DC2626]",
+  icable: "border-l-[#BE123C]",
+  smartone: "border-l-[#EF4444]",
+  three: "border-l-[#EA580C]",
 };
 
 function cardSpecLines(plan: Plan) {
@@ -63,6 +63,33 @@ function cardSpecLines(plan: Plan) {
   });
 }
 
+function faceBadge(plan: Plan, locale: "zh" | "en") {
+  if (plan.quotePick) return locale === "en" ? "👍 Pick" : "👍 推介";
+  if (plan.newIntakeOffer) return locale === "en" ? "New move-in" : "新入伙";
+  if (plan.hot) return locale === "en" ? "Popular" : "熱門";
+  if (plan.latestOffer) return locale === "en" ? "Latest" : "最新";
+  if (plan.providerId === "three" && plan.category === "home5g") {
+    return locale === "en" ? "On-site test" : "專人上門測試";
+  }
+  return "";
+}
+
+function salesBadge(plan: Plan, locale: "zh" | "en") {
+  if (plan.providerId === "hkbn") {
+    return locale === "en"
+      ? "✓ Verified HKBN authorised sales line · not official support"
+      : "✓ 已核實香港寬頻授權銷售專線回覆 · 非官方客服";
+  }
+  if (plan.providerId === "netvigator" || plan.providerId === "csl") {
+    return locale === "en"
+      ? "✓ Verified HKT authorised sales line · not official support"
+      : "✓ 已核實 HKT 授權銷售專線回覆 · 非官方客服";
+  }
+  return locale === "en"
+    ? "✓ Free address-coverage check · not official support"
+    : "✓ 免費查核地址覆蓋 · 非官方客服";
+}
+
 export function PlanCard({ plan, imagePriority = false }: { plan: Plan; imagePriority?: boolean }) {
   const shineRef = useRef<HTMLElement>(null);
   const compare = useDesk((s) => s.compare);
@@ -73,7 +100,7 @@ export function PlanCard({ plan, imagePriority = false }: { plan: Plan; imagePri
   const inSaved = saved.includes(plan.id);
   const avg = averageFee(plan);
   const headline = cardHeadlineFee(plan);
-  const { t, tx, categoryLabel, locale } = useI18n();
+  const { t, tx, locale } = useI18n();
   const housing = useRouterState({
     select: (s) => {
       try {
@@ -102,6 +129,15 @@ export function PlanCard({ plan, imagePriority = false }: { plan: Plan; imagePri
       }
     },
   });
+  const currentCarrier = useRouterState({
+    select: (s) => {
+      try {
+        return new URL(s.location.href, "https://quote.local").searchParams.get("exclude") ?? "";
+      } catch {
+        return "";
+      }
+    },
+  });
 
   useEffect(() => {
     if (!plan.quotePick) return;
@@ -111,184 +147,185 @@ export function PlanCard({ plan, imagePriority = false }: { plan: Plan; imagePri
   }, [plan.quotePick, plan.id]);
 
   const specs = cardSpecLines(plan);
-  const face = specs.slice(0, 3);
-  const more = specs.slice(3);
+  const face = specs.slice(0, 4);
+  const more = specs.slice(4);
   const terms = limitDisplayLines(tx(plan.limits ?? ""));
   const notes = [plan.prepaid ? formatPrepaidShort(plan.prepaid) : "", plan.fupNote ?? "", isNetvigatorVillage(plan) ? t("villageFeeNote") : ""].filter(Boolean);
+  const badge = faceBadge(plan, locale === "en" ? "en" : "zh");
+  const showAvg = avg !== plan.monthlyFee;
+  const portFit = Boolean(currentCarrier) && currentCarrier !== plan.providerId;
+  const listedFee = formatFee(plan.monthlyFee);
 
   return (
     <article
       ref={shineRef}
+      data-plan-card
       className={cn(
-        "relative flex min-h-[320px] flex-col rounded-2xl border border-[#E5E7EB] bg-white p-5 pb-12 transition-[box-shadow,border-color] duration-150 hover:border-[#0F62FE] hover:shadow-md",
+        "relative flex h-full flex-col justify-between rounded-2xl border border-l-4 border-slate-200 bg-white p-4 shadow-sm",
+        CARRIER_EDGE[plan.providerId],
         esportsGlow && "plan-card-esports",
         plan.quotePick && "plan-card-shine",
       )}
     >
       {plan.quotePick ? <span className="foil" aria-hidden="true" /> : null}
-      {plan.adImageUrl ? (
-        <img
-          src={plan.adImageUrl}
-          alt=""
-          width={800}
-          height={224}
-          sizes="(max-width: 767px) 400px, 800px"
-          className="mb-3 h-28 w-full rounded-lg object-cover"
-          loading={imagePriority ? "eager" : "lazy"}
-          fetchPriority={imagePriority ? "high" : "auto"}
-          decoding="async"
-        />
-      ) : null}
-      <div className="flex items-start justify-between gap-3">
-        <ProviderMark id={plan.providerId} priority={imagePriority} />
-        <button
-          type="button"
-          aria-label={inSaved ? t("unsave") : t("save")}
-          aria-pressed={inSaved}
-          onClick={() => toggleSaved(plan.id)}
-          className="relative flex size-11 shrink-0 items-center justify-center text-muted transition-[color] duration-150 hover:text-fg"
-        >
-          <Bookmark className={cn("size-4", inSaved && "fill-fg text-fg")} />
-        </button>
-      </div>
+      <div>
+        <div className="flex items-start justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-1.5">
+            <span className="min-w-0 [&_.font-medium]:text-sm [&_.font-medium]:font-semibold">
+              <ProviderMark id={plan.providerId} priority={imagePriority} size="sm" showEn={false} />
+            </span>
+            {badge ? (
+              <span className="shrink-0 rounded-full bg-slate-900 px-1.5 py-0.5 text-[11px] font-medium text-white">{badge}</span>
+            ) : null}
+            {portFit ? (
+              <span className="shrink-0 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700">
+                {locale === "en" ? "Port-in" : "轉台適用"}
+              </span>
+            ) : null}
+          </div>
+          <div className="flex shrink-0 items-center gap-1">
+            <button
+              type="button"
+              aria-pressed={inCompare}
+              onClick={() => toggleCompare(plan.id)}
+              className={cn(
+                "inline-flex h-7 items-center rounded-full px-2 text-xs font-medium",
+                inCompare ? "bg-[#0F172A] text-white" : "border border-[#CBD5E1] bg-white text-[#334155]",
+              )}
+            >
+              {inCompare ? (locale === "en" ? "✓ Added" : "✓ 已加入") : locale === "en" ? "+ Compare" : "+ 比較"}
+            </button>
+            {plan.staffOffer ? null : <PlanShareButton plan={plan} iconOnly />}
+            <button
+              type="button"
+              aria-label={inSaved ? t("unsave") : t("save")}
+              aria-pressed={inSaved}
+              onClick={() => toggleSaved(plan.id)}
+              className="inline-flex size-7 items-center justify-center rounded-full text-slate-500 hover:text-slate-800"
+            >
+              <Bookmark className={cn("size-3.5", inSaved && "fill-slate-800 text-slate-800")} />
+            </button>
+            <Link
+              to="/spend"
+              search={{ usePlan: plan.id }}
+              aria-label={locale === "en" ? "Set as what I use now" : "設為我而家用緊"}
+              className="inline-flex size-7 items-center justify-center rounded-full text-slate-500 hover:text-slate-800"
+            >
+              <Replace className="size-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
 
-      <p className={cn("mt-3 inline-flex w-fit rounded-full px-2.5 py-1 text-xs font-medium", SERVICE_TONE[plan.category])}>
-        {categoryLabel(plan.category)}
-      </p>
-      <PlanBadges plan={plan} />
-      <PartialBoundary>
-        <OfferCountdown plan={plan} />
-      </PartialBoundary>
+        <PartialBoundary>
+          <OfferCountdown plan={plan} />
+        </PartialBoundary>
 
-      <h3 className="mt-3 text-lg font-semibold leading-snug">
-        {plan.staffOffer ? (
-          tx(plan.name)
-        ) : (
-          <Link
-            to="/plans/$planId"
-            params={{ planId: plan.id }}
-            search={{
-              ...(housing ? { housing } : {}),
-              ...(estate ? { estate } : {}),
-            }}
-            className="hover:underline"
-          >
-            {tx(plan.name)}
-          </Link>
-        )}
-      </h3>
+        <h3 className="mt-2 line-clamp-2 text-base font-bold leading-snug text-slate-900">
+          {plan.staffOffer ? (
+            tx(plan.name)
+          ) : (
+            <Link
+              to="/plans/$planId"
+              params={{ planId: plan.id }}
+              search={{
+                ...(housing ? { housing } : {}),
+                ...(estate ? { estate } : {}),
+              }}
+              className="hover:underline"
+            >
+              {tx(plan.name)}
+            </Link>
+          )}
+        </h3>
 
-      <div className="mt-4 flex flex-wrap items-end gap-2">
-        <p className="font-display text-[32px] font-bold tabular-nums leading-none">{formatFee(headline)}</p>
-        <span className="mb-0.5 rounded-full bg-[#F3F4F6] px-2.5 py-1 text-sm font-normal text-[#374151]">
-          {t("perMonth", { n: plan.contractMonths })}
-        </span>
-      </div>
-      {plan.double11Offer && headline !== plan.monthlyFee ? (
-        <p className="mt-1 text-sm text-accent">
-          {locale === "en"
-            ? `Listed ${formatFee(plan.monthlyFee)}/mo, ${plan.freeMonths} free months included.`
-            : `標示 ${formatFee(plan.monthlyFee)}／月，已計免 ${plan.freeMonths} 個月。`}
-        </p>
-      ) : avg !== plan.monthlyFee ? (
-        <p className="mt-1 text-sm text-accent">{t("avgFee", { fee: formatFee(avg) })}</p>
-      ) : null}
+        <div className="my-2.5 flex items-baseline justify-between gap-2 rounded-xl bg-slate-50 p-3">
+          <p className="min-w-0">
+            <span className="text-3xl font-extrabold tabular-nums text-slate-900">{listedFee}</span>
+            <span className="text-xs text-slate-500">{t("perMonth", { n: plan.contractMonths })}</span>
+          </p>
+          {showAvg ? (
+            <span className="shrink-0 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-700">
+              {locale === "en" ? `Avg ${formatFee(avg)}/mo` : `均價 ${formatFee(avg)}／月`}
+            </span>
+          ) : null}
+        </div>
 
-      <ul className="mt-4 min-h-[78px] space-y-1.5 text-sm text-[#4B5563]">
-        {face.map((line) => (
-          <li key={line} className="flex items-start gap-2">
-            <Check className="mt-0.5 size-3.5 shrink-0 text-[#0F62FE]" aria-hidden="true" />
-            <span>{tx(line)}</span>
-          </li>
-        ))}
-      </ul>
+        <ul className="mb-2 flex flex-wrap gap-1.5">
+          {face.map((line) => (
+            <li key={line} className="rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-700">
+              {tx(line)}
+            </li>
+          ))}
+        </ul>
 
-      {more.length || terms.length || notes.length || plan.bestFor || plan.category === "business" ? (
-        <details className="mt-3">
-          <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-full bg-[#EFF6FF] px-3 py-1.5 text-sm font-medium text-[#1D4ED8] transition-colors hover:bg-[#DBEAFE] [&::-webkit-details-marker]:hidden">
-            {locale === "en" ? "Details: prepay, cooling-off and terms" : "睇詳情：預繳、冷靜期等"}
-            <span className="text-xs opacity-70">▾</span>
+        <details className="group">
+          <summary className="flex w-full cursor-pointer list-none items-center justify-between border-t border-slate-100 py-1.5 text-left text-xs text-slate-500 hover:text-slate-800 [&::-webkit-details-marker]:hidden">
+            <span>{locale === "en" ? "Details: prepay, cooling-off and terms" : "睇詳情：預繳、冷靜期及條款"}</span>
+            <span aria-hidden="true">▾</span>
           </summary>
-          <div className="mt-3 space-y-3 rounded-xl bg-[#F9FAFB] px-3 py-3 text-sm leading-relaxed text-[#374151]">
+          <div className="space-y-3 py-2 text-sm leading-relaxed text-slate-600">
+            {plan.adImageUrl ? (
+              <img
+                src={plan.adImageUrl}
+                alt=""
+                width={800}
+                height={224}
+                className="h-28 w-full rounded-lg object-cover"
+                loading={imagePriority ? "eager" : "lazy"}
+                decoding="async"
+              />
+            ) : null}
+            <PlanBadges plan={plan} />
             {more.length ? (
-              <ul className="space-y-1.5">
+              <ul className="list-disc space-y-1 pl-4">
                 {more.map((line) => (
-                  <li key={line} className="flex items-start gap-2">
-                    <Check className="mt-0.5 size-3.5 shrink-0 text-[#0F62FE]" aria-hidden="true" />
-                    <span>{tx(line)}</span>
-                  </li>
+                  <li key={line}>{tx(line)}</li>
                 ))}
               </ul>
             ) : null}
             {terms.length ? (
-              <ul className={cn("space-y-1.5", more.length && "border-t border-[#E5E7EB] pt-3")}>
+              <ul className="list-disc space-y-1 pl-4">
                 {terms.map((line) => (
                   <li key={line}>{tx(line)}</li>
                 ))}
               </ul>
             ) : null}
             {notes.length ? (
-              <ul className={cn("space-y-1.5", (more.length || terms.length) && "border-t border-[#E5E7EB] pt-3")}>
+              <ul className="list-disc space-y-1 pl-4">
                 {notes.map((line) => (
                   <li key={line}>{tx(line)}</li>
                 ))}
               </ul>
             ) : null}
-            {plan.bestFor ? (
-              <p className={cn((more.length || terms.length || notes.length) && "border-t border-[#E5E7EB] pt-3")}>{tx(plan.bestFor)}</p>
+            {plan.double11Offer && headline !== plan.monthlyFee ? (
+              <p>
+                {locale === "en"
+                  ? `Listed ${formatFee(plan.monthlyFee)}/mo, ${plan.freeMonths} free months included.`
+                  : `標示 ${formatFee(plan.monthlyFee)}／月，已計免 ${plan.freeMonths} 個月。`}
+              </p>
             ) : null}
+            {showAvg ? <p>{t("avgFee", { fee: formatFee(avg) })}</p> : null}
+            {plan.bestFor ? <p>{tx(plan.bestFor)}</p> : null}
+            <PartialBoundary>
+              <CertifiedStaffNote plan={plan} className="text-xs leading-snug text-slate-600" />
+            </PartialBoundary>
+            {plan.category === "business" ? (
+              <p className="text-xs leading-relaxed text-slate-500">{t("businessDisclaimer")}</p>
+            ) : null}
+            <p>{t("referencePrice")}</p>
           </div>
         </details>
-      ) : null}
+      </div>
 
-      {hasCertifiedStaff(plan) ? (
-        <PartialBoundary>
-          <CertifiedStaffNote plan={plan} className="mt-4" />
-        </PartialBoundary>
-      ) : null}
-      {plan.category === "business" ? (
-        <p className="mt-3 text-xs leading-relaxed text-muted">{t("businessDisclaimer")}</p>
-      ) : null}
-      <div className={cn("mt-auto flex flex-col gap-2 pt-4", hasCertifiedStaff(plan) ? "mt-2" : "")}>
+      <div className="mt-auto pt-2">
         <QuoteLink plan={plan}
           variant="default"
-          className="h-11 w-full rounded-full bg-[#0F62FE] text-white hover:bg-[#0F62FE]/90"
+          className="flex h-11 w-full items-center justify-center gap-2 !rounded-xl !bg-[#16A34A] text-sm font-bold !text-white hover:!bg-[#15803D]"
         >
           {locale === "en" ? "WhatsApp this plan" : "WhatsApp 問呢個計劃"}
         </QuoteLink>
-        {hasCertifiedStaff(plan) ? (
-          <p className="text-center text-[11px] leading-relaxed text-[#6B7280]">
-            {locale === "en" ? "A verified authorised salesperson replies" : "由已核實身份嘅授權銷售回覆"}
-          </p>
-        ) : null}
-        <div className="flex gap-2">
-          <Button
-            type="button"
-            variant={inCompare ? "accent" : "outline"}
-            className="flex-1"
-            onClick={() => toggleCompare(plan.id)}
-          >
-            <GitCompareArrows />
-            {inCompare ? t("navCompare") : t("compare")}
-          </Button>
-          {plan.staffOffer ? null : <PlanShareButton plan={plan} />}
-        </div>
-        <Link
-          to="/spend"
-          search={{ usePlan: plan.id }}
-          className="inline-flex h-11 w-full items-center justify-center rounded-md border border-primary px-3 text-sm font-medium text-primary hover:bg-surface"
-        >
-          {locale === "en" ? "Set as what I use now" : "設為我而家用緊"}
-        </Link>
+        <p className="mt-1.5 text-center text-[11px] text-slate-500">{salesBadge(plan, locale === "en" ? "en" : "zh")}</p>
       </div>
-      <p className="mt-3 text-[11px] leading-relaxed text-subtle">{t("referencePrice")}</p>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none !absolute right-5 bottom-3 z-[1] inline-flex items-center gap-1 font-display text-[13px] font-medium tracking-tight text-subtle/50 select-none"
-      >
-        <LogoMark className="size-5" />
-        <span>{SITE.name}</span>
-      </span>
     </article>
   );
 }

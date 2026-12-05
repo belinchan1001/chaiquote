@@ -26,46 +26,34 @@ describe("plan card corner brand", () => {
     const card = readFileSync(join(here, "../components/plan-card.tsx"), "utf8");
     const css = readFileSync(join(here, "../styles.css"), "utf8");
 
-    assert.match(card, /import \{ LogoMark \} from "@\/components\/logo"/);
-    assert.match(card, /<LogoMark className="size-5"/);
-    assert.doesNotMatch(card, /<LogoMark className="size-3\.5"/);
-    assert.match(card, /<span>\{SITE\.name\}<\/span>/);
-    assert.match(card, /pointer-events-none/);
     assert.match(card, /aria-hidden="true"/);
     assert.match(card, /<article[\s\S]*"relative /);
-    assert.match(card, /!absolute right-5 bottom-3/);
-    assert.match(card, /text-\[13px\]/);
-    assert.match(card, /text-subtle\/50/);
-    assert.match(card, /pb-12/);
-    assert.doesNotMatch(card, /pb-10/);
-    assert.doesNotMatch(card, /<LogoMark[\s\S]{0,80}<Link/);
-    assert.doesNotMatch(card, /aria-label=\{SITE\.name\}/);
-
+    assert.match(card, /border-l-4/);
+    assert.match(card, /border-l-\[#0077C8\]/);
+    assert.match(card, /<ul className="mb-2 flex flex-wrap gap-1\.5">/);
+    assert.match(card, /<li key=\{line\}/);
+    assert.match(card, /<details className="group">/);
+    assert.doesNotMatch(card, /\{isOpen &&/);
     assert.match(card, /formatFee\(plan\.monthlyFee\)/);
     assert.match(card, /t\("perMonth", \{ n: plan\.contractMonths \}\)/);
-    assert.match(card, /<ProviderMark id=\{plan\.providerId\} priority=\{imagePriority\} \/>\s*<button/);
+    assert.match(card, /<ProviderMark id=\{plan\.providerId\} priority=\{imagePriority\} size="sm" showEn=\{false\} \/>/);
     assert.match(card, /<PlanBadges plan=\{plan\} \/>/);
-    assert.match(card, /<ProviderMark id=\{plan\.providerId\} priority=\{imagePriority\} \/>[\s\S]*<PlanBadges plan=\{plan\} \/>[\s\S]*<h3/);
-    assert.doesNotMatch(card, /<ProviderMark[\s\S]{0,220}PlanBadges/);
-    assert.doesNotMatch(card, /<PlanBadges plan=\{plan\} \/>\s*<PlanShareButton/);
-    assert.match(card, /\{plan\.staffOffer \? null : <PlanShareButton plan=\{plan\} \/>\}/);
+    assert.match(card, /<details[\s\S]*<PlanBadges plan=\{plan\} \/>/);
+    assert.match(card, /\{plan\.staffOffer \? null : <PlanShareButton plan=\{plan\} iconOnly \/>\}/);
     assert.match(card, /<QuoteLink plan=\{plan\}/);
     assert.match(card, /toggleCompare\(plan\.id\)/);
     assert.match(card, /\{t\("referencePrice"\)\}/);
+    assert.match(card, /<details[\s\S]*\{t\("referencePrice"\)\}[\s\S]*<\/details>/);
     assert.doesNotMatch(
       card,
       /formatFee\(plan\.monthlyFee\)[\s\S]{0,200}(plan-card-shine|className="foil"|LogoMark)/,
     );
-    assert.match(card, /<PlanBadges plan=\{plan\} \/>[\s\S]*<QuoteLink plan=\{plan\}[\s\S]*<LogoMark/);
     assert.match(card, /plan\.category === "business"/);
     assert.match(
       card,
       /CertifiedStaffNote[\s\S]*plan\.category === "business"[\s\S]*t\("businessDisclaimer"\)[\s\S]*\{t\("referencePrice"\)\}/,
     );
-    assert.match(card, /\{t\("referencePrice"\)\}<\/p>\s*<span[\s\S]*<LogoMark className="size-5"/);
     assert.doesNotMatch(card, /CertifiedStaffNote[\s\S]{0,120}businessDisclaimer/);
-    assert.doesNotMatch(card, /<QuoteLink[^>]*>[\s\S]{0,80}<LogoMark/);
-    assert.doesNotMatch(card, /<PlanBadges[^>]*>[\s\S]{0,80}<LogoMark/);
 
     assert.match(card, /<article[\s\S]*plan\.quotePick && "plan-card-shine"/);
     assert.match(card, /plan\.quotePick \? <span className="foil" aria-hidden="true" \/> : null/);
@@ -96,7 +84,8 @@ describe("plan card corner brand", () => {
 
   it("adds 設為我而家用緊 under the existing quote actions", () => {
     const source = readFileSync(join(here, "../components/plan-card.tsx"), "utf8");
-    assert.match(source, /WhatsApp 問呢個計劃[\s\S]*設為我而家用緊[\s\S]*\{t\("referencePrice"\)\}/);
+    assert.match(source, /設為我而家用緊[\s\S]*<details[\s\S]*\{t\("referencePrice"\)\}[\s\S]*WhatsApp 問呢個計劃/);
+    assert.doesNotMatch(source, /\{isOpen &&/);
     assert.match(source, /to="\/spend"[\s\S]*search=\{\{ usePlan: plan\.id \}\}/);
     assert.match(source, /<QuoteLink plan=\{plan\}/);
     assert.doesNotMatch(source, /靜態預覽/);

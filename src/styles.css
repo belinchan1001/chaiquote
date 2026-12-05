@@ -1278,6 +1278,34 @@
   flex-direction: column;
 }
 
+body:has(.plans-layout) {
+  background-color: #f8fafc;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.plan-list > .plan-list-item {
+  display: flex;
+  min-width: 0;
+}
+
+.plan-list > .plan-list-item > article {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .plans-layout > button {
+    display: none;
+  }
+}
+
 .plans-layout > * {
   min-width: 0;
 }

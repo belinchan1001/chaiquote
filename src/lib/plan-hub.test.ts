@@ -242,7 +242,8 @@ describe("plan category hub", () => {
     assert.match(plans, /plansBroadbandHero\(locale, updated\)/);
     assert.match(plans, /broadbandHero \? broadbandHero\.h1 : categoryLabel\(search\.cat\)/);
     assert.match(plans, /<AiFilterEntry/);
-    assert.match(plans, /<QuoteLink size="lg"/);
+    assert.match(card, /<QuoteLink plan=\{plan\}/);
+    assert.doesNotMatch(plans, /<QuoteLink/);
     assert.match(card, /WhatsApp 問呢個計劃/);
     assert.doesNotMatch(plans, /WhatsApp 問呢個計劃/);
     assert.match(home, /t\("heroTitle1"\)/);

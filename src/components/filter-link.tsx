@@ -45,10 +45,12 @@ export function FilterLink({
   selected,
   search,
   children,
+  className,
 }: {
   selected: boolean;
   search: PlansSearch;
   children: ReactNode;
+  className?: string;
 }) {
   const chip = useChipArm(selected);
   return (
@@ -60,7 +62,7 @@ export function FilterLink({
       preload="intent"
       search={compactSearch(search)}
       aria-current={chip.selected ? "page" : undefined}
-      className={chipClass(chip.selected)}
+      className={cn(chipClass(chip.selected), className)}
       onClick={chip.arm}
     >
       {children}

@@ -121,6 +121,7 @@ export function SiteFooter() {
         <p className="mx-auto max-w-6xl text-xs leading-relaxed text-primary-foreground/55">
           {t("footerNotice")} {t("disclaimer3")}
         </p>
+        <p className="mx-auto mt-2 max-w-6xl text-xs leading-relaxed text-primary-foreground/55">{t("referencePrice")}</p>
       </div>
     </footer>
   );

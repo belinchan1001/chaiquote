@@ -1,0 +1,112 @@
+{
+  "legalSentence": "以上月費及優惠為市場參考資料，實際價格、覆蓋、合約期及安裝安排，一律以電訊商確認為準",
+  "measuredAt": "2026-12-05T03:03:59.687Z",
+  "viewport390x844": {
+    "path": "/plans?cat=broadband",
+    "scrollY": 0,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "headerHeight": 56,
+    "noticeBottom": 249,
+    "cardTop": 263,
+    "feeText": "HK$98",
+    "whatsappBottom": 633,
+    "whatsappText": "WhatsApp 問呢個計劃",
+    "buttonInsideFirstScreen": true,
+    "feeInsideFirstScreen": true,
+    "detailsOpen": false,
+    "accordionInDom": false,
+    "chipList": "UL",
+    "chipItems": true,
+    "chipCount": 4,
+    "headerNameCount": 1,
+    "headerVisibleNameCount": 0,
+    "firstScreen": true,
+    "controlStackPx": 249,
+    "fullSentenceBetweenNoticeAndCard": false
+  },
+  "mobile390x844": {
+    "scrollY": 0,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "headerHeight": 56,
+    "noticeBottom": 249,
+    "cardTop": 263,
+    "feeText": "HK$78",
+    "whatsappBottom": 537,
+    "whatsappText": "WhatsApp 問呢個計劃",
+    "buttonInsideFirstScreen": true,
+    "feeInsideFirstScreen": true,
+    "detailsOpen": false,
+    "accordionInDom": false,
+    "chipList": "UL",
+    "chipItems": true,
+    "chipCount": 3,
+    "headerNameCount": 1,
+    "headerVisibleNameCount": 0,
+    "fullSentenceBetweenNoticeAndCard": false
+  },
+  "seo": {
+    "accordionCollapsed": true,
+    "accordionHtmlHasLegal": true,
+    "accordionHtmlHasStaffOrCoverage": true,
+    "chipsAreList": true,
+    "footerBits": {
+      "常見問題": true,
+      "參考月費摘要": true,
+      "分類說明": true,
+      "指定屋苑寬頻": true
+    },
+    "jsonLdHasFaq": true,
+    "jsonLdHasItemList": true
+  },
+  "compared": {
+    "compareText": "寬頻 1000M $98 清空 比較 1／3",
+    "barTop": 759,
+    "fabBottom": 740,
+    "fabTop": 684,
+    "overlap": false
+  },
+  "goPublic": {
+    "scrollY": 0,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "headerHeight": 56,
+    "noticeBottom": 249,
+    "cardTop": 263,
+    "feeText": "HK$98",
+    "whatsappBottom": 633,
+    "whatsappText": "WhatsApp 問呢個計劃",
+    "buttonInsideFirstScreen": true,
+    "feeInsideFirstScreen": true,
+    "detailsOpen": false,
+    "accordionInDom": false,
+    "chipList": "UL",
+    "chipItems": true,
+    "chipCount": 4,
+    "headerNameCount": 1,
+    "headerVisibleNameCount": 0,
+    "fullSentenceBetweenNoticeAndCard": false
+  },
+  "desktop1440x900": {
+    "columns": "362.656px 362.672px 362.656px",
+    "buttonTops": [
+      809,
+      809,
+      809
+    ],
+    "aligned": true,
+    "buttonTopsInView": [
+      428,
+      428,
+      428
+    ],
+    "alignedInView": true
+  }
+}

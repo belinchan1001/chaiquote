@@ -18,7 +18,15 @@ import { cn } from "@/lib/utils";
 
 type Cue = "idle" | "copied" | "failed";
 
-export function PlanShareButton({ plan, className }: { plan: PlanSharePlan; className?: string }) {
+export function PlanShareButton({
+  plan,
+  className,
+  iconOnly = false,
+}: {
+  plan: PlanSharePlan;
+  className?: string;
+  iconOnly?: boolean;
+}) {
   const { t } = useI18n();
   const [cue, setCue] = useState<Cue>("idle");
   const [toast, setToast] = useState(false);
@@ -99,13 +107,14 @@ export function PlanShareButton({ plan, className }: { plan: PlanSharePlan; clas
         onClick={() => void onShare()}
         className={cn(
           "shrink-0",
+          iconOnly && "size-7 rounded-full px-0",
           hot && "action-hot",
           cue === "copied" && "action-done bg-accent text-accent-foreground",
           className,
         )}
       >
         {cue === "copied" ? <Check /> : <Share2 />}
-        {label}
+        {iconOnly ? <span className="sr-only">{label}</span> : label}
       </Button>
       {toast
         ? createPortal(
