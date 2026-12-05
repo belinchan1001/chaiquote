@@ -1471,6 +1471,11 @@ describe("CMHK mobile catalogue", () => {
     const lowUse = plan("cmhk-42m-3gb-38");
     assert.equal(lowUse.voice, "本地 3,000 分鐘");
     assert.match(lowUse.fupNote ?? "", /128kbps/);
+    for (const id of ["cmhk-42m-3gb-38", "cmhk-21m-3-3-38"]) {
+      const row = plan(id);
+      assert.equal(row.monthlyFee, 38);
+      assert.equal(`${row.limits ?? ""} ${row.perks.join(" ")}`.includes("2026/09/30"), false);
+    }
     const elder = plan("cmhk-elder-care-6gb-38");
     assert.match(elder.limits ?? "", /綜援或長者生活津貼/);
     assert.match(elder.perks.join(" "), /豁免每月行政費/);

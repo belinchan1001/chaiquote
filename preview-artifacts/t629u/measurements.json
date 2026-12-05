@@ -1,0 +1,224 @@
+{
+  "measuredAt": "2026-12-05T04:56:49.313Z",
+  "en": {
+    "h1": "Compare Hong Kong fibre broadband quotes",
+    "h1Height": 45,
+    "h1Bottom": 101,
+    "h1Clipped": false,
+    "placeholderFits": {
+      "text": "Enter an estate, building or street to check coverage…",
+      "textWidth": 289,
+      "available": 292,
+      "fits": true
+    },
+    "village": "Village house",
+    "villageRight": 114,
+    "villageFullyVisible": true,
+    "chipBottoms": [
+      {
+        "text": "All",
+        "bottom": 195
+      },
+      {
+        "text": "Public housing",
+        "bottom": 195
+      },
+      {
+        "text": "HOS",
+        "bottom": 195
+      },
+      {
+        "text": "Private",
+        "bottom": 195
+      },
+      {
+        "text": "Village house",
+        "bottom": 237
+      },
+      {
+        "text": "New move-in",
+        "bottom": 237
+      },
+      {
+        "text": "2500M+",
+        "bottom": 237
+      }
+    ],
+    "whatsappBottom": 675,
+    "cardTop": 333
+  },
+  "zh": {
+    "h1": "香港光纖寬頻報價比較",
+    "h1Height": 23,
+    "h1Bottom": 79,
+    "h1Clipped": false,
+    "placeholderFits": {
+      "text": "輸入屋苑、大廈或街道查覆蓋…",
+      "textWidth": 168,
+      "available": 292,
+      "fits": true
+    },
+    "village": "村屋",
+    "villageRight": 318,
+    "villageFullyVisible": true,
+    "chipBottoms": [
+      {
+        "text": "全部",
+        "bottom": 173
+      },
+      {
+        "text": "公屋",
+        "bottom": 173
+      },
+      {
+        "text": "居屋",
+        "bottom": 173
+      },
+      {
+        "text": "私人樓",
+        "bottom": 173
+      },
+      {
+        "text": "村屋",
+        "bottom": 173
+      },
+      {
+        "text": "新入伙",
+        "bottom": 215
+      },
+      {
+        "text": "2500M+",
+        "bottom": 215
+      }
+    ],
+    "whatsappBottom": 683,
+    "cardTop": 311
+  },
+  "mobile": [
+    {
+      "name": "4.5G 10GB（24 個月）",
+      "fee": "HK$78",
+      "hasStaleDate": false,
+      "chips": [
+        "10GB",
+        "本地 3,000 分鐘",
+        "攜號轉台適用"
+      ]
+    },
+    {
+      "name": "4.5G 10GB 入門（36 個月）",
+      "fee": "HK$58",
+      "hasStaleDate": false,
+      "chips": [
+        "10GB",
+        "本地 3,000 分鐘",
+        "首 10GB 數據全速",
+        "2GB 大灣區數據"
+      ]
+    },
+    {
+      "name": "低用量 移動 21Mbps 3+3GB（24 個月）",
+      "fee": "HK$38",
+      "hasStaleDate": false,
+      "chips": [
+        "6GB",
+        "本地 3,000 分鐘",
+        "3GB 加額外 3GB，合共 6GB"
+      ]
+    },
+    {
+      "name": "4.5G 10GB",
+      "fee": "HK$78",
+      "hasStaleDate": false,
+      "chips": [
+        "10GB",
+        "本地無限分鐘",
+        "轉台或附禮品（視申請時優惠而定）"
+      ]
+    },
+    {
+      "name": "4.5G 無限數據（15GB，30 個月）",
+      "fee": "HK$79",
+      "hasStaleDate": false,
+      "chips": [
+        "15GB",
+        "無限本地通話",
+        "豁免每月行政費 HK$18",
+        "推薦人優惠"
+      ]
+    },
+    {
+      "name": "5G 30GB 本地（含每月 3GB 中國內地及澳門）",
+      "fee": "HK$78",
+      "hasStaleDate": false,
+      "chips": [
+        "30GB",
+        "本地 3000 分鐘；其後 $1／分鐘",
+        "學生或年青人專題，須符合資格"
+      ]
+    },
+    {
+      "name": "",
+      "fee": "",
+      "hasStaleDate": false,
+      "chips": [
+        "22GB",
+        "本地 3,000 分鐘",
+        "22GB 5G 本地數據",
+        "2GB 大灣區數據"
+      ]
+    },
+    {
+      "name": "",
+      "fee": "",
+      "hasStaleDate": false,
+      "chips": [
+        "3GB",
+        "本地 3,000 分鐘"
+      ]
+    },
+    {
+      "name": "",
+      "fee": "",
+      "hasStaleDate": false,
+      "chips": [
+        "10GB",
+        "本地無限分鐘",
+        "可豁免每月行政費 HK$18"
+      ]
+    },
+    {
+      "name": "",
+      "fee": "",
+      "hasStaleDate": false,
+      "chips": [
+        "60GB",
+        "無限本地通話",
+        "適用於 18 至 29 歲",
+        "亞太區數據全日通 5 日"
+      ]
+    },
+    {
+      "name": "",
+      "fee": "",
+      "hasStaleDate": false,
+      "chips": [
+        "15GB",
+        "本地通話無限；每月 100 分鐘中國內地通話",
+        "長者專屬，須年滿 60 歲並出示身份證",
+        "送 myTV SUPER"
+      ]
+    },
+    {
+      "name": "",
+      "fee": "",
+      "hasStaleDate": false,
+      "chips": [
+        "33GB",
+        "本地 3,000 分鐘",
+        "4GB 內地及澳門數據",
+        "送 Netflix"
+      ]
+    }
+  ]
+}
