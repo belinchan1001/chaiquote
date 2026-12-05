@@ -1,13 +1,12 @@
-import { lazy, useEffect, useId, useRef, useState, type ComponentType } from "react";
-import { createPortal } from "react-dom";
-import { Link, useNavigate, useRouter } from "@tanstack/react-router";
-import { Building2, Loader2, Signal, Smartphone, Wifi, X } from "lucide-react";
+import { lazy, useEffect, useState, type ComponentType } from "react";
+import { useNavigate, useRouter } from "@tanstack/react-router";
+import { Building2, Loader2, Signal, Smartphone, Wifi } from "lucide-react";
 import { AiFilterEntry } from "@/components/ai-filter-entry";
 import { PartialBoundary } from "@/lib/lazy-island";
 import { LazyEstateSuggest as EstateSuggest } from "@/components/lazy-estate-suggest";
 import { LazyIsland } from "@/lib/lazy-island";
+import { FilterSheet } from "@/components/filter-sheet";
 import { IntakeFields } from "@/components/intake-fields";
-import { Button } from "@/components/ui/button";
 import { useDesk } from "@/lib/desk";
 import { useI18n } from "@/lib/i18n";
 import type { Category, Housing, ProviderId } from "@/lib/plans";
@@ -69,8 +68,6 @@ export function ServiceSearch() {
   const setInquiry = useDesk((s) => s.setInquiry);
   const stored = useDesk((s) => s.inquiry);
   const { t, locale } = useI18n();
-  const titleId = useId();
-  const closeRef = useRef<HTMLButtonElement>(null);
 
   const [estate, setEstate] = useState(stored.estate);
   const [housing, setHousing] = useState(stored.housing);
@@ -126,21 +123,6 @@ export function ServiceSearch() {
         }),
       )
     : undefined;
-
-  useEffect(() => {
-    if (!open) return;
-    closeRef.current?.focus();
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpenCat(null);
-    }
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
 
   function rememberAddress(next: { estate?: string; housing?: string; district?: string; block?: string }) {
     const estateValue = (next.estate ?? estate).trim();
@@ -198,6 +180,28 @@ export function ServiceSearch() {
     setSearching(false);
     void router.preloadRoute({ to: "/plans", search: { cat } });
   }
+
+  function resetFilters() {
+    if (!openCat) return;
+    setCurrent("");
+    setTargets([]);
+    setExpiry("6m+");
+    setFibreSpeed(openCat === "broadband" ? "any" : "");
+    setBusinessSpeed(openCat === "business" ? "any" : "");
+    setMobileNeed("");
+    setEsports(false);
+    setError("");
+  }
+
+  const filtersDirty = Boolean(
+    current ||
+      targets.length ||
+      expiry !== "6m+" ||
+      esports ||
+      mobileNeed ||
+      (openCat === "broadband" && fibreSpeed !== "any") ||
+      (openCat === "business" && businessSpeed !== "any"),
+  );
 
   function submit(event: { preventDefault: () => void; metaKey?: boolean; ctrlKey?: boolean; shiftKey?: boolean; altKey?: boolean; button?: number }) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || (event.button ?? 0) !== 0) return;
@@ -280,124 +284,82 @@ export function ServiceSearch() {
         })}
       </div>
 
-      {open && openCat && typeof document !== "undefined"
-        ? createPortal(
-            <>
-              <div className="intake-overlay" onClick={() => setOpenCat(null)} />
-              <div
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby={titleId}
-                className="intake-sheet flex flex-col bg-card text-fg"
-              >
-            <div className="flex items-start justify-between gap-3 border-b border-border px-4 py-3">
-              <div>
-                <p id={titleId} className="text-base font-semibold">
-                  {t(SERVICES.find((item) => item.cat === openCat)!.title)}
-                </p>
-                <p className="mt-0.5 text-xs text-muted">{t(SERVICES.find((item) => item.cat === openCat)!.hint)}</p>
-              </div>
-              <button
-                ref={closeRef}
-                type="button"
-                className="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-surface hover:text-fg"
-                aria-label={t("intakeSheetClose")}
-                onClick={() => setOpenCat(null)}
-              >
-                <X className="size-4" />
-              </button>
-            </div>
-
-            <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-4 py-4">
-              <fieldset>
-                <legend className="text-xs font-medium tracking-wider text-muted">
-                  {addressOptional ? t("intakeAddressOptional") : t("estateLabel")}
-                </legend>
-                <div className="mt-2 space-y-2">
-                  <EstateSuggest
-                    id="intake-sheet-estate"
-                    value={estate}
-                    onChange={(value) => {
-                      setEstate(value);
-                      if (error === "address") setError("");
-                    }}
-                    placeholder={t("intakeAddressPh")}
-                    onSelect={onPickEstate}
-                  />
-                  <p className="text-xs text-muted">
-                    {openCat === "business"
-                      ? t("intakeAddressOptionalHintBiz")
-                      : addressOptional
-                        ? t("intakeAddressOptionalHint")
-                        : t("intakeAddressHint")}
-                  </p>
-                  {error === "address" ? (
-                    <p className="text-sm text-hot">{t("intakeAddressRequired")}</p>
-                  ) : null}
-                </div>
-              </fieldset>
-
-              <IntakeFields
-                jelly
-                cat={openCat}
-                housing={housing}
-                onHousing={setHousing}
-                current={current}
-                onCurrent={(id) => {
-                  setCurrent(id);
-                  setTargets((prev) => dropConflictingTargets(id, prev));
-                  if (error === "current") setError("");
-                }}
-                targets={targets}
-                onTargets={setTargets}
-                expiry={expiry}
-                onExpiry={setExpiry}
-                fibreSpeed={fibreSpeed}
-                onFibreSpeed={(id) => {
-                  setEsports(false);
-                  setFibreSpeed(id);
-                }}
-                businessSpeed={businessSpeed}
-                onBusinessSpeed={setBusinessSpeed}
-                mobileNeed={mobileNeed}
-                onMobileNeed={setMobileNeed}
-                esports={esports}
-                onEsports={(next) => {
-                  setEsports(next);
-                  setFibreSpeed(next ? "2500" : "any");
-                }}
-                currentError={error === "current" ? t("intakeNeedCurrent") : undefined}
-              />
-            </div>
-
-            <div className="border-t border-border px-4 py-3">
-              {error === "current" ? (
-                <p className="mb-2 text-sm text-hot">{t("intakeNeedCurrent")}</p>
-              ) : null}
-              {pendingSearch ? (
-                <Button
-                  asChild
-                  size="lg"
-                  className={searching ? "action-apply pointer-events-none w-full" : "action-apply w-full"}
-                >
-                  <Link
-                    to="/plans"
-                    search={pendingSearch}
-                    hash="plan-list"
-                    aria-busy={searching}
-                    onClick={submit}
-                  >
-                    {searching ? <Loader2 className="animate-spin" aria-hidden="true" /> : null}
-                    {searching ? (locale === "en" ? "Searching" : "搜尋中") : t("intakeCta")}
-                  </Link>
-                </Button>
-              ) : null}
-            </div>
+      {open && openCat ? (
+        <FilterSheet
+          open
+          locale={locale === "en" ? "en" : "zh"}
+          canReset={filtersDirty}
+          onClose={() => setOpenCat(null)}
+          onReset={resetFilters}
+          onConfirm={() => submit({ preventDefault() {}, button: 0 })}
+          confirmClassName="action-apply"
+          presentation={{
+            title: t(SERVICES.find((item) => item.cat === openCat)!.title),
+            subtitle: t(SERVICES.find((item) => item.cat === openCat)!.hint),
+            confirmLabel: (
+              <>
+                {searching ? <Loader2 className="mr-2 size-4 animate-spin" aria-hidden="true" /> : null}
+                {searching ? (locale === "en" ? "Searching" : "搜尋中") : t("intakeCta")}
+              </>
+            ),
+          }}
+        >
+          <div className="py-1">
+            <p className="mb-2 text-xs font-semibold text-slate-600">
+              {addressOptional ? t("intakeAddressOptional") : t("estateLabel")}
+            </p>
+            <EstateSuggest
+              id="intake-sheet-estate"
+              value={estate}
+              onChange={(value) => {
+                setEstate(value);
+                if (error === "address") setError("");
+              }}
+              placeholder={t("intakeAddressPh")}
+              onSelect={onPickEstate}
+            />
+            <p className="mt-1 text-xs text-slate-500">
+              {openCat === "business"
+                ? t("intakeAddressOptionalHintBiz")
+                : addressOptional
+                  ? t("intakeAddressOptionalHint")
+                  : t("intakeAddressHint")}
+            </p>
+            {error === "address" ? <p className="mt-2 text-sm text-hot">{t("intakeAddressRequired")}</p> : null}
           </div>
-            </>,
-            document.body,
-          )
-        : null}
+          <IntakeFields
+            sheet
+            cat={openCat}
+            housing={housing}
+            onHousing={setHousing}
+            current={current}
+            onCurrent={(id) => {
+              setCurrent(id);
+              setTargets((prev) => dropConflictingTargets(id, prev));
+              if (error === "current") setError("");
+            }}
+            targets={targets}
+            onTargets={setTargets}
+            expiry={expiry}
+            onExpiry={setExpiry}
+            fibreSpeed={fibreSpeed}
+            onFibreSpeed={(id) => {
+              setEsports(false);
+              setFibreSpeed(id);
+            }}
+            businessSpeed={businessSpeed}
+            onBusinessSpeed={setBusinessSpeed}
+            mobileNeed={mobileNeed}
+            onMobileNeed={setMobileNeed}
+            esports={esports}
+            onEsports={(next) => {
+              setEsports(next);
+              setFibreSpeed(next ? "2500" : "any");
+            }}
+            currentError={error === "current" ? t("intakeNeedCurrent") : undefined}
+          />
+        </FilterSheet>
+      ) : null}
     </div>
   );
 }

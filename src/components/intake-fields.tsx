@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { EsportsLineToggle } from "@/components/esports-line-tag";
 import { FilterOptionButton } from "@/components/filter-sheet";
-import { sheetCarrierLabel, sheetExpiryLabel, sheetSpeedLabel } from "@/lib/filter-sheet-labels";
+import { sheetCarrierLabel, sheetExpiryLabel, sheetHousingLabel, sheetSpeedLabel } from "@/lib/filter-sheet-labels";
 import { filterChipText } from "@/lib/filter-chip";
 import { useI18n } from "@/lib/i18n";
 import type { Category, Housing, ProviderId } from "@/lib/plans";
@@ -148,8 +148,8 @@ export function IntakeFields({
       : [...targetChoices].sort((a, b) => carrierOrder.indexOf(a.id) - carrierOrder.indexOf(b.id));
 
   if (sheet) {
-    const group = (title: string, hint: string | undefined, layout: string, body: ReactNode) => (
-      <div className="py-2.5">
+    const group = (title: string, hint: string | undefined, layout: string, body: ReactNode, id?: string) => (
+      <div id={id} className="py-2">
         <div className="mb-2.5 flex items-center justify-between">
           <p className="text-xs font-semibold text-slate-600">{title}</p>
           {hint ? <span className="text-[11px] font-normal text-slate-400">{hint}</span> : null}
@@ -169,7 +169,7 @@ export function IntakeFields({
             <>
               {HOUSING_OPTIONS.map((option) => (
                 <FilterOptionButton key={option.id} selected={housing === option.id} onSelect={() => onHousing(option.id)}>
-                  {t(HOUSING_KEYS[option.id])}
+                  {sheetHousingLabel(option.id, zh ? "zh" : "en")}
                 </FilterOptionButton>
               ))}
               {extraHousing}
@@ -190,6 +190,7 @@ export function IntakeFields({
               {sheetCarrierLabel(option.id, cat, zh ? "zh" : "en")}
             </FilterOptionButton>
           )),
+          "intake-current",
         )}
         {currentError ? <p className="py-2 text-sm text-hot">{currentError}</p> : null}
         {group(
