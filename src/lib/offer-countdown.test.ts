@@ -11,15 +11,22 @@ describe("flash offer countdown clock", () => {
   it("renders an LED digital clock with inline copy, not i18n key names", () => {
     const clock = readFileSync(join(here, "../components/offer-countdown.tsx"), "utf8");
     const css = readFileSync(join(here, "../styles.css"), "utf8");
-    assert.match(clock, /flashBookByLabel\(plan\.offerEndsAt/);
+    assert.match(clock, /日前登記/);
+    assert.match(clock, /Ends \$\{EN_MONTH/);
+    assert.match(clock, /aria-live="off"/);
+    assert.match(clock, /min-h-\[36px\]/);
+    assert.match(clock, /padStart\(2, "0"\)/);
+    assert.match(clock, /實際優惠期以電訊商確認為準/);
+    assert.match(clock, /ms <= 0/);
     assert.equal(flashBookByLabel("2026-10-31T23:59:59+08:00", "zh"), "須於 10 月 31 日前成功預約安裝");
     assert.equal(flashBookByLabel("2026-10-31T23:59:59+08:00", "en"), "Must book installation by 31 Oct");
     assert.equal(flashBookByLabel("2026-09-29T23:59:59+08:00", "zh"), "須於 9 月 29 日前成功預約安裝");
     assert.equal(flashBookByLabel("2026-09-29T23:59:59+08:00", "en"), "Must book installation by 29 Sep");
-    assert.match(clock, /units: \["日", "時", "分", "秒"\]/);
-    assert.match(clock, /bg-amber-50/);
+    assert.match(clock, /\["日", "時", "分", "秒"\]/);
+    assert.match(clock, /\["d", "h", "m", "s"\]/);
+    assert.match(clock, /bg-\[#FFFBEB\]/);
     assert.match(clock, /text-amber-900/);
-    assert.match(clock, /border-amber-200\/80/);
+    assert.match(clock, /border-\[#FDE68A\]/);
     assert.doesNotMatch(clock, /⏰/);
     assert.match(clock, /bg-amber-500/);
     assert.doesNotMatch(clock, /digital-clock-digit|function Digit/);

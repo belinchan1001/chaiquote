@@ -1,0 +1,72 @@
+{
+  "measuredAt": "2026-12-05T04:29:24.307Z",
+  "zh": {
+    "barHeight": 36,
+    "barTop": 318,
+    "clockText": "10 日 11 時 30 分 41 秒",
+    "deadline": "12月15日前登記",
+    "clockWraps": false,
+    "whatsappBottom": 634,
+    "chips": [
+      "1000M",
+      "豁免安裝費（原價 HK$680）",
+      "寬頻月費豁免 3 個月（第 13–15 個月）",
+      "送 Wi-Fi 7 路由器 (BE220)"
+    ],
+    "accordionOpen": false,
+    "accordionInDom": true,
+    "routerSentenceInDom": true,
+    "badgeText": false,
+    "shineBorder": "3px",
+    "shineImage": true,
+    "foilOpacity": 0.475275,
+    "cardTop": 261
+  },
+  "en": {
+    "barHeight": 36,
+    "barTop": 318,
+    "clockText": "10 d 11 h 30 m 39 s",
+    "deadline": "Ends Dec 15",
+    "clockWraps": false,
+    "whatsappBottom": 603,
+    "chips": [
+      "1000M",
+      "Install fee waived",
+      "Monthly fee waived",
+      "Free Wi-Fi 7 router (BE220)"
+    ],
+    "accordionOpen": false,
+    "accordionInDom": false,
+    "routerSentenceInDom": false,
+    "badgeText": false,
+    "shineBorder": "3px",
+    "shineImage": true,
+    "foilOpacity": 0.490702,
+    "cardTop": 261
+  },
+  "opened": {
+    "open": true,
+    "hasFlashBadge": false,
+    "hasPickBadge": false,
+    "hasLatestBadge": false,
+    "hasRouterSentence": true,
+    "accordionInDom": true
+  },
+  "desktop": {
+    "buttonTops": [
+      436,
+      436,
+      436
+    ],
+    "aligned": true,
+    "heights": [
+      415,
+      415,
+      415
+    ],
+    "shineCount": 3,
+    "border": "3px",
+    "conic": true,
+    "foilOpacity": 0.388363
+  }
+}

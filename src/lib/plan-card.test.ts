@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
+import { cardSpecLines, isRouterPerk, selectFaceChips } from "./face-chips.ts";
 import { PLANS, hasOnSiteTest } from "./plans.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -36,8 +37,8 @@ describe("plan card corner brand", () => {
     assert.match(card, /formatFee\(plan\.monthlyFee\)/);
     assert.match(card, /t\("perMonth", \{ n: plan\.contractMonths \}\)/);
     assert.match(card, /<ProviderLogo id=\{plan\.providerId\} size="sm" priority=\{imagePriority\}/);
-    assert.match(card, /<PlanBadges plan=\{plan\} \/>/);
-    assert.match(card, /<details[\s\S]*<PlanBadges plan=\{plan\} \/>/);
+    assert.doesNotMatch(card, /<PlanBadges/);
+    assert.doesNotMatch(card, /超限定快閃優惠|👍 齊Quote|最新優惠/);
     assert.match(card, /<PlanShareButton/);
     assert.match(card, /分享呢個計劃/);
     assert.match(card, /<QuoteLink plan=\{plan\}/);
@@ -91,5 +92,44 @@ describe("plan card corner brand", () => {
     assert.doesNotMatch(source, /靜態預覽/);
     assert.match(source, /limitDisplayLines\(tx\(plan\.limits \?\? ""\)\)/);
     assert.doesNotMatch(source, /split\(\/\(\?<=。\)\/\)/);
+  });
+
+  it("keeps router and fee chips on the card face and the full sentence in details", () => {
+    const checked: string[] = [];
+    for (const plan of PLANS) {
+      if (plan.category !== "broadband" && plan.category !== "home5g" && plan.category !== "mobile") continue;
+      const lines = cardSpecLines(plan);
+      const { face, more } = selectFaceChips(lines, "zh", (line) => line);
+      assert.ok(face.length <= 4, plan.id);
+      for (const chip of face) {
+        assert.ok(chip.label.length <= 24, `${plan.id} ${chip.label}`);
+        assert.notEqual(chip.rank, 5, plan.id);
+      }
+      const router = lines.find((line) => isRouterPerk(line));
+      if (router) {
+        checked.push(plan.id);
+        assert.ok(
+          face.some((chip) => chip.rank === 3),
+          `${plan.id} missing router chip`,
+        );
+        const chip = face.find((item) => item.key === router.trim());
+        if (chip && chip.label !== router.trim()) assert.ok(more.includes(router), plan.id);
+      }
+      for (const line of more) assert.ok(lines.includes(line), plan.id);
+    }
+    assert.ok(checked.length > 0);
+
+    const hkbn = PLANS.find((plan) => plan.id === "hkbn-ftth-1000-36m-98-sep30");
+    assert.ok(hkbn);
+    const hkbnChips = selectFaceChips(cardSpecLines(hkbn), "zh", (line) => line);
+    assert.ok(hkbnChips.face.some((chip) => chip.label === "送 Wi-Fi 7 路由器 (BE220)"));
+    assert.ok(hkbnChips.more.some((line) => line.includes("免費送 36 個月 Wi-Fi 7 TP-Link Archer BE220 路由器")));
+    assert.equal(hkbnChips.face.some((chip) => /SAFE|防毒/.test(chip.label)), false);
+
+    const cmhk = PLANS.find((plan) => plan.providerId === "cmhk" && plan.category === "broadband" && plan.monthlyFee === 88);
+    assert.ok(cmhk);
+    const cmhkChips = selectFaceChips(cardSpecLines(cmhk), "zh", (line) => line);
+    assert.ok(cmhkChips.face.some((chip) => chip.label === "豁免同網搬遷費"));
+    assert.ok(cmhkChips.more.some((line) => line.includes("首次辦理寬頻搬遷服務")));
   });
 });

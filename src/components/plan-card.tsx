@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { PlanBadges } from "@/components/plan-badges";
 import { OfferCountdown } from "@/components/offer-countdown";
 import { PartialBoundary } from "@/lib/lazy-island";
 import { CertifiedStaffNote } from "@/components/certified-staff-note";
@@ -8,55 +7,20 @@ import { ProviderLogo } from "@/components/provider-mark";
 import { PlanShareButton } from "@/components/plan-share-button";
 import { QuoteLink } from "@/components/quote-link";
 import { useDesk } from "@/lib/desk";
+import { cardSpecLines, selectFaceChips } from "@/lib/face-chips";
 import { registerFoilCard } from "@/lib/foil-scroll";
 import { useI18n } from "@/lib/i18n";
 import { limitDisplayLines } from "@/lib/limit-lines";
 import {
   averageFee,
   cardHeadlineFee,
-  formatPlanSpeed,
   formatFee,
-  formatInstall,
   formatPrepaidShort,
   isNetvigatorVillage,
-  planPerks,
   type Plan,
 } from "@/lib/plans";
 import { parseEstateParam, parseHousingParam } from "@/lib/related-plans";
 import { cn } from "@/lib/utils";
-
-const CHIP_LIMIT = 24;
-
-function shortOuterLabel(text: string): string | null {
-  if (text.length <= CHIP_LIMIT) return text;
-  if (text.includes("首次辦理寬頻搬遷服務")) return "豁免同網搬遷費";
-  return null;
-}
-
-function cardSpecLines(plan: Plan) {
-  const lines: string[] = [];
-  const offerFirst = Boolean(plan.double11Offer);
-  if (!offerFirst && (plan.category === "home5g" || plan.speedMbps)) lines.push(formatPlanSpeed(plan));
-  if (!offerFirst && plan.category !== "mobile" && plan.install) lines.push(formatInstall(plan));
-  if (plan.highSpeedGb || plan.dataGb) lines.push(`${plan.highSpeedGb ?? plan.dataGb}GB`);
-  if (plan.voice) lines.push(plan.voice);
-  const perks = planPerks(plan);
-  if (offerFirst) {
-    for (const perk of perks.slice(0, 2)) lines.push(perk);
-    if (plan.install) lines.push(formatInstall(plan));
-    for (const perk of perks.slice(2)) lines.push(perk);
-  } else {
-    for (const perk of perks) lines.push(perk);
-  }
-  if (plan.portInPerk) lines.push(plan.portInPerk);
-  const seen = new Set<string>();
-  return lines.filter((line) => {
-    const key = line.trim();
-    if (!key || seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
-}
 
 function faceBadge(plan: Plan, portFit: boolean, locale: "zh" | "en"): { label: string; tone: "pick" | "hot" | "port" } | null {
   if (plan.quotePick) return { label: locale === "en" ? "Pick" : "精選", tone: "pick" };
@@ -156,18 +120,8 @@ export function PlanCard({ plan, imagePriority = false }: { plan: Plan; imagePri
   }, [menuOpen]);
 
   const specs = cardSpecLines(plan);
-  const face: { key: string; label: string }[] = [];
-  const more: string[] = [];
-  for (const line of specs) {
-    const text = tx(line).trim();
-    const short = shortOuterLabel(text);
-    if (short && face.length < 4) {
-      face.push({ key: text, label: short });
-      if (short !== text) more.push(line);
-    } else {
-      more.push(line);
-    }
-  }
+  const lang = locale === "en" ? "en" : "zh";
+  const { face, more } = selectFaceChips(specs, lang, (line) => tx(line));
   const terms = limitDisplayLines(tx(plan.limits ?? ""));
   const notes = [plan.prepaid ? formatPrepaidShort(plan.prepaid) : "", plan.fupNote ?? "", isNetvigatorVillage(plan) ? t("villageFeeNote") : ""].filter(Boolean);
   const showAvg = avg !== plan.monthlyFee;
@@ -326,7 +280,6 @@ export function PlanCard({ plan, imagePriority = false }: { plan: Plan; imagePri
                 decoding="async"
               />
             ) : null}
-            <PlanBadges plan={plan} />
             {more.length ? (
               <ul className="list-disc space-y-1 pl-4">
                 {more.map((line) => (
