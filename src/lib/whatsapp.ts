@@ -37,15 +37,23 @@ export function quoteDeskFromHint(hint?: string | null): Exclude<QuoteDesk, "des
   const raw = (hint ?? "").trim();
   if (!raw) return null;
   const text = raw.toLowerCase();
-  if (/網上行|netvigator|\bhkt\b|電訊盈科|csl|1o1o|1010/.test(text)) return "hktBroadband";
+  if (/網上行|netvigator|\bhkt\b|電訊盈科|csl|1o1o|1010/.test(text)) return "hktHome";
   if (/香港寬頻|hkbn/.test(text)) return "hkbn";
   return null;
+}
+
+function isHktHomeDeskPlan(plan: Plan) {
+  return (
+    (plan.providerId === "netvigator" && plan.category === "broadband") ||
+    (plan.providerId === "csl" && plan.category === "mobile")
+  );
 }
 
 export function quoteDeskFromPlans(plans: readonly Plan[]): QuoteDesk | null {
   if (!plans.length) return null;
   if (plans.every(isHktPlan)) {
     if (plans.every((plan) => plan.providerId === "netvigator" && plan.category === "business")) return "desk";
+    if (plans.every(isHktHomeDeskPlan)) return "hktHome";
     return "hktBroadband";
   }
   if (
@@ -107,9 +115,12 @@ export function quoteVisitDesk(
   if (!plans.length && category === "business" && provider === "netvigator") {
     return deskNumber("desk");
   }
+  if (!plans.length && category === "broadband" && provider === "netvigator") {
+    return deskNumber("hktHome");
+  }
   if (
     !plans.length &&
-    (category === "broadband" || category === "home5g") &&
+    category === "home5g" &&
     (provider === "netvigator" || provider === "csl")
   ) {
     return deskNumber("hktBroadband");
