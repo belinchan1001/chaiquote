@@ -35,7 +35,7 @@ const CARRIER_EDGE: Record<ProviderId, string> = {
   hgc: "border-l-[#DC2626]",
   icable: "border-l-[#BE123C]",
   smartone: "border-l-[#EF4444]",
-  three: "border-l-[#EA580C]",
+  three: "border-[#D4C8F8] border-l-[#7050D0]",
 };
 
 function cardSpecLines(plan: Plan) {
