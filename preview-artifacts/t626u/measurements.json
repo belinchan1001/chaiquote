@@ -1,0 +1,99 @@
+{
+  "measuredAt": "2026-12-05T03:46:18.092Z",
+  "mobile": {
+    "noticeBottom": 247,
+    "cardTop": 261,
+    "priceTop": 387,
+    "priceBottom": 418,
+    "whatsappBottom": 626,
+    "placeholder": "輸入屋苑、大廈或街道查覆蓋…",
+    "selectedChipColor": "rgb(37, 99, 235)",
+    "leftBorder": "1px",
+    "cardBorderColor": "oklch(0.929 0.013 255.508)",
+    "cardBackground": "rgb(255, 255, 255)",
+    "chipLengths": [
+      {
+        "text": "1000M",
+        "n": 5
+      },
+      {
+        "text": "豁免安裝費（原價 HK$680）",
+        "n": 16
+      },
+      {
+        "text": "寬頻月費豁免 3 個月（第 13–15 個月）",
+        "n": 23
+      },
+      {
+        "text": "SAFE 網絡安全防護及防毒軟件 6 個月",
+        "n": 21
+      }
+    ],
+    "longOuterChip": false,
+    "accordionOpen": false,
+    "accordionInDom": true,
+    "detailsSummary": "睇詳情：預繳、冷靜期及條款▾"
+  },
+  "desktop": {
+    "buttonTops": [
+      204,
+      204,
+      204
+    ],
+    "aligned": true,
+    "cmhkChips": [
+      "1000M",
+      "豁免安裝費",
+      "豁免同網搬遷費"
+    ],
+    "cmhkLongChip": false,
+    "leftBars": [
+      "1px",
+      "1px",
+      "1px",
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "interact": {
+    "menuOpen": true,
+    "detailsOpen": true,
+    "compareText": "寬頻 1000M $98 清空 比較 1／3",
+    "overlap": false
+  },
+  "goPublic": {
+    "noticeBottom": 247,
+    "cardTop": 261,
+    "priceTop": 387,
+    "priceBottom": 418,
+    "whatsappBottom": 626,
+    "placeholder": "輸入屋苑、大廈或街道查覆蓋…",
+    "selectedChipColor": "rgb(255, 255, 255)",
+    "leftBorder": "1px",
+    "cardBorderColor": "oklch(0.929 0.013 255.508)",
+    "cardBackground": "rgb(255, 255, 255)",
+    "chipLengths": [
+      {
+        "text": "1000M",
+        "n": 5
+      },
+      {
+        "text": "豁免安裝費（原價 HK$680）",
+        "n": 16
+      },
+      {
+        "text": "寬頻月費豁免 3 個月（第 13–15 個月）",
+        "n": 23
+      },
+      {
+        "text": "SAFE 網絡安全防護及防毒軟件 6 個月",
+        "n": 21
+      }
+    ],
+    "longOuterChip": false,
+    "accordionOpen": false,
+    "accordionInDom": true,
+    "detailsSummary": "睇詳情：預繳、冷靜期及條款▾"
+  }
+}

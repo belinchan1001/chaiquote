@@ -56,13 +56,14 @@ export function OfferCountdown({ plan }: { plan: Plan }) {
     : `${bookBy} ${copy.ended}`;
 
   return (
-    <p
-      className="mt-2 flex h-7 items-center truncate rounded-md border border-[#FDE68A] bg-[#FEF3C7] px-2.5 text-xs font-medium text-[#92400E]"
+    <div
+      className="mt-2.5 flex items-center gap-1.5 rounded-lg border border-amber-200/80 bg-amber-50 px-2.5 py-1.5 text-xs font-medium text-amber-900"
       role="timer"
       aria-live="polite"
       aria-label={aria}
     >
-      <span className="truncate">⏰ {bookBy} · {live ? remain : copy.ended}</span>
-    </p>
+      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" aria-hidden="true" />
+      <span className="truncate tabular-nums">{bookBy} · {live ? remain : copy.ended}</span>
+    </div>
   );
 }

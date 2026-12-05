@@ -1126,6 +1126,19 @@
   .plan-card-shine.ai-filter-shine {
     animation: none;
   }
+
+  /* V2 cards keep a flat white face and a 1px slate edge. The quote-pick foil stays in the DOM for the existing shine hooks. */
+  article[data-plan-card].plan-card-shine {
+    border: 1px solid #e2e8f0;
+    background-image: none;
+    animation: none;
+  }
+  article[data-plan-card].plan-card-shine:hover {
+    border-color: #93c5fd;
+  }
+  article[data-plan-card].plan-card-shine > .foil {
+    opacity: 0;
+  }
   @media (hover: hover) {
     .plan-card-shine.ai-filter-shine:hover,
     .plan-card-shine.ai-filter-shine:focus-within {

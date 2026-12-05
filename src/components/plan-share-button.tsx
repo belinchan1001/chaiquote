@@ -22,10 +22,12 @@ export function PlanShareButton({
   plan,
   className,
   iconOnly = false,
+  menuLabel,
 }: {
   plan: PlanSharePlan;
   className?: string;
   iconOnly?: boolean;
+  menuLabel?: string;
 }) {
   const { t } = useI18n();
   const [cue, setCue] = useState<Cue>("idle");
@@ -114,7 +116,7 @@ export function PlanShareButton({
         )}
       >
         {cue === "copied" ? <Check /> : <Share2 />}
-        {iconOnly ? <span className="sr-only">{label}</span> : label}
+        {iconOnly ? <span className="sr-only">{label}</span> : menuLabel ?? label}
       </Button>
       {toast
         ? createPortal(

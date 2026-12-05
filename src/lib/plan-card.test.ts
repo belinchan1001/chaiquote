@@ -28,18 +28,18 @@ describe("plan card corner brand", () => {
 
     assert.match(card, /aria-hidden="true"/);
     assert.match(card, /<article[\s\S]*"relative /);
-    assert.match(card, /border-l-4/);
-    assert.match(card, /border-l-\[#0077C8\]/);
-    assert.match(card, /<ul className="mb-2 flex flex-wrap gap-1\.5">/);
-    assert.match(card, /<li key=\{line\}/);
+    assert.doesNotMatch(card, /border-l-4|CARRIER_EDGE|border-l-\[#0077C8\]|border-l-\[#7050D0\]/);
+    assert.match(card, /<ul className="mt-3 mb-2 flex flex-wrap gap-1\.5">/);
+    assert.match(card, /<li key=\{chip\.key\}/);
     assert.match(card, /<details className="group">/);
     assert.doesNotMatch(card, /\{isOpen &&/);
     assert.match(card, /formatFee\(plan\.monthlyFee\)/);
     assert.match(card, /t\("perMonth", \{ n: plan\.contractMonths \}\)/);
-    assert.match(card, /<ProviderMark id=\{plan\.providerId\} priority=\{imagePriority\} size="sm" showEn=\{false\} \/>/);
+    assert.match(card, /<ProviderLogo id=\{plan\.providerId\} size="sm" priority=\{imagePriority\}/);
     assert.match(card, /<PlanBadges plan=\{plan\} \/>/);
     assert.match(card, /<details[\s\S]*<PlanBadges plan=\{plan\} \/>/);
-    assert.match(card, /\{plan\.staffOffer \? null : <PlanShareButton plan=\{plan\} iconOnly \/>\}/);
+    assert.match(card, /<PlanShareButton/);
+    assert.match(card, /分享呢個計劃/);
     assert.match(card, /<QuoteLink plan=\{plan\}/);
     assert.match(card, /toggleCompare\(plan\.id\)/);
     assert.match(card, /\{t\("referencePrice"\)\}/);

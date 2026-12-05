@@ -19,7 +19,8 @@ describe("plan detail share landing", () => {
 
     assert.match(page, /<PlanCard plan=\{plan\} \/>/);
     assert.equal([...page.matchAll(/<PlanShareButton/g)].length, 0);
-    assert.match(card, /\{plan\.staffOffer \? null : <PlanShareButton plan=\{plan\} iconOnly \/>\}/);
+    assert.match(card, /<PlanShareButton/);
+    assert.match(card, /分享呢個計劃/);
     assert.doesNotMatch(page, /window\.location/);
 
     assert.match(button, /shareOrCopyPlan\(plan\)/);
