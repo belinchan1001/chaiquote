@@ -149,7 +149,7 @@ export function IntakeFields({
 
   if (sheet) {
     const group = (title: string, hint: string | undefined, layout: string, body: ReactNode) => (
-      <div className="py-3.5">
+      <div className="py-2.5">
         <div className="mb-2.5 flex items-center justify-between">
           <p className="text-xs font-semibold text-slate-600">{title}</p>
           {hint ? <span className="text-[11px] font-normal text-slate-400">{hint}</span> : null}

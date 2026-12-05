@@ -695,7 +695,7 @@ function PlansPage() {
           }}
           onConfirm={() => setMoreOpen(false)}
         >
-          <div className="py-3.5">
+          <div className="py-2.5">
             <div className="mb-2.5 flex items-center justify-between">
               <p className="text-xs font-semibold text-slate-600">{t("planType")}</p>
             </div>
@@ -708,13 +708,13 @@ function PlansPage() {
                     void navigate({ to: "/plans", search: catPatch(search, option.id as Category), resetScroll: false });
                   }}
                 >
-                  {t(CAT_KEYS[option.id as Category])}
+                  {locale === "en" && option.id === "home5g" ? "5G home" : t(CAT_KEYS[option.id as Category])}
                 </FilterOptionButton>
               ))}
             </div>
           </div>
           {showHousing ? (
-            <div className="py-3.5">
+            <div className="py-2.5">
               <div className="mb-2.5 flex items-center justify-between">
                 <p className="text-xs font-semibold text-slate-600">{locale === "en" ? "Housing type" : "樓宇類型"}</p>
               </div>
@@ -768,7 +768,7 @@ function PlansPage() {
             esports={intake.esports}
             onEsports={(next) => applyIntake({ esports: next, fibreSpeed: next ? "2500" : "any" })}
           />
-          <div className="py-3.5">
+          <div className="py-2.5">
             <label className="block text-xs font-semibold text-slate-600">
               {t("searchPlan")}
               <Input className="mt-2.5" value={qDraft} placeholder={t("searchPlanPh")} onChange={(e) => setQDraft(e.target.value)} />

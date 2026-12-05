@@ -129,7 +129,7 @@ export function FilterSheet({
               </button>
             </div>
           </div>
-          <div className="flex-1 divide-y divide-slate-100 overflow-y-auto overscroll-contain px-4 py-1 sm:px-5">{children}</div>
+          <div className="flex-1 divide-y divide-slate-100 overflow-y-auto overscroll-contain scroll-pb-8 px-4 pt-1 pb-8 sm:px-5">{children}</div>
           <div className="flex shrink-0 items-center gap-3 border-t border-slate-100 bg-white px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-5">
             <button
               type="button"

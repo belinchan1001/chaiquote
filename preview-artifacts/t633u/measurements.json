@@ -8,8 +8,35 @@
     "backdropZ": "40",
     "fabZ": "30",
     "bodyOverflow": "hidden",
-    "confirm": "♡淨係睇收藏",
-    "overlap": false,
+    "confirm": "睇 73 個計劃",
+    "footerTop": 775,
+    "expiry": [
+      {
+        "text": "1個月內 · 急單",
+        "top": 674,
+        "bottom": 710,
+        "height": 36
+      },
+      {
+        "text": "2–3個月內",
+        "top": 674,
+        "bottom": 710,
+        "height": 36
+      },
+      {
+        "text": "4–6個月內",
+        "top": 718,
+        "bottom": 754,
+        "height": 36
+      },
+      {
+        "text": "半年以上／不清楚",
+        "top": 718,
+        "bottom": 754,
+        "height": 36
+      }
+    ],
+    "overlap": true,
     "gamingClass": "inline-flex min-h-[36px] items-center justify-center rounded-xl border px-3 py-1.5 text-center text-[13px] leading-tight transition-all border-slate-200 bg-white font-medium text-slate-700 hover:border-blue-300 hover:bg-slate-50/70",
     "hasSort": false,
     "hasAddressHint": false,
@@ -26,8 +53,35 @@
     "backdropZ": "40",
     "fabZ": "30",
     "bodyOverflow": "hidden",
-    "confirm": "♡淨係睇收藏",
-    "overlap": false,
+    "confirm": "睇 87 個計劃",
+    "footerTop": 775,
+    "expiry": [
+      {
+        "text": "1個月內 · 急單",
+        "top": 547,
+        "bottom": 583,
+        "height": 36
+      },
+      {
+        "text": "2–3個月內",
+        "top": 547,
+        "bottom": 583,
+        "height": 36
+      },
+      {
+        "text": "4–6個月內",
+        "top": 591,
+        "bottom": 627,
+        "height": 36
+      },
+      {
+        "text": "半年以上／不清楚",
+        "top": 591,
+        "bottom": 627,
+        "height": 36
+      }
+    ],
+    "overlap": true,
     "gamingClass": "",
     "hasSort": false,
     "hasAddressHint": false,
@@ -35,7 +89,7 @@
   },
   "en": {
     "title": "Filters",
-    "text": "Filters ♡ Saved only ✕ Plan type Fibre Mobile Business 5G home broadband Housing type All Public HOS Private Village New intake Current broadband provider HKBN Netvigator HGC SmarTone CMHK i-CABLE New / None Preferred provider (optional) Optional All providers HKBN Netvigator HGC SmarTone CMHK i-CABLE Contract expiry Within 1 mo 2–3 months 4–6 months 6+ mos / Unsure Speed requirement Any speed 1000M / 1G 2.5G / 10G Gaming line Search plans Reset Show 73 plans",
+    "text": "Filters ♡ Saved only ✕ Plan type Fibre Mobile Business 5G home Housing type All Public HOS Private Village New intake Current broadband provider HKBN Netvigator HGC SmarTone CMHK i-CABLE New / None Preferred provider (optional) Optional All providers HKBN Netvigator HGC SmarTone CMHK i-CABLE Contract expiry Within 1 mo 2–3 months 4–6 months 6+ mos / Unsure Speed requirement Any speed 1000M / 1G 2.5G / 10G Gaming line Search plans Reset Show 73 plans",
     "height": 743,
     "top": 101,
     "sheetZ": "50",
@@ -43,6 +97,33 @@
     "fabZ": "30",
     "bodyOverflow": "hidden",
     "confirm": "Show 73 plans",
+    "footerTop": 775,
+    "expiry": [
+      {
+        "text": "Within 1 mo",
+        "top": 674,
+        "bottom": 710,
+        "height": 36
+      },
+      {
+        "text": "2–3 months",
+        "top": 674,
+        "bottom": 710,
+        "height": 36
+      },
+      {
+        "text": "4–6 months",
+        "top": 718,
+        "bottom": 754,
+        "height": 36
+      },
+      {
+        "text": "6+ mos / Unsure",
+        "top": 718,
+        "bottom": 754,
+        "height": 36
+      }
+    ],
     "overlap": true,
     "gamingClass": "inline-flex min-h-[36px] items-center justify-center rounded-xl border px-3 py-1.5 text-center text-[13px] leading-tight transition-all border-slate-200 bg-white font-medium text-slate-700 hover:border-blue-300 hover:bg-slate-50/70",
     "hasSort": false,
@@ -65,7 +146,34 @@
     "backdropZ": "40",
     "fabZ": "30",
     "bodyOverflow": "hidden",
-    "confirm": "♡淨係睇收藏",
+    "confirm": "睇 73 個計劃",
+    "footerTop": 763,
+    "expiry": [
+      {
+        "text": "1個月內 · 急單",
+        "top": 581,
+        "bottom": 617,
+        "height": 36
+      },
+      {
+        "text": "2–3個月內",
+        "top": 581,
+        "bottom": 617,
+        "height": 36
+      },
+      {
+        "text": "4–6個月內",
+        "top": 581,
+        "bottom": 617,
+        "height": 36
+      },
+      {
+        "text": "半年以上／不清楚",
+        "top": 581,
+        "bottom": 617,
+        "height": 36
+      }
+    ],
     "overlap": false,
     "gamingClass": "inline-flex min-h-[36px] items-center justify-center rounded-xl border px-3 py-1.5 text-center text-[13px] leading-tight transition-all border-slate-200 bg-white font-medium text-slate-700 hover:border-blue-300 hover:bg-slate-50/70",
     "hasSort": false,

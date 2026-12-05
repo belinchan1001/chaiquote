@@ -23,7 +23,9 @@ function sheetFacts() {
   return page.evaluate(() => {
     const sheet = document.querySelector("[data-filter-sheet] [role='dialog']");
     const fab = document.querySelector(".guide-fab");
-    const confirm = [...document.querySelectorAll("[data-filter-sheet] button")].find((node) => /睇|Show|無符合|No matching/.test(node.textContent || ""));
+    const confirm = [...document.querySelectorAll("[data-filter-sheet] button")].find((node) => /^(睇 |Show |無符合|No matching)/.test((node.textContent || "").trim()));
+    const footer = confirm?.parentElement;
+    const expiry = [...document.querySelectorAll("[data-filter-sheet] button")].filter((node) => /Within 1 mo|2–3 months|4–6 months|6\+ mos|1個月內|2–3個月|4–6個月|半年以上/.test(node.textContent || ""));
     const gaming = [...document.querySelectorAll("[data-filter-sheet] button")].find((node) => /電競神線|Gaming line/.test(node.textContent || ""));
     const sheetRect = sheet?.getBoundingClientRect();
     const confirmRect = confirm?.getBoundingClientRect();
@@ -41,6 +43,11 @@ function sheetFacts() {
       fabZ: fab ? getComputedStyle(fab).zIndex : null,
       bodyOverflow: document.body.style.overflow,
       confirm: (confirm?.textContent || "").trim(),
+      footerTop: footer ? Math.round(footer.getBoundingClientRect().top) : null,
+      expiry: expiry.map((node) => {
+        const rect = node.getBoundingClientRect();
+        return { text: (node.textContent || "").trim(), top: Math.round(rect.top), bottom: Math.round(rect.bottom), height: Math.round(rect.height) };
+      }),
       overlap,
       gamingClass: gaming?.className ?? "",
       hasSort: /點排|月費由低至高/.test(sheet?.innerText || ""),
@@ -126,6 +133,8 @@ await writeFile(
     "English fibre",
     "",
     `- Sheet title: ${en.title}`,
+    `- Footer top Y: ${en.footerTop}`,
+    `- Expiry chips: ${JSON.stringify(en.expiry)}`,
     `- H1 after close: ${toolbar.h1}`,
     `- Toolbar: ${toolbar.label} background ${toolbar.background}`,
     "",
