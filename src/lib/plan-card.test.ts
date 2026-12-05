@@ -56,8 +56,8 @@ describe("plan card corner brand", () => {
     );
     assert.doesNotMatch(card, /CertifiedStaffNote[\s\S]{0,120}businessDisclaimer/);
 
-    assert.match(card, /<article[\s\S]*plan\.quotePick && "plan-card-shine"/);
-    assert.match(card, /plan\.quotePick \? <span className="foil" aria-hidden="true" \/> : null/);
+    assert.match(card, /<article[\s\S]*flashClock && "plan-card-shine"/);
+    assert.match(card, /flashClock \? <span className="foil" aria-hidden="true" \/> : null/);
     assert.match(card, /registerFoilCard/);
     assert.equal([...card.matchAll(/className="foil"/g)].length, 1);
     assert.doesNotMatch(card, /watermark|brand-foil|plan-card-watermark|foil-mark|face-watermark/i);

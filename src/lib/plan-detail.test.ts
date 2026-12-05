@@ -87,8 +87,8 @@ describe("plan detail share landing", () => {
     assert.doesNotMatch(page, /function PlanDetailPending[\s\S]{0,800}plan-card-shine/);
     assert.doesNotMatch(page, /is-foil-sweep|playFoilSweep|is-featured/);
 
-    assert.match(card, /<article[\s\S]*plan\.quotePick && "plan-card-shine"/);
-    assert.match(card, /plan\.quotePick \? <span className="foil" aria-hidden="true" \/> : null/);
+    assert.match(card, /<article[\s\S]*flashClock && "plan-card-shine"/);
+    assert.match(card, /flashClock \? <span className="foil" aria-hidden="true" \/> : null/);
     assert.match(card, /registerFoilCard/);
 
     assert.doesNotMatch(home, /plan-card-shine|className="foil"|registerFoilCard/);

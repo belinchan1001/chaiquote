@@ -67,8 +67,8 @@ describe("scroll-driven 齊Quote foil", () => {
     const css = readFileSync(join(here, "../styles.css"), "utf8");
 
     assert.match(card, /registerFoilCard/);
-    assert.match(card, /plan\.quotePick && "plan-card-shine"/);
-    assert.match(card, /plan\.quotePick \? <span className="foil"/);
+    assert.match(card, /flashClock && "plan-card-shine"/);
+    assert.match(card, /flashClock \? <span className="foil"/);
     assert.match(detail, /<PlanCard plan=\{plan\} \/>/);
     assert.doesNotMatch(detail, /className="foil"/);
     assert.doesNotMatch(card, /addEventListener\(\s*["']scroll["']/);
