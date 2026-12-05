@@ -615,8 +615,8 @@ function PlansPage() {
     <div className="plans-layout mx-auto max-w-6xl px-3 pb-6 sm:px-4 sm:py-6">
       <JsonLd data={categoryJsonLd(search.cat)} />
       <PageBackButton />
-      <div className="flex h-7 items-center justify-between gap-2">
-        <h1 className="min-w-0 truncate text-lg font-bold leading-none text-slate-900">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+        <h1 className="min-w-0 basis-full text-lg font-bold leading-tight text-slate-900 sm:basis-auto sm:flex-1">
           {broadbandHero ? broadbandHero.h1 : categoryLabel(search.cat)}
         </h1>
         <p className="shrink-0 text-[11px] leading-none text-slate-500">
@@ -640,7 +640,7 @@ function PlansPage() {
                 ? "Enter an estate, building or street to check coverage…"
                 : "輸入屋苑、大廈或街道查覆蓋…"
             }
-            inputClassName="h-11 rounded-xl border border-slate-200 bg-white px-3.5 pl-9 pr-9 text-sm shadow-none placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
+            inputClassName="h-11 rounded-xl border border-slate-200 bg-white px-3.5 pl-9 pr-9 text-sm shadow-none placeholder:text-xs placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:placeholder:text-sm"
             value={estateDraft}
             onChange={setEstateDraft}
             onSelect={(item) => {
@@ -672,7 +672,7 @@ function PlansPage() {
             </button>
           ) : null}
         </div>
-        <div className="no-scrollbar -mx-3 flex h-9 items-center gap-1.5 overflow-x-auto px-3 whitespace-nowrap" data-scenario-chips>
+        <div className="no-scrollbar -mx-3 flex flex-wrap items-center gap-1.5 px-3" data-scenario-chips>
           <FilterLink selected={!scenarioOn} search={allSearch} className={quickPill(!scenarioOn)}>
             {locale === "en" ? "All" : "全部"}
           </FilterLink>

@@ -232,13 +232,12 @@ const LIMITS_CMHK_YOUTH =
 const LIMITS_CMHK_3HK =
   "須核對現用 3香港客戶身份，只適用於由 3香港轉台之客戶。實際月費、數據用量及轉台條款以電訊商確認為準。";
 const LIMITS_CMHK_TRIAL = "優惠代碼互斥；部分至 2026/09/30。實際月費、數據用量及轉台條款以電訊商確認為準。";
-const LIMITS_CMHK_LOW = "限時計劃至 2026/09/30。實際月費、數據用量及轉台條款以電訊商確認為準。";
+const LIMITS_CMHK_LOW = "實際月費、數據用量及轉台條款以電訊商確認為準。";
 const LIMITS_CMHK_ULTIMATE36 = "轉台免 6 個月月費至 2026/09/30。實際月費、數據用量及轉台條款以電訊商確認為準。";
 const LIMITS_CMHK_LIMITED = "限時計劃。實際月費、數據用量及轉台條款以電訊商確認為準。";
 const PERK_CMHK_ADMIN_PORT = "轉台可豁免每月行政費 HK$18";
 const PERK_CMHK_ADMIN_STUDENT = "轉台或學生上台可豁免每月行政費 HK$18";
 const PERK_CMHK_ADMIN_WAIVED = "豁免每月行政費 HK$18";
-const PERK_CMHK_ADMIN_LIMITED = "每月行政費 HK$18，限時可豁免（至 2026/09/30）";
 const PERK_CMHK_ADMIN = "每月行政費 HK$18";
 const PERK_CSL_ADMIN = "每月行政費 HK$18";
 const PERK_CSL_CLUB = "2,000 The Club 積分";
@@ -2952,7 +2951,7 @@ export const PLANS: Plan[] = [
     install: "不適用",
     housing: "all",
     network: "4G（最高 42Mbps）",
-    perks: ["限時計劃至 2026/09/30", PERK_CMHK_ADMIN_LIMITED],
+    perks: [],
     limits: LIMITS_CMHK_LOW,
     bestFor: "適合備用卡、極輕用量",
   },
@@ -2971,7 +2970,7 @@ export const PLANS: Plan[] = [
     install: "不適用",
     housing: "all",
     network: "4G（最高 21Mbps）",
-    perks: ["3GB 加額外 3GB，合共 6GB", "限時計劃至 2026/09/30", PERK_CMHK_ADMIN_LIMITED],
+    perks: ["3GB 加額外 3GB，合共 6GB"],
     limits: LIMITS_CMHK_LOW,
     bestFor: "適合備用卡、比 3GB 版需要多一點數據",
   },
