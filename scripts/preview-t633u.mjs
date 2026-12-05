@@ -58,6 +58,19 @@ function sheetFacts() {
 }
 
 await openPlans("/plans?cat=broadband");
+await page.waitForFunction(() => document.querySelector("[data-plan-card] [aria-live='off'] span"));
+const flash = await page.evaluate(() => {
+  const card = document.querySelector("[data-plan-card]");
+  const style = card ? getComputedStyle(card) : null;
+  return {
+    name: (card?.querySelector("h3")?.innerText || "").replace(/\s+/g, " ").trim(),
+    shine: card?.classList.contains("plan-card-shine") ?? false,
+    foil: Boolean(card?.querySelector(".foil")),
+    border: style?.borderTopWidth ?? null,
+    clock: Boolean(card?.querySelector("[aria-live='off']")),
+  };
+});
+await page.screenshot({ path: new URL("mobile-390-broadband-flash.png", outDir).pathname });
 await openSheet();
 const zh = await sheetFacts();
 await page.screenshot({ path: new URL("mobile-390-broadband-filter-zh.png", outDir).pathname });
@@ -88,6 +101,15 @@ await page.goto(`${base}/plans?cat=broadband&lang=en&exclude=hkbn`, { waitUntil:
 await page.waitForFunction(() => /fibre|Fiber|broadband/i.test(document.querySelector("[data-plan-card] h3")?.innerText || ""));
 await page.evaluate(() => window.scrollTo(0, 0));
 const h1 = await page.locator("h1").innerText();
+const plain = await page.evaluate(() => {
+  const card = document.querySelector("[data-plan-card]");
+  return {
+    name: (card?.querySelector("h3")?.innerText || "").replace(/\s+/g, " ").trim(),
+    shine: card?.classList.contains("plan-card-shine") ?? false,
+    foil: Boolean(card?.querySelector(".foil")),
+    clock: Boolean(card?.querySelector("[aria-live='off']")),
+  };
+});
 await page.screenshot({ path: new URL("mobile-390-broadband-en-toolbar.png", outDir).pathname });
 const toolbar = await page.evaluate(() => {
   const button = [...document.querySelectorAll("button")].find((node) => /Filters/.test(node.textContent || ""));
@@ -101,7 +123,7 @@ await openSheet();
 const desktop = await sheetFacts();
 await page.screenshot({ path: new URL("desktop-1440-broadband-filter.png", outDir).pathname });
 
-const report = { zh, afterEsc, afterBackdrop, mobile, en, h1, toolbar, desktop };
+const report = { zh, afterEsc, afterBackdrop, mobile, en, h1, toolbar, plain, flash, desktop };
 await writeFile(new URL("measurements.json", outDir), JSON.stringify(report, null, 2));
 await writeFile(
   new URL("measurements.md", outDir),
@@ -135,6 +157,9 @@ await writeFile(
     `- Sheet title: ${en.title}`,
     `- Footer top Y: ${en.footerTop}`,
     `- Expiry chips: ${JSON.stringify(en.expiry)}`,
+    `- Expiry fully above footer: ${(en.expiry || []).every((chip) => chip.bottom <= en.footerTop)}`,
+    `- First flash card: ${JSON.stringify(flash)}`,
+    `- First card after Hide HKBN: ${JSON.stringify(plain)}`,
     `- H1 after close: ${toolbar.h1}`,
     `- Toolbar: ${toolbar.label} background ${toolbar.background}`,
     "",

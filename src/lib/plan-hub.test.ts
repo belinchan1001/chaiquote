@@ -222,7 +222,7 @@ describe("plan category hub", () => {
     assert.match(plans, /t\("businessHubSummary"/);
     assert.doesNotMatch(plans, /planQuoteCta|<QuoteLink/);
     assert.doesNotMatch(plans, /leading-relaxed text-muted">\s*\{t\("broadbandHubSummary"/);
-    assert.match(card, /<article[\s\S]*plan\.quotePick && "plan-card-shine"/);
+    assert.match(card, /<article[\s\S]*flashClock && "plan-card-shine"/);
     assert.match(card, /<QuoteLink plan=\{plan\}/);
     assert.match(card, /WhatsApp 問呢個計劃/);
     assert.doesNotMatch(card, /feeSummaryTitle|hubSummaryBullets|planQuoteCta/);

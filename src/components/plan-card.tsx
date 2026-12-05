@@ -17,6 +17,7 @@ import {
   formatFee,
   formatPrepaidShort,
   isNetvigatorVillage,
+  isOfferExpired,
   type Plan,
 } from "@/lib/plans";
 import { parseEstateParam, parseHousingParam } from "@/lib/related-plans";
@@ -96,12 +97,14 @@ export function PlanCard({ plan, imagePriority = false }: { plan: Plan; imagePri
     },
   });
 
+  const flashClock = Boolean(plan.offerEndsAt) && !isOfferExpired(plan);
+
   useEffect(() => {
-    if (!plan.quotePick) return;
+    if (!flashClock) return;
     const el = shineRef.current;
     if (!el) return;
     return registerFoilCard(el);
-  }, [plan.quotePick, plan.id]);
+  }, [flashClock, plan.id]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -137,10 +140,10 @@ export function PlanCard({ plan, imagePriority = false }: { plan: Plan; imagePri
       className={cn(
         "relative flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all hover:border-blue-300 hover:shadow-md",
         esportsGlow && "plan-card-esports",
-        plan.quotePick && "plan-card-shine",
+        flashClock && "plan-card-shine",
       )}
     >
-      {plan.quotePick ? <span className="foil" aria-hidden="true" /> : null}
+      {flashClock ? <span className="foil" aria-hidden="true" /> : null}
       <div>
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-1.5">

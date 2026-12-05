@@ -219,8 +219,8 @@ describe("齊Quote pick badge", () => {
     const css = readFileSync(join(here, "../styles.css"), "utf8");
     const card = readFileSync(join(here, "../components/plan-card.tsx"), "utf8");
 
-    assert.match(card, /<article[\s\S]*plan\.quotePick && "plan-card-shine"/);
-    assert.match(card, /plan\.quotePick \? <span className="foil"/);
+    assert.match(card, /<article[\s\S]*flashClock && "plan-card-shine"/);
+    assert.match(card, /flashClock \? <span className="foil"/);
     assert.match(card, /registerFoilCard/);
     assert.doesNotMatch(card, /is-featured/);
     assert.doesNotMatch(card, /formatFee\(plan\.monthlyFee\)[\s\S]{0,200}(plan-card-shine|className="foil")/);

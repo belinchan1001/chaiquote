@@ -118,7 +118,7 @@ describe("plan list fade-up", () => {
     assert.doesNotMatch(fade, /setListEntering/);
     assert.doesNotMatch(fade, /behavior:\s*"smooth"/);
 
-    assert.match(card, /<article[\s\S]*plan\.quotePick && "plan-card-shine"/);
+    assert.match(card, /<article[\s\S]*flashClock && "plan-card-shine"/);
     assert.match(card, /<QuoteLink plan=\{plan\}/);
     assert.match(card, /toggleCompare\(plan\.id\)/);
     assert.match(card, /toggleSaved\(plan\.id\)/);

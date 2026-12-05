@@ -194,7 +194,7 @@ export function IntakeFields({
         {currentError ? <p className="py-2 text-sm text-hot">{currentError}</p> : null}
         {group(
           targetTitle,
-          zh ? "選填" : "Optional",
+          undefined,
           "flex flex-wrap gap-2",
           orderedTargets.map((option) => {
             const blocked = isTargetConflict(current, option.id);

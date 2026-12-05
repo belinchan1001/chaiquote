@@ -10,7 +10,6 @@ import { resolvedHousing } from "@/components/housing-guess";
 import { IntakeFields } from "@/components/intake-fields";
 import { FilterLink, chipRowClass } from "@/components/filter-link";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { useDesk, useHydrateDesk } from "@/lib/desk";
 import { cn } from "@/lib/utils";
 import { useI18n, usePageTitle } from "@/lib/i18n";
@@ -424,7 +423,12 @@ function PlansPage() {
       const selected = search.housing === item.id;
       scenarioChips.push({
         key: item.id,
-        label: t(item.label),
+        label:
+          locale === "en" && item.id === "public"
+            ? "Public"
+            : locale === "en" && item.id === "village"
+              ? "Village"
+              : t(item.label),
         selected,
         search: scenarioSearch({ housing: selected ? undefined : item.id }),
       });
@@ -433,7 +437,7 @@ function PlansPage() {
       const intakeOn = Boolean(search.intake);
       scenarioChips.push({
         key: "intake",
-        label: t("navNewIntake"),
+        label: locale === "en" ? "New intake" : t("navNewIntake"),
         selected: intakeOn,
         search: scenarioSearch({ intake: intakeOn ? undefined : true }),
       });
@@ -671,7 +675,7 @@ function PlansPage() {
             </button>
           ) : null}
         </div>
-        <div className="no-scrollbar -mx-3 flex flex-wrap items-center gap-1.5 px-3" data-scenario-chips>
+        <div className="no-scrollbar -mx-3 flex h-9 items-center gap-1.5 overflow-x-auto px-3 whitespace-nowrap" data-scenario-chips>
           <FilterLink selected={!scenarioOn} search={allSearch} className={quickPill(!scenarioOn)}>
             {locale === "en" ? "All" : "全部"}
           </FilterLink>
@@ -768,12 +772,6 @@ function PlansPage() {
             esports={intake.esports}
             onEsports={(next) => applyIntake({ esports: next, fibreSpeed: next ? "2500" : "any" })}
           />
-          <div className="py-2.5">
-            <label className="block text-xs font-semibold text-slate-600">
-              {t("searchPlan")}
-              <Input className="mt-2.5" value={qDraft} placeholder={t("searchPlanPh")} onChange={(e) => setQDraft(e.target.value)} />
-            </label>
-          </div>
         </FilterSheet>
         <div className="flex h-9 items-center justify-between gap-2">
           <p className="min-w-0 truncate text-sm text-slate-600" aria-live="polite">

@@ -26,11 +26,14 @@ English fibre
 
 - Sheet title: Filters
 - Footer top Y: 775
-- Expiry chips: [{"text":"Within 1 mo","top":674,"bottom":710,"height":36},{"text":"2–3 months","top":674,"bottom":710,"height":36},{"text":"4–6 months","top":718,"bottom":754,"height":36},{"text":"6+ mos / Unsure","top":718,"bottom":754,"height":36}]
+- Expiry chips: [{"text":"Within 1 mo","top":673,"bottom":709,"height":36},{"text":"2–3 months","top":673,"bottom":709,"height":36},{"text":"4–6 months","top":717,"bottom":753,"height":36},{"text":"6+ mos / Unsure","top":717,"bottom":753,"height":36}]
+- Expiry fully above footer: true
+- First flash card: {"name":"1000M 限時快閃連 Wi-Fi 7（36 個月）","shine":true,"foil":true,"border":"3px","clock":true}
+- First card after Hide HKBN: {"name":"1000M fibre with home phone and Wi-Fi 7 router (36 months)","shine":false,"foil":false,"clock":false}
 - H1 after close: Compare Hong Kong fibre broadband quotes
 - Toolbar: Filters (1) background oklch(0.97 0.014 254.604)
 
 Desktop 1440
 
-- Sheet height: 765px, top Y: 68
+- Sheet height: 744px, top Y: 78
 - Confirm: 睇 73 個計劃

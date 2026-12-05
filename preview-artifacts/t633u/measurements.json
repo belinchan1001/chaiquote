@@ -1,7 +1,7 @@
 {
   "zh": {
     "title": "篩選條件",
-    "text": "篩選條件 ♡ 淨係睇收藏 ✕ 計劃類型 光纖寬頻 手機月費 商業寬頻 5G 家居寬頻 樓宇類型 全部 公屋 居屋 私人樓 村屋 新入伙 現時用緊邊間寬頻？ 香港寬頻 網上行 HGC 環電 數碼通 中國移動香港 有線寬頻 新開戶／無用緊 心水／目標電訊商（選填） 選填 不限／睇晒所有 香港寬頻 網上行 HGC 環電 數碼通 中國移動香港 有線寬頻 合約幾時到期？ 1個月內 · 急單 2–3個月內 4–6個月內 半年以上／不清楚 網速需求 速度不限 1000M / 1G 2.5G / 10G 電競神線 搜計劃 重設 睇 73 個計劃",
+    "text": "篩選條件 ♡ 淨係睇收藏 ✕ 計劃類型 光纖寬頻 手機月費 商業寬頻 5G 家居寬頻 樓宇類型 全部 公屋 居屋 私人樓 村屋 新入伙 現時用緊邊間寬頻？ 香港寬頻 網上行 HGC 環電 數碼通 中國移動香港 有線寬頻 新開戶／無用緊 心水／目標電訊商（選填） 不限／睇晒所有 香港寬頻 網上行 HGC 環電 數碼通 中國移動香港 有線寬頻 合約幾時到期？ 1個月內 · 急單 2–3個月內 4–6個月內 半年以上／不清楚 網速需求 速度不限 1000M / 1G 2.5G / 10G 電競神線 重設 睇 73 個計劃",
     "height": 743,
     "top": 101,
     "sheetZ": "50",
@@ -13,26 +13,26 @@
     "expiry": [
       {
         "text": "1個月內 · 急單",
-        "top": 674,
-        "bottom": 710,
+        "top": 673,
+        "bottom": 709,
         "height": 36
       },
       {
         "text": "2–3個月內",
-        "top": 674,
-        "bottom": 710,
+        "top": 673,
+        "bottom": 709,
         "height": 36
       },
       {
         "text": "4–6個月內",
-        "top": 718,
-        "bottom": 754,
+        "top": 717,
+        "bottom": 753,
         "height": 36
       },
       {
         "text": "半年以上／不清楚",
-        "top": 718,
-        "bottom": 754,
+        "top": 717,
+        "bottom": 753,
         "height": 36
       }
     ],
@@ -46,7 +46,7 @@
   "afterBackdrop": "",
   "mobile": {
     "title": "篩選條件",
-    "text": "篩選條件 ♡ 淨係睇收藏 ✕ 計劃類型 光纖寬頻 手機月費 商業寬頻 5G 家居寬頻 現時手機用緊邊間？ csl. / 1O1O 數碼通 中國移動香港 3香港 香港寬頻 其他 新號碼 心水／目標電訊商（選填） 選填 不限／睇晒所有 csl. / 1O1O 數碼通 中國移動香港 3香港 香港寬頻 合約幾時到期？ 1個月內 · 急單 2–3個月內 4–6個月內 半年以上／不清楚 計劃特色／數據需求 5G 全速無限 4.5G 平價入門 帶號轉台 MNP 學生優惠 大灣區數據 長者優惠 30G 本地數據以下 30G 至 100G 本地數據 三地共用數據 搜計劃 重設 睇 87 個計劃",
+    "text": "篩選條件 ♡ 淨係睇收藏 ✕ 計劃類型 光纖寬頻 手機月費 商業寬頻 5G 家居寬頻 現時手機用緊邊間？ csl. / 1O1O 數碼通 中國移動香港 3香港 香港寬頻 其他 新號碼 心水／目標電訊商（選填） 不限／睇晒所有 csl. / 1O1O 數碼通 中國移動香港 3香港 香港寬頻 合約幾時到期？ 1個月內 · 急單 2–3個月內 4–6個月內 半年以上／不清楚 計劃特色／數據需求 5G 全速無限 4.5G 平價入門 帶號轉台 MNP 學生優惠 大灣區數據 長者優惠 30G 本地數據以下 30G 至 100G 本地數據 三地共用數據 重設 睇 87 個計劃",
     "height": 743,
     "top": 101,
     "sheetZ": "50",
@@ -58,26 +58,26 @@
     "expiry": [
       {
         "text": "1個月內 · 急單",
-        "top": 547,
-        "bottom": 583,
+        "top": 546,
+        "bottom": 582,
         "height": 36
       },
       {
         "text": "2–3個月內",
-        "top": 547,
-        "bottom": 583,
+        "top": 546,
+        "bottom": 582,
         "height": 36
       },
       {
         "text": "4–6個月內",
-        "top": 591,
-        "bottom": 627,
+        "top": 590,
+        "bottom": 626,
         "height": 36
       },
       {
         "text": "半年以上／不清楚",
-        "top": 591,
-        "bottom": 627,
+        "top": 590,
+        "bottom": 626,
         "height": 36
       }
     ],
@@ -89,7 +89,7 @@
   },
   "en": {
     "title": "Filters",
-    "text": "Filters ♡ Saved only ✕ Plan type Fibre Mobile Business 5G home Housing type All Public HOS Private Village New intake Current broadband provider HKBN Netvigator HGC SmarTone CMHK i-CABLE New / None Preferred provider (optional) Optional All providers HKBN Netvigator HGC SmarTone CMHK i-CABLE Contract expiry Within 1 mo 2–3 months 4–6 months 6+ mos / Unsure Speed requirement Any speed 1000M / 1G 2.5G / 10G Gaming line Search plans Reset Show 73 plans",
+    "text": "Filters ♡ Saved only ✕ Plan type Fibre Mobile Business 5G home Housing type All Public HOS Private Village New intake Current broadband provider HKBN Netvigator HGC SmarTone CMHK i-CABLE New / None Preferred provider (optional) All providers HKBN Netvigator HGC SmarTone CMHK i-CABLE Contract expiry Within 1 mo 2–3 months 4–6 months 6+ mos / Unsure Speed requirement Any speed 1000M / 1G 2.5G / 10G Gaming line Reset Show 73 plans",
     "height": 743,
     "top": 101,
     "sheetZ": "50",
@@ -101,26 +101,26 @@
     "expiry": [
       {
         "text": "Within 1 mo",
-        "top": 674,
-        "bottom": 710,
+        "top": 673,
+        "bottom": 709,
         "height": 36
       },
       {
         "text": "2–3 months",
-        "top": 674,
-        "bottom": 710,
+        "top": 673,
+        "bottom": 709,
         "height": 36
       },
       {
         "text": "4–6 months",
-        "top": 718,
-        "bottom": 754,
+        "top": 717,
+        "bottom": 753,
         "height": 36
       },
       {
         "text": "6+ mos / Unsure",
-        "top": 718,
-        "bottom": 754,
+        "top": 717,
+        "bottom": 753,
         "height": 36
       }
     ],
@@ -137,40 +137,53 @@
     "background": "oklch(0.97 0.014 254.604)",
     "h1": "Compare Hong Kong fibre broadband quotes"
   },
+  "plain": {
+    "name": "1000M fibre with home phone and Wi-Fi 7 router (36 months)",
+    "shine": false,
+    "foil": false,
+    "clock": false
+  },
+  "flash": {
+    "name": "1000M 限時快閃連 Wi-Fi 7（36 個月）",
+    "shine": true,
+    "foil": true,
+    "border": "3px",
+    "clock": true
+  },
   "desktop": {
     "title": "篩選條件",
-    "text": "篩選條件 ♡ 淨係睇收藏 ✕ 計劃類型 光纖寬頻 手機月費 商業寬頻 5G 家居寬頻 樓宇類型 全部 公屋 居屋 私人樓 村屋 新入伙 現時用緊邊間寬頻？ 香港寬頻 網上行 HGC 環電 數碼通 中國移動香港 有線寬頻 新開戶／無用緊 心水／目標電訊商（選填） 選填 不限／睇晒所有 香港寬頻 網上行 HGC 環電 數碼通 中國移動香港 有線寬頻 合約幾時到期？ 1個月內 · 急單 2–3個月內 4–6個月內 半年以上／不清楚 網速需求 速度不限 1000M / 1G 2.5G / 10G 電競神線 搜計劃 重設 睇 73 個計劃",
-    "height": 765,
-    "top": 68,
+    "text": "篩選條件 ♡ 淨係睇收藏 ✕ 計劃類型 光纖寬頻 手機月費 商業寬頻 5G 家居寬頻 樓宇類型 全部 公屋 居屋 私人樓 村屋 新入伙 現時用緊邊間寬頻？ 香港寬頻 網上行 HGC 環電 數碼通 中國移動香港 有線寬頻 新開戶／無用緊 心水／目標電訊商（選填） 不限／睇晒所有 香港寬頻 網上行 HGC 環電 數碼通 中國移動香港 有線寬頻 合約幾時到期？ 1個月內 · 急單 2–3個月內 4–6個月內 半年以上／不清楚 網速需求 速度不限 1000M / 1G 2.5G / 10G 電競神線 重設 睇 73 個計劃",
+    "height": 744,
+    "top": 78,
     "sheetZ": "50",
     "backdropZ": "40",
     "fabZ": "30",
     "bodyOverflow": "hidden",
     "confirm": "睇 73 個計劃",
-    "footerTop": 763,
+    "footerTop": 752,
     "expiry": [
       {
         "text": "1個月內 · 急單",
-        "top": 581,
-        "bottom": 617,
+        "top": 591,
+        "bottom": 627,
         "height": 36
       },
       {
         "text": "2–3個月內",
-        "top": 581,
-        "bottom": 617,
+        "top": 591,
+        "bottom": 627,
         "height": 36
       },
       {
         "text": "4–6個月內",
-        "top": 581,
-        "bottom": 617,
+        "top": 591,
+        "bottom": 627,
         "height": 36
       },
       {
         "text": "半年以上／不清楚",
-        "top": 581,
-        "bottom": 617,
+        "top": 591,
+        "bottom": 627,
         "height": 36
       }
     ],

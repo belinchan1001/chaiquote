@@ -186,7 +186,7 @@ describe("port-in intake", () => {
 
     const page = readFileSync(join(here, "../routes/plans.tsx"), "utf8");
     assert.match(page, /id: "hos", label: "housingHos"/);
-    assert.match(page, /label: t\("navNewIntake"\)/);
+    assert.match(page, /locale === "en" \? "New intake" : t\("navNewIntake"\)/);
     assert.match(page, /intake: intakeOn \? undefined : true/);
     assert.match(page, /targetOptionsForPlans\(\s*search\.cat,/);
     assert.match(page, /provider: undefined, providers: undefined/);
