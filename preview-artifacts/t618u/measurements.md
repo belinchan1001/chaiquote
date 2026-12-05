@@ -1,17 +1,24 @@
 # t618u / t619u local preview measurements
 
 Origin: http://127.0.0.1:8080
-Measured: 2026-12-05T02:40:58.168Z
+Measured: 2026-12-05T03:03:59.687Z
 
 ## /plans?cat=broadband at 390×844, not scrolled
 
 - Header height: 56px
 - Control stack bottom (notice): 249px
-- First plan card top Y: 297
-- First WhatsApp button bottom Y: 667
+- First plan card top Y: 263
+- First WhatsApp button bottom Y: 633
 - Fee visible: HK$98
 - Button inside first screen: true
 - Header DOM copies of 「齊Quote AI (測試版)」: 1
+- Full reference sentence between notice and first card: false
+
+## /plans?cat=mobile at 390×844
+
+- Card top: 263
+- WhatsApp bottom: 537
+- Full reference sentence between notice and first card: false
 
 ## SEO / GEO
 
@@ -27,12 +34,13 @@ Measured: 2026-12-05T02:40:58.168Z
 
 ## /go/public at 390×844
 
-- Card top: 297
-- WhatsApp bottom: 667
+- Card top: 263
+- WhatsApp bottom: 633
 - Inside first screen: true
+- Full reference sentence between notice and first card: false
 
 ## Desktop 1440×900
 
 - Grid columns: 362.656px 362.672px 362.656px
-- WhatsApp tops: 828, 828, 828
+- WhatsApp tops: 809, 809, 809
 - Aligned: true

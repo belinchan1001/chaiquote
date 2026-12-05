@@ -878,7 +878,6 @@ function PlansPage() {
       ) : null}
 
       {showCoverageCheck ? <p className="mt-2 text-xs text-subtle">{t("coverageCheck")}</p> : null}
-      <p className="mt-1 text-[11px] leading-snug text-slate-500">{t("referencePrice")}</p>
 
       {rows.length === 0 ? (
         <div id="plan-list" className="mt-4 scroll-mt-24 rounded-xl bg-card px-6 py-16 text-center shadow-[var(--shadow-border)]">
@@ -1017,7 +1016,6 @@ function PlansPage() {
           </ul>
         </nav>
       ) : null}
-      <p className="mt-8 text-xs leading-relaxed text-slate-500">{t("referencePrice")}</p>
       </div>
     </div>
   );

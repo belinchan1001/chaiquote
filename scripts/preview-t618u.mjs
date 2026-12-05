@@ -13,6 +13,7 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
 await page.addInitScript(() => {
   localStorage.setItem("chaiquote-tour-done", "1");
+  localStorage.setItem("chaiquote-compare", "[]");
 });
 
 async function settle(path) {
@@ -58,8 +59,27 @@ function measure() {
   });
 }
 
+async function gapCheck() {
+  return page.evaluate((legal) => {
+    const notice = document.querySelector("[data-control-notice]");
+    const card = document.querySelector("[data-plan-card]");
+    let text = "";
+    if (notice && card) {
+      const range = document.createRange();
+      range.setStartAfter(notice);
+      range.setEndBefore(card);
+      text = range.toString().replace(/\s+/g, " ").trim();
+    }
+    return {
+      betweenText: text.slice(0, 280),
+      fullSentenceBetween: text.includes(legal),
+    };
+  }, LEGAL);
+}
+
 await settle("/plans?cat=broadband");
 const broadband = await measure();
+const broadbandGap = await gapCheck();
 await page.screenshot({ path: new URL("mobile-broadband-first.png", outDir).pathname, fullPage: false });
 
 const seo = await page.evaluate((bits) => {
@@ -78,11 +98,32 @@ const seo = await page.evaluate((bits) => {
   };
 }, FOOTER_BITS);
 
-await page.locator("[data-plan-card] summary").first().click({ force: true });
-await page.locator("[data-plan-card] button[aria-pressed]").first().click({ force: true });
-await page.waitForTimeout(400);
+await settle("/plans?cat=mobile");
+const mobile = await measure();
+const mobileGap = await gapCheck();
+
+await page.goto(`${base}/plans?cat=broadband`, { waitUntil: "networkidle" });
+await page.locator("[data-plan-card] button[aria-pressed]").first().waitFor();
+await page.waitForTimeout(600);
+await page.evaluate(() => document.querySelector("[data-plan-card] button[aria-pressed]")?.click());
+await page.waitForFunction(() => document.querySelector("[data-plan-card] button[aria-pressed='true']"));
+await page.waitForFunction(() => (document.querySelector(".compare-dock")?.innerText || "").includes("1／3"));
+await page.evaluate(() => document.querySelector("[data-plan-card] summary")?.click());
+await page.waitForFunction(() => document.querySelector("[data-plan-card] details")?.open === true);
 await page.evaluate(() => {
-  document.querySelector("[data-plan-card] details")?.scrollIntoView({ block: "center" });
+  const details = document.querySelector("[data-plan-card] details");
+  const node = [...(details?.querySelectorAll("p") ?? [])].find((el) =>
+    el.innerText.includes("以上月費及優惠為市場參考資料"),
+  );
+  (node ?? details)?.scrollIntoView({ block: "center" });
+});
+await page.waitForFunction(() => {
+  const details = document.querySelector("[data-plan-card] details");
+  const legal = details?.innerText?.includes("以上月費及優惠為市場參考資料");
+  const open = Boolean(details?.open);
+  const node = [...(details?.querySelectorAll("p") ?? [])].find((el) => el.innerText.includes("以上月費及優惠為市場參考資料"));
+  const rect = node?.getBoundingClientRect();
+  return open && legal && rect && rect.top < window.innerHeight && rect.bottom > 0;
 });
 const compared = await page.evaluate(() => {
   const bar = document.querySelector(".compare-dock");
@@ -108,6 +149,7 @@ await page.screenshot({ path: new URL("mobile-broadband-detail-compare.png", out
 await page.setViewportSize({ width: 390, height: 844 });
 await settle("/go/public");
 const publicLanding = await measure();
+const publicGap = await gapCheck();
 await page.screenshot({ path: new URL("mobile-go-public-first.png", outDir).pathname, fullPage: false });
 
 await page.setViewportSize({ width: 1440, height: 900 });
@@ -146,10 +188,18 @@ const report = {
     ...broadband,
     firstScreen: broadband.buttonInsideFirstScreen && broadband.cardTop != null && broadband.cardTop < 844,
     controlStackPx: broadband.noticeBottom,
+    fullSentenceBetweenNoticeAndCard: broadbandGap.fullSentenceBetween,
+  },
+  mobile390x844: {
+    ...mobile,
+    fullSentenceBetweenNoticeAndCard: mobileGap.fullSentenceBetween,
   },
   seo,
   compared,
-  goPublic: publicLanding,
+  goPublic: {
+    ...publicLanding,
+    fullSentenceBetweenNoticeAndCard: publicGap.fullSentenceBetween,
+  },
   desktop1440x900: desktop,
 };
 
@@ -171,6 +221,13 @@ await writeFile(
     `- Fee visible: ${broadband.feeText}`,
     `- Button inside first screen: ${broadband.buttonInsideFirstScreen}`,
     `- Header DOM copies of 「齊Quote AI (測試版)」: ${broadband.headerNameCount}`,
+    `- Full reference sentence between notice and first card: ${broadbandGap.fullSentenceBetween}`,
+    "",
+    "## /plans?cat=mobile at 390×844",
+    "",
+    `- Card top: ${mobile.cardTop}`,
+    `- WhatsApp bottom: ${mobile.whatsappBottom}`,
+    `- Full reference sentence between notice and first card: ${mobileGap.fullSentenceBetween}`,
     "",
     "## SEO / GEO",
     "",
@@ -189,6 +246,7 @@ await writeFile(
     `- Card top: ${publicLanding.cardTop}`,
     `- WhatsApp bottom: ${publicLanding.whatsappBottom}`,
     `- Inside first screen: ${publicLanding.buttonInsideFirstScreen}`,
+    `- Full reference sentence between notice and first card: ${publicGap.fullSentenceBetween}`,
     "",
     "## Desktop 1440×900",
     "",
