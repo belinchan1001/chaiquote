@@ -1,0 +1,27 @@
+{
+  "accent": "#7050D0",
+  "outline": "#D4C8F8",
+  "token": "CARRIER_EDGE.three in src/components/plan-card.tsx",
+  "mobile": {
+    "found": true,
+    "name": "3香港 | + 比較 | 分享 | 4.5G 10GB 入門（36 個月） |  | HK$58／月 · 36 個月",
+    "borderTopColor": "rgb(212, 200, 248)",
+    "borderLeftColor": "rgb(112, 80, 208)",
+    "borderTopWidth": "1px",
+    "borderLeftWidth": "4px",
+    "background": "rgb(255, 255, 255)",
+    "neighbor": "香港寬頻",
+    "neighborLeft": "rgb(0, 119, 200)"
+  },
+  "desktop": {
+    "found": true,
+    "name": "3香港 | + 比較 | 分享 | 4.5G 10GB 入門（36 個月） |  | HK$58／月 · 36 個月",
+    "borderTopColor": "rgb(212, 200, 248)",
+    "borderLeftColor": "rgb(112, 80, 208)",
+    "borderTopWidth": "1px",
+    "borderLeftWidth": "4px",
+    "background": "rgb(255, 255, 255)",
+    "neighbor": "香港寬頻",
+    "neighborLeft": "rgb(0, 119, 200)"
+  }
+}
