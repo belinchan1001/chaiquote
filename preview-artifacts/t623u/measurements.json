@@ -1,0 +1,27 @@
+{
+  "measuredAt": "2026-12-05T03:19:11.089Z",
+  "placeholder": "輸入屋苑、大廈或街道查覆蓋…",
+  "mobile": {
+    "placeholder": "輸入屋苑、大廈或街道查覆蓋…",
+    "placeholderMatches": true,
+    "chipLengths": [
+      5,
+      16,
+      23,
+      21
+    ],
+    "longOuterChip": false,
+    "accordionCollapsed": true,
+    "accordionHasLegal": true
+  },
+  "cmhk": {
+    "found": true,
+    "chips": [
+      "1000M",
+      "豁免安裝費"
+    ],
+    "longOuterChip": false,
+    "accordionHasLongPerk": true,
+    "accordionCollapsed": true
+  }
+}

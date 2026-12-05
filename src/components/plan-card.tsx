@@ -147,8 +147,13 @@ export function PlanCard({ plan, imagePriority = false }: { plan: Plan; imagePri
   }, [plan.quotePick, plan.id]);
 
   const specs = cardSpecLines(plan);
-  const face = specs.slice(0, 4);
-  const more = specs.slice(4);
+  const face: string[] = [];
+  const more: string[] = [];
+  for (const line of specs) {
+    const shown = tx(line).trim();
+    if (shown.length > 27 || face.length >= 4) more.push(line);
+    else face.push(line);
+  }
   const terms = limitDisplayLines(tx(plan.limits ?? ""));
   const notes = [plan.prepaid ? formatPrepaidShort(plan.prepaid) : "", plan.fupNote ?? "", isNetvigatorVillage(plan) ? t("villageFeeNote") : ""].filter(Boolean);
   const badge = faceBadge(plan, locale === "en" ? "en" : "zh");
@@ -252,7 +257,7 @@ export function PlanCard({ plan, imagePriority = false }: { plan: Plan; imagePri
 
         <ul className="mb-2 flex flex-wrap gap-1.5">
           {face.map((line) => (
-            <li key={line} className="rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-700">
+            <li key={line} className="max-w-full rounded-md bg-slate-100 px-2 py-1 text-xs font-medium whitespace-nowrap text-slate-700">
               {tx(line)}
             </li>
           ))}
