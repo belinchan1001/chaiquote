@@ -23,7 +23,8 @@ describe("WhatsApp pulse", () => {
     assert.doesNotMatch(header, /pulse="header"/);
     assert.match(header, /aiStaff/);
     assert.match(header, /max-sm:h-11 max-sm:px-2/);
-    assert.match(header, /aiStaffTiny/);
+    assert.match(header, /aria-label=\{t\("aiStaff"\)\}/);
+    assert.equal((header.match(/齊Quote AI \(測試版\)|\{t\("aiStaff"\)\}/g) ?? []).length, 1);
     assert.match(header, /max-sm:w-20/);
     assert.match(header, /sm:backdrop-blur-sm/);
     assert.match(widget, /wa-pulse wa-pulse-fab/);

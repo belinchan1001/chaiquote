@@ -236,11 +236,10 @@ describe("AI desk safety", () => {
     assert.match(staff, /openingTurn\(\)/);
     assert.doesNotMatch(staff, /aiWelcomeCopy|AiBetaMark|aiStaffLead/);
     assert.doesNotMatch(header, /AiBetaMark/);
-    assert.match(header, /t\("aiStaffTiny"\)/);
-    assert.match(header, /aria-labelledby="header-ai-staff"/);
-    assert.match(header, /id="header-ai-staff" className="header-ai-name">\s*\{t\("aiStaff"\)\}/);
+    assert.match(header, /aria-label=\{t\("aiStaff"\)\}/);
     assert.equal((header.match(/\{t\("aiStaff"\)\}/g) ?? []).length, 1);
-    assert.doesNotMatch(header, /aria-label=\{t\("aiStaff"\)\}/);
+    assert.doesNotMatch(header, /aiStaffTiny/);
+    assert.doesNotMatch(header, /header-ai-name/);
     assert.match(header, /\{t\("aiStaffShort"\)\}/);
     assert.doesNotMatch(header, /sr-only sm:hidden/);
     assert.match(css, /\.header-ai-name\s*\{[^}]*clip-path:\s*inset\(50%\)/);
@@ -303,7 +302,8 @@ describe("AI desk safety", () => {
     assert.match(search, /<AiFilterEntry className="pt-1" \/>/);
     assert.match(plans, /<AiFilterEntry className="pt-1" \/>/);
     assert.match(plans, /mt-3 space-y-4 rounded-lg border border-border bg-card/);
-    assert.match(header, /<span className="lg:hidden"[\s\S]*\{t\("aiStaffTiny"\)\}/);
+    assert.match(header, /aria-label=\{t\("aiStaff"\)\}/);
+    assert.doesNotMatch(header, /t\("aiStaffTiny"\)/);
     assert.match(root, /<DeferredWhatsApp \/>/);
     assert.match(root, /<AiStaffPanel \/>/);
     assert.doesNotMatch(root, /AiFilterEntry/);
@@ -362,15 +362,15 @@ describe("AI desk safety", () => {
 
     assert.match(header, /import \{ LogoMarkLooking \} from "@\/components\/logo-mark-looking"/);
     assert.match(header, /<LogoMarkLooking className="!size-5" \/>/);
-    assert.match(header, /size="sm"/);
-    assert.match(header, /max-sm:h-11 max-sm:px-2 sm:px-3/);
+    assert.match(header, /size="icon"/);
+    assert.match(header, /max-sm:h-11 max-sm:px-2/);
     assert.doesNotMatch(header, /Sparkles/);
     assert.doesNotMatch(header, /<LogoMarkLooking[^>]*(?:size-full|w-full|h-full|object-)/);
     assert.match(header, /<Logo className="shrink-0" \/>/);
     assert.match(header, /aria-expanded=\{aiOpen\}/);
-    assert.match(header, /aria-labelledby="header-ai-staff"/);
-    assert.match(header, /id="header-ai-staff" className="header-ai-name">\s*\{t\("aiStaff"\)\}/);
-    assert.doesNotMatch(header, /aria-label=\{t\("aiStaff"\)\}/);
+    assert.match(header, /aria-label=\{t\("aiStaff"\)\}/);
+    assert.equal((header.match(/\{t\("aiStaff"\)\}/g) ?? []).length, 1);
+    assert.doesNotMatch(header, /header-ai-name/);
     assert.doesNotMatch(header, /AiBetaMark/);
     assert.match(header, /toggleAi\(\)/);
     assert.doesNotMatch(header, /plan-card-shine|ai-filter-shine|className="foil"/);

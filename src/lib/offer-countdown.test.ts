@@ -17,9 +17,11 @@ describe("flash offer countdown clock", () => {
     assert.equal(flashBookByLabel("2026-09-29T23:59:59+08:00", "zh"), "須於 9 月 29 日前成功預約安裝");
     assert.equal(flashBookByLabel("2026-09-29T23:59:59+08:00", "en"), "Must book installation by 29 Sep");
     assert.match(clock, /units: \["日", "時", "分", "秒"\]/);
-    assert.match(clock, /className="digital-clock /);
-    assert.match(clock, /digital-clock-digit/);
-    assert.match(clock, /digital-clock-colon/);
+    assert.match(clock, /bg-\[#FEF3C7\]/);
+    assert.match(clock, /text-\[#92400E\]/);
+    assert.match(clock, /border-\[#FDE68A\]/);
+    assert.match(clock, /h-7/);
+    assert.doesNotMatch(clock, /digital-clock-digit|function Digit/);
     assert.match(clock, /setInterval\(tick, 1000\)/);
     assert.doesNotMatch(clock, /t\("flashBookBy"\)/);
     assert.doesNotMatch(clock, /t\("flashCountdown"/);

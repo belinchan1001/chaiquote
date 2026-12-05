@@ -62,8 +62,8 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-card sm:bg-card/95 sm:backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-4">
+    <header className="sticky top-0 z-30 box-border h-14 border-b border-slate-200 bg-white sm:box-content sm:h-auto sm:bg-white/95 sm:backdrop-blur-sm">
+      <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-2 px-3 sm:h-14 sm:gap-4 sm:px-4">
         <Logo className="shrink-0" />
         <nav className="hidden items-center gap-1 lg:flex">
           {links.map((link) => (
@@ -72,7 +72,7 @@ export function SiteHeader() {
               to={link.to}
               search={link.search}
               className={cn(
-                "flex h-11 items-center rounded-full px-3 text-sm font-medium transition-[background-color,color] duration-150",
+                "flex h-11 shrink-0 items-center whitespace-nowrap rounded-full px-3 text-sm font-medium transition-[background-color,color] duration-150",
                 isActive(link) ? "bg-surface text-fg" : "text-muted hover:text-fg",
               )}
             >
@@ -91,25 +91,16 @@ export function SiteHeader() {
           <div className="relative shrink-0">
             <Button
               type="button"
-              size="sm"
+              size="icon"
               aria-expanded={aiOpen}
-              aria-labelledby="header-ai-staff"
-              className={cn("relative max-sm:h-11 max-sm:px-2 sm:px-3", aiOpen && "ai-header-live")}
+              aria-label={t("aiStaff")}
+              className={cn("relative size-11 max-sm:h-11 max-sm:px-2", aiOpen && "ai-header-live")}
               onClick={() => {
                 setOpen(false);
                 toggleAi();
               }}
             >
               <LogoMarkLooking className="!size-5" />
-              <span className="lg:hidden" aria-hidden>
-                {t("aiStaffTiny")}
-              </span>
-              <span className="hidden" aria-hidden>
-                {t("aiStaffShort")}
-              </span>
-              <span id="header-ai-staff" className="header-ai-name">
-                {t("aiStaff")}
-              </span>
             </Button>
           </div>
           <Button
@@ -124,7 +115,7 @@ export function SiteHeader() {
           </Button>
         </div>
       </div>
-      <p className="header-strip border-t border-border bg-bg px-3 py-1.5 text-[11px] font-medium leading-snug text-fg sm:px-4">
+      <p className="header-strip hidden border-t border-border bg-bg px-3 py-1.5 text-[11px] font-medium leading-snug text-fg sm:px-4">
         <span className="mx-auto block max-w-6xl">{t("headerStrip", { date: updated })}</span>
       </p>
       <div className={cn("sheet-fold border-t border-border bg-bg lg:hidden", open && "open")}>

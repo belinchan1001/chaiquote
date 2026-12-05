@@ -222,6 +222,7 @@ describe("spend scheme A locked copy", () => {
     assert.match(card, /to="\/spend"/);
     assert.match(card, /usePlan: plan\.id/);
     assert.match(card, /WhatsApp 問呢個計劃/);
+    assert.match(card, /設為我而家用緊[\s\S]*\{t\("referencePrice"\)\}[\s\S]*WhatsApp 問呢個計劃/);
     assert.match(card, /\{t\("referencePrice"\)\}/);
     assert.doesNotMatch(card, /靜態預覽唔會真正寫入/);
     assert.match(page, /quoteWhatsAppActivateProps/);

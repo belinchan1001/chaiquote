@@ -7,6 +7,7 @@ function EstateSuggestFallback(props: {
   name?: string;
   value: string;
   placeholder?: string;
+  inputClassName?: string;
   onChange: (value: string) => void;
 }) {
   return (
@@ -15,6 +16,7 @@ function EstateSuggestFallback(props: {
       name={props.name}
       value={props.value}
       placeholder={props.placeholder}
+      className={props.inputClassName}
       autoComplete="street-address"
       onChange={(event) => props.onChange(event.target.value)}
     />
@@ -38,6 +40,7 @@ export function LazyEstateSuggest({ eager = false, ...props }: Props) {
       name={props.name}
       value={props.value}
       placeholder={props.placeholder}
+      className={props.inputClassName}
       autoComplete="street-address"
       onChange={(event) => {
         setActive(true);

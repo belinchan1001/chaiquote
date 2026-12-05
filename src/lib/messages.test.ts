@@ -97,7 +97,8 @@ describe("trust/compliance copy", () => {
     assert.doesNotMatch(about, /間電訊商|個參考計劃|個屋苑|資料更新|轉台獨家優惠|排版備註|\/brand|QuoteLink|61118499/);
     assert.match(footer, /t\("footerNotice"\)/);
     assert.match(footer, /t\("disclaimer3"\)/);
-    assert.doesNotMatch(footer, /t\("noCommission"\)|t\("referencePrice"\)|t\("disclaimer1"\)|t\("disclaimer2"\)/);
+    assert.doesNotMatch(footer, /t\("noCommission"\)|t\("disclaimer1"\)|t\("disclaimer2"\)/);
+    assert.match(footer, /t\("referencePrice"\)/);
     assert.match(home, /HomeBestPicks/);
     assert.match(picks, /cheapestPlan\("broadband"\)/);
     assert.match(picks, /t\("bestPicksTitle"\)/);

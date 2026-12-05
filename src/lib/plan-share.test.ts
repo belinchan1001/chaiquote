@@ -192,17 +192,11 @@ describe("plan card share control", () => {
     const messages = readFileSync(join(here, "messages.ts"), "utf8");
     const share = readFileSync(join(here, "plan-share.ts"), "utf8");
 
-    assert.equal([...card.matchAll(/<PlanShareButton plan=\{plan\} \/>/g)].length, 1);
-    assert.match(
-      card,
-      /<QuoteLink[\s\S]*className="h-11 w-full rounded-full bg-\[#0F62FE\] text-white hover:bg-\[#0F62FE\]\/90"[\s\S]*<\/QuoteLink>\s*<p[\s\S]*<div className="flex gap-2">[\s\S]*\{plan\.staffOffer \? null : <PlanShareButton plan=\{plan\} \/>\}/,
-    );
-    assert.match(card, /<ProviderMark id=\{plan\.providerId\} priority=\{imagePriority\} \/>\s*<button/);
+    assert.equal([...card.matchAll(/<PlanShareButton plan=\{plan\} iconOnly \/>/g)].length, 1);
+    assert.match(card, /<PlanShareButton plan=\{plan\} iconOnly \/>[\s\S]*<QuoteLink plan=\{plan\}/);
     assert.match(card, /aria-label=\{inSaved \? t\("unsave"\) : t\("save"\)\}/);
     assert.doesNotMatch(card, /<PlanBadges plan=\{plan\} \/>\s*<PlanShareButton/);
-    assert.doesNotMatch(card, /<PlanShareButton plan=\{plan\} \/>\s*<button/);
-    assert.doesNotMatch(card, /<ProviderMark[\s\S]{0,220}PlanShareButton/);
-    assert.doesNotMatch(card, /PlanShareButton[\s\S]{0,80}<LogoMark/);
+    assert.match(card, /bg-\[#16A34A\]/);
     assert.doesNotMatch(card, /window\.location/);
 
     assert.match(button, /from "lucide-react"/);
