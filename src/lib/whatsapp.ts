@@ -45,7 +45,7 @@ export function quoteDeskFromHint(hint?: string | null): Exclude<QuoteDesk, "des
 function isHktHomeDeskPlan(plan: Plan) {
   return (
     (plan.providerId === "netvigator" && plan.category === "broadband") ||
-    (plan.providerId === "csl" && plan.category === "mobile")
+    (plan.providerId === "csl" && (plan.category === "mobile" || plan.category === "home5g"))
   );
 }
 
@@ -118,11 +118,10 @@ export function quoteVisitDesk(
   if (!plans.length && category === "broadband" && provider === "netvigator") {
     return deskNumber("hktHome");
   }
-  if (
-    !plans.length &&
-    category === "home5g" &&
-    (provider === "netvigator" || provider === "csl")
-  ) {
+  if (!plans.length && category === "home5g" && provider === "csl") {
+    return deskNumber("hktHome");
+  }
+  if (!plans.length && category === "home5g" && provider === "netvigator") {
     return deskNumber("hktBroadband");
   }
   if (!plans.length && provider && provider in PROVIDER_MAP) {
